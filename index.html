@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-11-29 21:01">
+<meta name="generated-at" content="2026-11-29 22:14">
 <title>ふちゅニャン引用元記事一覧</title>
 <style>
   body { font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #1f2328; line-height: 1.8; }
@@ -11,6 +11,18 @@
   .lead { color: #59636e; font-size: .9rem; }
   .stamp { font-size: .9rem; }
   .live { color: #9a6700; font-weight: 600; }
+  .search { position: relative; margin: 1rem 0 .5rem; }
+  .search input { width: 100%; box-sizing: border-box; font-size: 1rem; padding: .6rem .9rem .6rem 2.3rem; border: 1px solid #d1d9e0; border-radius: 999px; outline: none; -webkit-appearance: none; appearance: none; }
+  .search input:focus { border-color: #0969da; box-shadow: 0 0 0 3px rgba(9,105,218,.15); }
+  .search svg { position: absolute; left: .8rem; top: 50%; transform: translateY(-50%); pointer-events: none; }
+  .hits { font-size: .85rem; color: #59636e; margin: .25rem 0 .5rem; }
+  .result { border: 1px solid #d1d9e0; border-radius: 8px; padding: .6rem .9rem; margin: .6rem 0; line-height: 1.7; }
+  .result .meta { font-size: .8rem; color: #59636e; }
+  .result .meta a { color: inherit; }
+  .blurb { display: block; font-size: .85rem; color: #59636e; margin-top: .1rem; }
+  .ai { font-size: .7rem; border: 1px solid #d1d9e0; border-radius: 4px; padding: 0 .3rem; margin-right: .3rem; }
+  mark { background: #fff8c5; color: inherit; padding: 0 .1em; border-radius: 2px; }
+  [hidden] { display: none !important; }
   footer { margin-top: 2rem; }
   .analytics-note { color: #59636e; font-size: .75rem; }
 </style>
@@ -18,7 +30,18 @@
 <body>
 <h1>ふちゅニャン引用元記事一覧</h1>
 <p class="lead">X上の投稿で参照された記事・Webページ・Xポストの元URLを、日付ごとにまとめています。</p>
-<p class="stamp">最終更新：2026-11-29 21:01</p>
+
+<div class="search">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#59636e" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+  <input id="q" type="search" placeholder="キーワードで探す（例：けやき、府中駅）" aria-label="キーワードで探す" autocomplete="off">
+</div>
+<div id="results" hidden>
+  <p class="hits" id="hits"></p>
+  <div id="list"></div>
+</div>
+
+<div id="days">
+<p class="stamp">最終更新：2026-11-29 22:14</p>
 <ul>
 
   <li><a href="2026-11-29.html">2026-11-29</a>（8件・<span class="live">集計中</span>）</li>
@@ -28,6 +51,8 @@
   <li><a href="2026-11-27.html">2026-11-27</a>（6件）</li>
 
 </ul>
+</div>
+
 <footer>
 
 
@@ -35,5 +60,60 @@
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6627e793485f401ebdc89c957cb2bb74"}'></script>
 
 </footer>
+
+<script>
+// サイト内検索：search.json（タイトル・一行説明・リンクだけ）を最初の入力時に読み込み、すべての語を含む記事を新しい順に表示する
+(function () {
+  var q = document.getElementById("q"), results = document.getElementById("results"),
+      hits = document.getElementById("hits"), list = document.getElementById("list"), days = document.getElementById("days");
+  var data = null, loading = null, timer = null, MAX = 100;
+  var version = "2026-11-29 22:14";
+  function norm(s) { return (s || "").normalize("NFKC").toLowerCase(); }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : "#"; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
+  function mark(text, terms) {
+    // 表示は元の文字のまま、照合は正規化（全角・半角、大文字・小文字を区別しない）した文字列で行い、一致した語を <mark> で囲む。
+    // 正規化で文字数が変わる場合（㈱ など）は位置がずれるので、大文字・小文字だけ区別しない照合にする
+    var t = text || "", n = norm(t), low = n.length === t.length ? n : t.toLowerCase(), out = "", i = 0;
+    while (i < t.length) {
+      var best = -1, len = 0;
+      terms.forEach(function (w) { var k = low.indexOf(w, i); if (k !== -1 && (best === -1 || k < best)) { best = k; len = w.length; } });
+      if (best === -1) { out += esc(t.slice(i)); break; }
+      out += esc(t.slice(i, best)) + "<mark>" + esc(t.slice(best, best + len)) + "</mark>";
+      i = best + len;
+    }
+    return out;
+  }
+  function load() {
+    if (!loading) {
+      loading = fetch("search.json?v=" + encodeURIComponent(version)).then(function (r) { return r.json(); })
+        .then(function (d) { data = d.map(function (x) { x._s = norm(x.t + " " + x.b); return x; }); })
+        .catch(function () { data = []; hits.textContent = "検索データを読み込めませんでした。"; });
+    }
+    return loading;
+  }
+  function render() {
+    var terms = norm(q.value).split(/\s+/).filter(Boolean);
+    if (!terms.length) { results.hidden = true; days.hidden = false; return; }
+    load().then(function () {
+      var found = data.filter(function (x) { return terms.every(function (w) { return x._s.indexOf(w) !== -1; }); });
+      hits.textContent = found.length ? found.length + "件見つかりました（新しい順）" + (found.length > MAX ? "。先頭の" + MAX + "件を表示しています" : "")
+                                      : "見つかりませんでした。";
+      list.innerHTML = found.slice(0, MAX).map(function (x) {
+        return '<div class="result"><div class="meta"><a href="' + esc(x.d) + '.html">' + esc(x.d) + '</a> ・ ' +
+               '<a href="' + esc(safeUrl(x.p)) + '" rel="nofollow noopener">X上の投稿を見る</a></div>' +
+               '<div><a href="' + esc(safeUrl(x.u)) + '" rel="noopener">' + mark(x.t, terms) + '</a></div>' +
+               (x.b ? '<span class="blurb"><span class="ai">AI要約</span>' + mark(x.b, terms) + '</span>' : "") + '</div>';
+      }).join("");
+      results.hidden = false; days.hidden = true;
+    });
+  }
+  q.addEventListener("focus", load, { once: true });
+  q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(render, 150); });
+  // ?q=けやき のように URL で検索語を渡せる（検索結果の共有用）
+  var initial = new URLSearchParams(location.search).get("q");
+  if (initial) { q.value = initial; render(); }
+})();
+</script>
 </body>
 </html>
