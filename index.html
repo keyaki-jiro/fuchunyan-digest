@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-11-30 07:18">
+<meta name="generated-at" content="2026-11-30 09:05">
 <title>府中市の話題・原典一覧（ふちゅニャンが引用した元記事）</title>
 <style>
   body { font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #1f2328; line-height: 1.8; }
@@ -22,6 +22,11 @@
   .blurb { display: block; font-size: .85rem; color: #59636e; margin-top: .1rem; }
   .ai { font-size: .7rem; border: 1px solid #d1d9e0; border-radius: 4px; padding: 0 .3rem; margin-right: .3rem; }
   mark { background: #fff8c5; color: inherit; padding: 0 .1em; border-radius: 2px; }
+  .tagbar { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 .75rem; }
+  .tagbtn { font: inherit; font-size: .8rem; line-height: 1.4; color: #0969da; background: #fff; border: 1px solid #b6e3ff; border-radius: 999px; padding: .2rem .65rem; cursor: pointer; }
+  .tagbtn[aria-pressed="true"] { color: #fff; background: #0969da; border-color: #0969da; }
+  .tagline { line-height: 1.4; margin: .1rem 0 .1rem; }
+  .tagchip { display: inline-block; font-size: .7rem; color: #0969da; background: #ddf4ff; border: 0; border-radius: 999px; padding: 0 .5rem; margin-right: .25rem; cursor: pointer; font-family: inherit; }
   [hidden] { display: none !important; }
   footer { margin-top: 2rem; }
   .analytics-note { color: #59636e; font-size: .75rem; }
@@ -35,16 +40,31 @@
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#59636e" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
   <input id="q" type="search" placeholder="キーワードで探す（例：けやき、府中駅）" aria-label="キーワードで探す" autocomplete="off">
 </div>
+
+<div class="tagbar" id="tagbar" role="group" aria-label="タグで絞り込む">
+  <button type="button" class="tagbtn" data-tag="開店" aria-pressed="false">#開店</button>
+  <button type="button" class="tagbtn" data-tag="閉店" aria-pressed="false">#閉店</button>
+  <button type="button" class="tagbtn" data-tag="食レポ" aria-pressed="false">#食レポ</button>
+  <button type="button" class="tagbtn" data-tag="イベント" aria-pressed="false">#イベント</button>
+  <button type="button" class="tagbtn" data-tag="暮らし" aria-pressed="false">#暮らし</button>
+  <button type="button" class="tagbtn" data-tag="マネー" aria-pressed="false">#マネー</button>
+  <button type="button" class="tagbtn" data-tag="行政・まちづくり" aria-pressed="false">#行政・まちづくり</button>
+  <button type="button" class="tagbtn" data-tag="子育て・教育" aria-pressed="false">#子育て・教育</button>
+  <button type="button" class="tagbtn" data-tag="医療・福祉" aria-pressed="false">#医療・福祉</button>
+  <button type="button" class="tagbtn" data-tag="歴史" aria-pressed="false">#歴史</button>
+  <button type="button" class="tagbtn" data-tag="東京競馬場" aria-pressed="false">#東京競馬場</button>
+</div>
+
 <div id="results" hidden>
   <p class="hits" id="hits"></p>
   <div id="list"></div>
 </div>
 
 <div id="days">
-<p class="stamp">最終更新：2026-11-30 07:18</p>
+<p class="stamp">最終更新：2026-11-30 09:05</p>
 <ul>
 
-  <li><a href="2026-11-30.html">2026-11-30</a>（0件・<span class="live">集計中</span>）</li>
+  <li><a href="2026-11-30.html">2026-11-30</a>（1件・<span class="live">集計中</span>）</li>
 
   <li><a href="2026-11-29.html">2026-11-29</a>（8件）</li>
 
@@ -64,12 +84,12 @@
 </footer>
 
 <script>
-// サイト内検索：search.json（タイトル・一行説明・リンクだけ）を最初の入力時に読み込み、すべての語を含む記事を新しい順に表示する
+// サイト内検索：search.json（タイトル・一行説明・リンク・タグだけ）を最初の入力時に読み込み、すべての語を含む（タグを選べばそのタグの）記事を新しい順に表示する
 (function () {
   var q = document.getElementById("q"), results = document.getElementById("results"),
       hits = document.getElementById("hits"), list = document.getElementById("list"), days = document.getElementById("days");
   var data = null, loading = null, timer = null, MAX = 100;
-  var version = "2026-11-30 07:18";
+  var version = "2026-11-30 09:05";
   function norm(s) { return (s || "").normalize("NFKC").toLowerCase(); }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : "#"; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
@@ -94,16 +114,41 @@
     }
     return loading;
   }
+  var tagbar = document.getElementById("tagbar"), selectedTag = "";
+  function setTag(t) {
+    selectedTag = t;
+    if (tagbar) Array.prototype.forEach.call(tagbar.querySelectorAll(".tagbtn"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-tag") === t ? "true" : "false");
+    });
+    render();
+  }
+  function syncUrl(terms) {
+    // いまの検索条件を URL に反映（そのまま共有できるように）
+    try {
+      var p = new URLSearchParams();
+      if (q.value.trim()) p.set("q", q.value.trim());
+      if (selectedTag) p.set("tag", selectedTag);
+      var s = p.toString();
+      history.replaceState(null, "", location.pathname + (s ? "?" + s : ""));
+    } catch (e) {}
+  }
   function render() {
     var terms = norm(q.value).split(/\s+/).filter(Boolean);
-    if (!terms.length) { results.hidden = true; days.hidden = false; return; }
+    syncUrl(terms);
+    if (!terms.length && !selectedTag) { results.hidden = true; days.hidden = false; return; }
     load().then(function () {
-      var found = data.filter(function (x) { return terms.every(function (w) { return x._s.indexOf(w) !== -1; }); });
-      hits.textContent = found.length ? found.length + "件見つかりました（新しい順）" + (found.length > MAX ? "。先頭の" + MAX + "件を表示しています" : "")
-                                      : "見つかりませんでした。";
+      var found = data.filter(function (x) {
+        return (!selectedTag || (x.g || []).indexOf(selectedTag) !== -1) &&
+               terms.every(function (w) { return x._s.indexOf(w) !== -1; });
+      });
+      var cond = selectedTag ? "#" + selectedTag + (terms.length ? " かつ キーワード" : "") + "で" : "";
+      hits.textContent = found.length ? cond + found.length + "件見つかりました（新しい順）" + (found.length > MAX ? "。先頭の" + MAX + "件を表示しています" : "")
+                                      : cond + "見つかりませんでした。";
       list.innerHTML = found.slice(0, MAX).map(function (x) {
+        var chips = (x.g || []).map(function (t) { return '<button type="button" class="tagchip" data-tag="' + esc(t) + '">#' + esc(t) + '</button>'; }).join("");
         return '<div class="result"><div class="meta"><a href="' + esc(x.d) + '.html">' + esc(x.d) + '</a> ・ ' +
                '<a href="' + esc(safeUrl(x.p)) + '" rel="nofollow noopener">X上の投稿を見る</a></div>' +
+               (chips ? '<div class="tagline">' + chips + '</div>' : "") +
                '<div><a href="' + esc(safeUrl(x.u)) + '" rel="noopener">' + mark(x.t, terms) + '</a></div>' +
                (x.b ? '<span class="blurb"><span class="ai">AI要約</span>' + mark(x.b, terms) + '</span>' : "") + '</div>';
       }).join("");
@@ -112,9 +157,20 @@
   }
   q.addEventListener("focus", load, { once: true });
   q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(render, 150); });
-  // ?q=けやき のように URL で検索語を渡せる（検索結果の共有用）
-  var initial = new URLSearchParams(location.search).get("q");
-  if (initial) { q.value = initial; render(); }
+  // タグボタン：押すとそのタグの記事だけに絞り込む。もう一度押すと解除
+  if (tagbar) tagbar.addEventListener("click", function (e) {
+    var b = e.target.closest(".tagbtn"); if (!b) return;
+    var t = b.getAttribute("data-tag"); setTag(selectedTag === t ? "" : t);
+  });
+  // 検索結果の記事に付いたタグを押しても絞り込める
+  list.addEventListener("click", function (e) {
+    var b = e.target.closest(".tagchip"); if (!b) return;
+    setTag(b.getAttribute("data-tag")); window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  // ?q=けやき や ?tag=開店 のように URL で条件を渡せる（日別ページのタグからも ?tag= で来る）
+  var params = new URLSearchParams(location.search);
+  if (params.get("q")) q.value = params.get("q");
+  if (params.get("tag")) setTag(params.get("tag")); else if (params.get("q")) render();
 })();
 </script>
 </body>
