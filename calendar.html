@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generated-at" content="2026-12-06 22:55">
+<title>府中市のイベントカレンダー</title>
+<meta property="og:title" content="府中市のイベントカレンダー">
+<meta property="og:description" content="東京都府中市のイベント・キャンペーンなどの予定を、元の記事へのリンクつきでまとめたカレンダーです。">
+<meta name="twitter:card" content="summary">
+<style>
+  body { font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #1f2328; line-height: 1.7; }
+  h1 { font-size: 1.4rem; margin-bottom: .2rem; }
+  .lead { color: #59636e; font-size: .9rem; }
+  .bar { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .75rem 0; }
+  .btn { font: inherit; font-size: .85rem; line-height: 1.4; color: #0969da; background: #fff; border: 1px solid #b6e3ff; border-radius: 999px; padding: .25rem .8rem; cursor: pointer; }
+  .btn[aria-pressed="true"] { color: #fff; background: #0969da; border-color: #0969da; }
+  .views { margin-left: auto; display: flex; gap: .3rem; }
+  .ev { border: 1px solid #d1d9e0; border-radius: 8px; padding: .6rem .9rem; margin: .6rem 0; }
+  .ev.past { opacity: .55; }
+  .ev .when { font-size: .85rem; font-weight: 600; }
+  .ev .meta { font-size: .8rem; color: #59636e; }
+  .ev .meta a { color: inherit; }
+  .chip { display: inline-block; font-size: .7rem; color: #0969da; background: #ddf4ff; border-radius: 999px; padding: 0 .5rem; margin-right: .25rem; }
+  .empty { color: #59636e; }
+  .more { font: inherit; font-size: .85rem; background: none; border: 0; color: #0969da; cursor: pointer; padding: 0; text-decoration: underline; }
+  #month { margin-top: .5rem; }
+  .fc { font-size: .85rem; }
+  .fc .fc-toolbar-title { font-size: 1.1rem; }
+  .fc-event.past { opacity: .5; }
+  #detail { position: fixed; inset: auto 0 0 0; max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid #d1d9e0; border-radius: 12px 12px 0 0; box-shadow: 0 -4px 16px rgba(0,0,0,.12); padding: 1rem 1.2rem 1.4rem; z-index: 10; }
+  #detail .close { float: right; font: inherit; background: none; border: 0; font-size: 1.2rem; cursor: pointer; color: #59636e; }
+  [hidden] { display: none !important; }
+  footer { margin-top: 2rem; font-size: .85rem; }
+  .analytics-note { color: #59636e; font-size: .75rem; }
+</style>
+</head>
+<body>
+<h1>府中市のイベントカレンダー</h1>
+<p class="lead">東京都府中市のイベント・キャンペーンなどの予定です。各予定から元の記事（原典）を確認できます。日時・内容は変わることがあるので、お出かけの前に元の記事でご確認ください。</p>
+
+
+<div class="bar">
+  <span class="views" role="group" aria-label="表示">
+    <button type="button" class="btn" id="v-list" aria-pressed="true">一覧</button>
+    <button type="button" class="btn" id="v-month" aria-pressed="false">月</button>
+  </span>
+</div>
+
+<div id="list"></div>
+<div id="month" hidden></div>
+
+<div id="detail" hidden role="dialog" aria-live="polite"></div>
+
+<footer><a href="./">まとめページの一覧へ</a>
+
+
+<p class="analytics-note">アクセス解析に Cloudflare Web Analytics を使用しています（Cookie は使いません）。</p>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6627e793485f401ebdc89c957cb2bb74"}'></script>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/locales/ja.global.min.js"></script>
+<script>
+(function () {
+  var TODAY = "2026-12-06", version = "2026-12-06 22:55";
+  var data = [], tag = "", showPast = false, view = "list", cal = null;
+  var list = document.getElementById("list"), month = document.getElementById("month"), detail = document.getElementById("detail");
+  function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
+  var WD = ["日", "月", "火", "水", "木", "金", "土"];
+  function jp(d) { var t = new Date(d + "T00:00:00"); return (t.getMonth() + 1) + "/" + t.getDate() + "（" + WD[t.getDay()] + "）"; }
+  function when(e) { return (e.start === e.end ? jp(e.start) : jp(e.start) + " 〜 " + jp(e.end)) + (e.time ? " " + e.time : ""); }
+  function nextDay(d) { var t = new Date(d + "T00:00:00"); t.setDate(t.getDate() + 1); return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0"); }
+  function shown() { return data.filter(function (e) { return !tag || e.tags.indexOf(tag) !== -1; }); }
+  function card(e) {
+    var src = safeUrl(e.url);
+    return '<div class="ev' + (e.end < TODAY ? ' past' : '') + '">' +
+      '<div class="when">' + esc(when(e)) + '</div>' +
+      '<div>' + (src ? '<a href="' + esc(src) + '" rel="noopener">' + esc(e.title) + '</a>' : esc(e.title)) + '</div>' +
+      '<div class="meta">' + e.tags.map(function (t) { return '<span class="chip">#' + esc(t) + '</span>'; }).join("") +
+      (e.place ? esc(e.place) : "") +
+      (e.day ? ' ・ <a href="' + esc(e.day) + '.html">' + esc(e.day) + ' のまとめ</a>' : "") + '</div></div>';
+  }
+  function renderList() {
+    var all = shown(), past = all.filter(function (e) { return e.end < TODAY; }), now = all.filter(function (e) { return e.end >= TODAY; });
+    var rows = showPast ? past.concat(now) : now;
+    list.innerHTML = (past.length ? '<p><button type="button" class="more" id="past">' + (showPast ? "終わった予定を隠す" : "終わった予定も見る（" + past.length + "件）") + '</button></p>' : "") +
+      (rows.length ? rows.map(card).join("") : '<p class="empty">これからの予定はまだありません。</p>');
+    var b = document.getElementById("past");
+    if (b) b.addEventListener("click", function () { showPast = !showPast; renderList(); });
+  }
+  function renderMonth() {
+    var events = shown().map(function (e, i) {
+      return { id: String(data.indexOf(e)), title: e.title, start: e.start, end: nextDay(e.end), allDay: true,
+               classNames: e.end < TODAY ? ["past"] : [] };
+    });
+    if (!window.FullCalendar) { month.innerHTML = '<p class="empty">カレンダーを読み込めませんでした。「一覧」でご覧ください。</p>'; return; }
+    if (!cal) {
+      cal = new FullCalendar.Calendar(month, {
+        locale: "ja", initialView: "dayGridMonth", initialDate: TODAY, height: "auto", dayMaxEvents: 4,
+        headerToolbar: { left: "prev,next today", center: "title", right: "" },
+        eventClick: function (info) { info.jsEvent.preventDefault(); show(data[+info.event.id]); }
+      });
+      cal.render();
+    }
+    cal.removeAllEvents();
+    cal.addEventSource(events);
+  }
+  function show(e) {
+    detail.innerHTML = '<button type="button" class="close" aria-label="閉じる">×</button>' + card(e);
+    detail.hidden = false;
+    detail.querySelector(".close").addEventListener("click", function () { detail.hidden = true; });
+  }
+  function render() {
+    try { var p = new URLSearchParams(); if (tag) p.set("tag", tag); if (view !== "list") p.set("view", view);
+          var s = p.toString(); history.replaceState(null, "", location.pathname + (s ? "?" + s : "")); } catch (e) {}
+    list.hidden = view !== "list"; month.hidden = view !== "month"; detail.hidden = true;
+    document.getElementById("v-list").setAttribute("aria-pressed", view === "list");
+    document.getElementById("v-month").setAttribute("aria-pressed", view === "month");
+    var bar = document.getElementById("tagbar");
+    if (bar) Array.prototype.forEach.call(bar.querySelectorAll(".btn"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-tag") === tag); });
+    if (view === "list") renderList(); else renderMonth();
+  }
+  var bar = document.getElementById("tagbar");
+  if (bar) bar.addEventListener("click", function (e) { var b = e.target.closest(".btn"); if (!b) return; tag = b.getAttribute("data-tag"); render(); });
+  document.getElementById("v-list").addEventListener("click", function () { view = "list"; render(); });
+  document.getElementById("v-month").addEventListener("click", function () { view = "month"; render(); });
+  var params = new URLSearchParams(location.search);
+  tag = params.get("tag") || ""; view = params.get("view") === "month" ? "month" : "list";
+  fetch("events.json?v=" + encodeURIComponent(version)).then(function (r) { return r.json(); })
+    .then(function (d) { data = d; render(); })
+    .catch(function () { list.innerHTML = '<p class="empty">予定を読み込めませんでした。</p>'; });
+})();
+</script>
+</body>
+</html>
