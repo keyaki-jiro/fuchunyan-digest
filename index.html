@@ -2,205 +2,272 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-07 00:18">
-<title>府中市の話題・原典一覧</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="generated-at" content="2026-12-07 00:23">
+<title>fuchu-one ─ 府中市の話題・原典一覧</title>
+<meta property="og:title" content="fuchu-one ─ 府中市の話題・原典一覧">
+<meta property="og:description" content="東京都府中市の話題を、元の記事（原典）へのリンクつきで毎日まとめています。府中市のイベントカレンダーもあります。">
+<meta name="twitter:card" content="summary">
+<script>
+// 以前の一覧ページ（このURL）に ?q= / ?tag= で来たら、記事の検索がある話題の一覧（digest.html）へ
+(function () { var s = location.search; if (/[?&](q|tag)=/.test(s)) location.replace("digest.html" + s); })();
+</script>
+
 <style>
-  body { font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #1f2328; line-height: 1.8; }
-  h1 { font-size: 1.4rem; }
-  .lead { color: #59636e; font-size: .9rem; }
-  .stamp { font-size: .9rem; }
-  .live { color: #9a6700; font-weight: 600; }
-  .search { position: relative; margin: 1rem 0 .5rem; }
-  .search input { width: 100%; box-sizing: border-box; font-size: 1rem; padding: .6rem .9rem .6rem 2.3rem; border: 1px solid #d1d9e0; border-radius: 999px; outline: none; -webkit-appearance: none; appearance: none; }
-  .search input:focus { border-color: #0969da; box-shadow: 0 0 0 3px rgba(9,105,218,.15); }
-  .search svg { position: absolute; left: .8rem; top: 50%; transform: translateY(-50%); pointer-events: none; }
-  .hits { font-size: .85rem; color: #59636e; margin: .25rem 0 .5rem; }
-  .result { border: 1px solid #d1d9e0; border-radius: 8px; padding: .6rem .9rem; margin: .6rem 0; line-height: 1.7; }
-  .result .meta { font-size: .8rem; color: #59636e; }
-  .result .meta a { color: inherit; }
-  .blurb { display: block; font-size: .85rem; color: #59636e; margin-top: .1rem; }
-  .ai { font-size: .7rem; border: 1px solid #d1d9e0; border-radius: 4px; padding: 0 .3rem; margin-right: .3rem; }
-  mark { background: #fff8c5; color: inherit; padding: 0 .1em; border-radius: 2px; }
-  .tagbar { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 .75rem; }
-  .tagbtn { font: inherit; font-size: .8rem; line-height: 1.4; color: #0969da; background: #fff; border: 1px solid #b6e3ff; border-radius: 999px; padding: .2rem .65rem; cursor: pointer; }
-  .tagbtn[aria-pressed="true"] { color: #fff; background: #0969da; border-color: #0969da; }
-  .tagline { line-height: 1.4; margin: .1rem 0 .1rem; }
-  .tagchip { display: inline-block; font-size: .7rem; color: #0969da; background: #ddf4ff; border: 0; border-radius: 999px; padding: 0 .5rem; margin-right: .25rem; cursor: pointer; font-family: inherit; }
-  .topics { list-style: none; padding-left: .8rem; margin: 0 0 .4rem; font-size: .85rem; line-height: 1.6; }
-  .topics li::before { content: "・"; color: #59636e; }
-  .callink { margin: .5rem 0 0; font-size: .95rem; }
+  :root { --bg: #f7f6f2; --card: #fff; --ink: #1f2328; --mute: #59636e; --line: #e5e3dc; --accent: #2f6b4f; --accent-soft: #ecfdf5; --nav: 60px; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7;
+         padding-bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 8px); }
+  a { color: var(--accent); }
+  main { max-width: 760px; margin: 0 auto; padding: 0 16px 24px; }
+  .topbar { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 12px 16px 6px; }
+  .logo { text-decoration: none; color: var(--ink); line-height: 1.25; }
+  .logo b { font-size: 19px; letter-spacing: .02em; }
+  .logo b span { color: var(--accent); }
+  .logo small { display: block; font-size: 11px; color: var(--mute); }
+  .topnav { margin-left: auto; display: none; gap: 4px; }
+  .topnav a { text-decoration: none; color: var(--mute); font-size: 14px; padding: 6px 10px; border-radius: 8px; }
+  .topnav a.active { color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+  nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; height: calc(var(--nav) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
+             background: var(--card); border-top: 1px solid var(--line); display: flex; z-index: 20; }
+  nav.tabs a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: var(--mute); font-size: 11px; }
+  nav.tabs svg { width: 22px; height: 22px; }
+  nav.tabs a.active { color: var(--accent); font-weight: 700; }
+  @media (min-width: 760px) {
+    .topnav { display: flex; }
+    nav.tabs { display: none; }
+    body { padding-bottom: 0; }
+    /* パソコンでは横スクロールにせず折り返す（横に回せないマウスでも全部選べるように） */
+    .chips, .tagbar { flex-wrap: wrap; overflow-x: visible; }
+    main .strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); overflow-x: visible; }
+    main .strip .long { width: auto; }
+  }
+  h1 { font-size: 1.3rem; margin: .6rem 0 .3rem; line-height: 1.4; }
+  h2.sec { font-size: 1rem; margin: 1.4rem 0 .5rem; display: flex; align-items: baseline; justify-content: space-between; }
+  h2.sec a { font-size: .8rem; font-weight: normal; text-decoration: none; }
+  .lead { color: var(--mute); font-size: .85rem; margin: .2rem 0 .8rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  .ai { font-size: .68rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; margin-right: .3rem; color: var(--mute); }
+  .oncal { display: inline-flex; align-items: center; gap: 3px; font-size: .75rem; background: var(--accent-soft); color: #065f46; border: 1px solid #a7f3d0;
+           border-radius: 999px; padding: 1px 8px; text-decoration: none; white-space: nowrap; }
+  footer { max-width: 760px; margin: 2rem auto 0; padding: 0 16px; font-size: .8rem; color: var(--mute); }
+  .site-foot { border-top: 1px solid var(--line); padding-top: 1rem; padding-bottom: 1rem; }
+  .about h2 { font-size: .85rem; color: var(--ink); margin: 0 0 .3rem; }
+  .about p { margin: 0 0 .3rem; }
+  .about ul { margin: 0; padding-left: 1.1rem; }
+  .about li { margin: .15rem 0; }
+  .analytics-note { color: var(--mute); font-size: .72rem; }
   [hidden] { display: none !important; }
-  footer { margin-top: 2rem; }
-  .analytics-note { color: #59636e; font-size: .75rem; }
+</style>
+<style>
+  .search { position: relative; margin: .6rem 0 .2rem; }
+  .search input { width: 100%; font-size: 1rem; padding: .6rem .9rem .6rem 2.3rem; border: 1px solid var(--line); border-radius: 999px; outline: none; background: var(--card); -webkit-appearance: none; appearance: none; }
+  .search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47,107,79,.15); }
+  .search svg { position: absolute; left: .8rem; top: 50%; transform: translateY(-50%); pointer-events: none; }
+  .up { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; min-width: 0; }
+  .up:last-child { border-bottom: 0; }
+  .datebox { flex: none; width: 62px; text-align: center; border-radius: 6px; padding: 2px 0; color: #fff; font-size: 12px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+  .up .b { min-width: 0; flex: 1; }
+  .up .t { font-size: .88rem; font-weight: 600; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up .s { font-size: .72rem; color: var(--mute); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .empty { padding: 12px; color: var(--mute); font-size: .9rem; }
+  .strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  .strip::-webkit-scrollbar { display: none; }
+  .long { flex: none; width: 210px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid; border-radius: 8px; padding: 8px 10px; text-decoration: none; color: inherit; }
+  .long .t { font-size: .88rem; font-weight: 600; line-height: 1.35; }
+  .long .s { font-size: .75rem; color: var(--mute); margin-top: 2px; }
+  .day { display: block; padding: 10px 12px 8px; border-bottom: 1px solid var(--line); }
+  .day:last-child { border-bottom: 0; }
+  .day .h { display: flex; justify-content: space-between; align-items: baseline; }
+  .day .h a { text-decoration: none; color: var(--ink); }
+  .day .h b { font-size: .92rem; }
+  .day .h small { font-size: .72rem; color: #9a6700; font-weight: 600; }
+  .day .h span { font-size: .75rem; color: var(--mute); }
+  .day ul { margin: 4px 0 0; padding-left: 1.1rem; font-size: .85rem; color: #374151; }
+  .day li { margin: 2px 0; }
+  .day li a { color: #374151; text-decoration: none; }
+  .day li a:hover { text-decoration: underline; }
+  .day .all { display: block; text-align: right; font-size: .8rem; font-weight: 600; text-decoration: none; margin-top: 4px; }
+  .res h3 { font-size: .85rem; color: var(--mute); margin: .8rem 0 .3rem; }
+  .res .r { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .5rem .8rem; margin: .4rem 0; text-decoration: none; color: inherit; font-size: .88rem; }
+  .res .r small { display: block; color: var(--mute); font-size: .75rem; }
+  .res .more { font-size: .85rem; }
+  mark { background: #fef08a; color: inherit; padding: 0; }
 </style>
 </head>
 <body>
-<h1>府中市の話題・原典一覧</h1>
-<p class="lead">Xアカウントふちゅニャンの投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事の元URLを、日付ごとにまとめています。</p>
 
-<p class="callink"><a href="calendar.html">📅 府中市のイベントカレンダー</a></p>
+<header class="topbar">
+  <a class="logo" href="./"><b>fuchu<span>-one</span></b><small>府中市の話題・原典一覧</small></a>
+  <nav class="topnav" aria-label="メニュー">
+    <a href="./" class="active">ホーム</a>
+    <a href="calendar.html" class="">イベント</a>
+    <a href="digest.html" class="">話題</a>
+  </nav>
+</header>
+<main>
 
 <div class="search">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#59636e" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-  <input id="q" type="search" placeholder="キーワードで探す（例：けやき、府中駅）" aria-label="キーワードで探す" autocomplete="off">
+  <input id="q" type="search" placeholder="記事・イベントを探す（例：マルシェ、市役所）" aria-label="記事・イベントを探す" autocomplete="off" enterkeyhint="search">
+</div>
+<div id="res" class="res" hidden></div>
+
+<div id="home">
+<h2 class="sec">府中市の最新の話題 <a href="digest.html">一覧へ →</a></h2>
+<div class="card">
+
+  
+  <div class="day">
+    <div class="h"><a href="2026-12-06.html"><b data-day="2026-12-06">2026-12-06</b></a><span>7件</span></div>
+    <ul><li><a href="2026-12-06.html#a-4f2e446e">直会スタンド宮が12月28日に閉店へ</a> <span title="カレンダーに掲載">📅</span></li><li><a href="2026-12-06.html#a-3a1b9404">府中など多摩のラーメン店を動画で解説</a></li><li><a href="2026-12-06.html#a-1daa45f8">府中市郷土の森博物館の滝が運転再開</a></li></ul>
+    <a class="all" href="2026-12-06.html">この日の話題をすべて見る（ほか4件） ›</a>
+  </div>
+
+  
+  <div class="day">
+    <div class="h"><a href="2026-12-05.html"><b data-day="2026-12-05">2026-12-05</b></a><span>10件</span></div>
+    <ul><li><a href="2026-12-05.html#a-b7b55789">府中の25curryクロロでカレー実食</a></li><li><a href="2026-12-05.html#a-737ce309">大東京綜合卸売センター抽選会で金券当選</a></li><li><a href="2026-12-05.html#a-fb5b83da">府中市役所通り庭で1月24日にスープマルシェ</a> <span title="カレンダーに掲載">📅</span></li></ul>
+    <a class="all" href="2026-12-05.html">この日の話題をすべて見る（ほか7件） ›</a>
+  </div>
+
+  
+  <div class="day">
+    <div class="h"><a href="2026-12-04.html"><b data-day="2026-12-04">2026-12-04</b></a><span>7件</span></div>
+    <ul><li><a href="2026-12-04.html#a-9637e31c">府中市役所にタリーズが12月10日開店</a> <span title="カレンダーに掲載">📅</span></li><li><a href="2026-12-04.html#a-31400b98">ラーメン百名店2026に府中市の2店選出</a></li><li><a href="2026-12-04.html#a-d53747d9">ケヤキゲートで12月6日クリスマス行事</a> <span title="カレンダーに掲載">📅</span></li></ul>
+    <a class="all" href="2026-12-04.html">この日の話題をすべて見る（ほか4件） ›</a>
+  </div>
+
 </div>
 
-<div class="tagbar" id="tagbar" role="group" aria-label="タグで絞り込む">
-  <button type="button" class="tagbtn" data-tag="開店" aria-pressed="false">#開店</button>
-  <button type="button" class="tagbtn" data-tag="閉店" aria-pressed="false">#閉店</button>
-  <button type="button" class="tagbtn" data-tag="食レポ" aria-pressed="false">#食レポ</button>
-  <button type="button" class="tagbtn" data-tag="イベント" aria-pressed="false">#イベント</button>
-  <button type="button" class="tagbtn" data-tag="暮らし" aria-pressed="false">#暮らし</button>
-  <button type="button" class="tagbtn" data-tag="マネー" aria-pressed="false">#マネー</button>
-  <button type="button" class="tagbtn" data-tag="行政・まちづくり" aria-pressed="false">#行政・まちづくり</button>
-  <button type="button" class="tagbtn" data-tag="子育て・教育" aria-pressed="false">#子育て・教育</button>
-  <button type="button" class="tagbtn" data-tag="医療・福祉" aria-pressed="false">#医療・福祉</button>
-  <button type="button" class="tagbtn" data-tag="防災・安全" aria-pressed="false">#防災・安全</button>
-  <button type="button" class="tagbtn" data-tag="歴史" aria-pressed="false">#歴史</button>
-  <button type="button" class="tagbtn" data-tag="東京競馬場" aria-pressed="false">#東京競馬場</button>
+<h2 class="sec">開催中・期間中のイベント <a href="calendar.html">カレンダーへ →</a></h2>
+<div class="strip">
+
+  <a class="long" style="border-left-color:#a16207" href="calendar.html?event=5bc689e0">
+    <div class="t">ふちゅPayでドドンと20%ポイント還元キャンペーン＆抽選キャンペーン</div>
+    <div class="s" data-range="2026-12-01|2027-01-08"></div>
+  </a>
+
 </div>
 
-<div id="results" hidden>
-  <p class="hits" id="hits"></p>
-  <div id="list"></div>
+
+<h2 class="sec">近日のイベント</h2>
+<div class="card">
+
+  <a class="up" href="calendar.html?event=1fc05cdc">
+    <div class="datebox" style="background:#a16207" data-date="2026-12-09"></div>
+    <div class="b"><div class="t">哪吒麻辣湯 ル・シーニュ１号店 オープン</div><div class="s">11:00〜23:00・武蔵府中ル・シーニュ1階</div></div>
+  </a>
+
+  <a class="up" href="calendar.html?event=2a2949a9">
+    <div class="datebox" style="background:#a16207" data-date="2026-12-10"></div>
+    <div class="b"><div class="t">タリーズコーヒー 府中市役所店 開業</div><div class="s">9:00〜・府中市役所はなれ1階</div></div>
+  </a>
+
+  <a class="up" href="calendar.html?event=e4473914">
+    <div class="datebox" style="background:#a16207" data-date="2026-12-10"></div>
+    <div class="b"><div class="t">タリーズコーヒー・ローソン オープン</div><div class="s">9:00〜・府中市新庁舎「はなれ」1階</div></div>
+  </a>
+
+  <a class="up" href="calendar.html?event=3df18127">
+    <div class="datebox" style="background:#a16207" data-date="2026-12-12"></div>
+    <div class="b"><div class="t">郵便と／の美術</div><div class="s">〜2/21・10:00〜17:00・府中市美術館</div></div>
+  </a>
+
+  <a class="up" href="calendar.html?event=bff79f62">
+    <div class="datebox" style="background:#a16207" data-date="2026-12-19"></div>
+    <div class="b"><div class="t">府中市新庁舎内覧会</div><div class="s">14:00〜16:30・府中市新庁舎</div></div>
+  </a>
+
 </div>
 
-<div id="days">
-<p class="stamp">最終更新：2026-12-07 00:18</p>
-<ul>
 
-  <li><a href="2026-12-07.html">2026-12-07</a>（0件・<span class="live">集計中</span>）</li>
-
-  <li><a href="2026-12-06.html">2026-12-06</a>（7件）
-    <ul class="topics"><li><a href="2026-12-06.html#a-4f2e446e">直会スタンド宮が12月28日に閉店へ</a></li><li><a href="2026-12-06.html#a-3a1b9404">府中など多摩のラーメン店を動画で解説</a></li><li><a href="2026-12-06.html#a-1daa45f8">府中市郷土の森博物館の滝が運転再開</a></li></ul></li>
-
-  <li><a href="2026-12-05.html">2026-12-05</a>（10件）
-    <ul class="topics"><li><a href="2026-12-05.html#a-b7b55789">府中の25curryクロロでカレー実食</a></li><li><a href="2026-12-05.html#a-737ce309">大東京綜合卸売センター抽選会で金券当選</a></li><li><a href="2026-12-05.html#a-fb5b83da">府中市役所通り庭で1月24日にスープマルシェ</a></li></ul></li>
-
-  <li><a href="2026-12-04.html">2026-12-04</a>（7件）
-    <ul class="topics"><li><a href="2026-12-04.html#a-9637e31c">府中市役所にタリーズが12月10日開店</a></li><li><a href="2026-12-04.html#a-31400b98">ラーメン百名店2026に府中市の2店選出</a></li><li><a href="2026-12-04.html#a-d53747d9">ケヤキゲートで12月6日クリスマス行事</a></li></ul></li>
-
-  <li><a href="2026-12-03.html">2026-12-03</a>（11件）
-    <ul class="topics"><li><a href="2026-12-03.html#a-3da2cec0">シェトスヤマザキが来年1月末で閉店へ</a></li><li><a href="2026-12-03.html#a-100e3d7b">中華そば心が来年1月末に多摩市へ移転予定</a></li><li><a href="2026-12-03.html#a-08120a37">府中ルシーニュに哪吒麻辣湯が12月開店</a></li></ul></li>
-
-  <li><a href="2026-12-02.html">2026-12-02</a>（6件）
-    <ul class="topics"><li><a href="2026-12-02.html#a-fd09026e">立呑み晩杯屋京王府中店が府中に出店予定</a></li><li><a href="2026-12-02.html#a-be0939c0">府中うさぎハウスが27年1月9日開設へ</a></li><li><a href="2026-12-02.html#a-2c620637">京王電鉄が大みそかに終夜運転を実施へ</a></li></ul></li>
-
-  <li><a href="2026-12-01.html">2026-12-01</a>（12件）
-    <ul class="topics"><li><a href="2026-12-01.html#a-0299edd7">はぐほんまちが12月1日に開設</a></li><li><a href="2026-12-01.html#a-395033a1">府中市新庁舎で12月19日に内覧会開催</a></li><li><a href="2026-12-01.html#a-7402bdc7">居酒屋樽平府中店が12月30日に閉店</a></li></ul></li>
-
-  <li><a href="2026-11-30.html">2026-11-30</a>（8件）
-    <ul class="topics"><li><a href="2026-11-30.html#a-911eddfc">樽平府中店が12月30日に閉店へ</a></li><li><a href="2026-11-30.html#a-3d1bc7b9">多摩総合医療センター赤字約35億円で5位</a></li><li><a href="2026-11-30.html#a-fe6a018a">ル・シーニュで12月5日と6日に工作教室</a></li></ul></li>
-
-  <li><a href="2026-11-29.html">2026-11-29</a>（8件）
-    <ul class="topics"><li><a href="2026-11-29.html#a-6796ff85">神座武蔵府中ルシーニュ店が開店２年へ</a></li><li><a href="2026-11-29.html#a-2d4931ea">農工大府中のカフェ農食が地元食材を提供</a></li><li><a href="2026-11-29.html#a-b546aa14">府中の陸軍燃料廠引込線跡を巡る動画公開</a></li></ul></li>
-
-  <li><a href="2026-11-28.html">2026-11-28</a>（7件）
-    <ul class="topics"><li><a href="2026-11-28.html#a-cb9d6cee">府中駅前に内視鏡医院が27年4月開院予定</a></li><li><a href="2026-11-28.html#a-2718bccd">BYD AUTO 調布が26年12月開業</a></li><li><a href="2026-11-28.html#a-da2cf154">夫婦が東京競馬場で昼食とレース観戦</a></li></ul></li>
-
-  <li><a href="2026-11-27.html">2026-11-27</a>（6件）
-    <ul class="topics"><li><a href="2026-11-27.html#a-6ff717d4">宮町図書館が閉館しふるさと文庫開館へ</a></li><li><a href="2026-11-27.html#a-2ff79ed8">昼めし旅で２７日に府中市の家庭料理を紹介</a></li><li><a href="2026-11-27.html#a-c4cf1bd3">府中の催し案内する情報誌第20号が発行</a></li></ul></li>
-
-</ul>
 </div>
+</main>
 
-<footer>
 
+<footer class="site-foot">
+  <section class="about">
+    <h2>このサイトについて</h2>
+    <p><b>fuchu-one</b>（府中市の話題・原典一覧）は、東京都府中市の話題を、元の記事（原典）へのリンクつきでまとめるサイトです。</p>
+    <ul>
+      <li>Xアカウント「ふちゅニャン」の投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた記事を、元のURLつきで載せています。</li>
+      <li>記事の説明文（「AI要約」の印）はAIによる要約のため、誤りを含むことがあります。内容は元の記事でご確認ください。</li>
+      <li>イベントカレンダーには、元の記事と照らし合わせて確認した予定だけを載せています。</li>
+    </ul>
+  </section>
+  
 
 <p class="analytics-note">アクセス解析に Cloudflare Web Analytics を使用しています（Cookie は使いません）。</p>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6627e793485f401ebdc89c957cb2bb74"}'></script>
 
 </footer>
 
+<nav class="tabs" aria-label="メニュー">
+  <a href="./" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ホーム</a>
+  <a href="calendar.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>イベント</a>
+  <a href="digest.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>話題</a>
+</nav>
+
 <script>
-// サイト内検索：search.json（タイトル・一行説明・リンク・タグだけ）を最初の入力時に読み込み、すべての語を含む（タグを選べばそのタグの）記事を新しい順に表示する
 (function () {
-  var q = document.getElementById("q"), results = document.getElementById("results"),
-      hits = document.getElementById("hits"), list = document.getElementById("list"), days = document.getElementById("days");
-  var data = null, loading = null, timer = null, MAX = 100;
-  var version = "2026-12-07 00:18";
+  var WD = ["日", "月", "火", "水", "木", "金", "土"];
+  function dt(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function md(s) { var d = dt(s); return (d.getMonth() + 1) + "/" + d.getDate(); }
+  Array.prototype.forEach.call(document.querySelectorAll(".datebox"), function (b) {
+    var d = dt(b.getAttribute("data-date"));
+    b.textContent = (d.getMonth() + 1) + "/" + d.getDate() + "(" + WD[d.getDay()] + ")";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-range]"), function (el) {
+    var r = el.getAttribute("data-range").split("|"); el.textContent = md(r[0]) + " 〜 " + md(r[1]);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-day]"), function (el) {
+    var d = dt(el.getAttribute("data-day")); el.textContent = (d.getMonth() + 1) + "月" + d.getDate() + "日（" + WD[d.getDay()] + "）";
+  });
+
+  // 記事（search.json）とイベント（events.json）をまとめて探す
+  var q = document.getElementById("q"), res = document.getElementById("res"), home = document.getElementById("home");
+  var version = "2026-12-07 00:23", articles = null, events = null, loading = null, timer = null;
   function norm(s) { return (s || "").normalize("NFKC").toLowerCase(); }
+  function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : "#"; }
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
-  function mark(text, terms) {
-    // 表示は元の文字のまま、照合は正規化（全角・半角、大文字・小文字を区別しない）した文字列で行い、一致した語を <mark> で囲む。
-    // 正規化で文字数が変わる場合（㈱ など）は位置がずれるので、大文字・小文字だけ区別しない照合にする
-    var t = text || "", n = norm(t), low = n.length === t.length ? n : t.toLowerCase(), out = "", i = 0;
-    while (i < t.length) {
-      var best = -1, len = 0;
-      terms.forEach(function (w) { var k = low.indexOf(w, i); if (k !== -1 && (best === -1 || k < best)) { best = k; len = w.length; } });
-      if (best === -1) { out += esc(t.slice(i)); break; }
-      out += esc(t.slice(i, best)) + "<mark>" + esc(t.slice(best, best + len)) + "</mark>";
-      i = best + len;
-    }
-    return out;
-  }
   function load() {
     if (!loading) {
-      loading = fetch("search.json?v=" + encodeURIComponent(version)).then(function (r) { return r.json(); })
-        .then(function (d) { data = d.map(function (x) { x._s = norm(x.t + " " + x.b); return x; }); })
-        .catch(function () { data = []; hits.textContent = "検索データを読み込めませんでした。"; });
+      var v = "?v=" + encodeURIComponent(version);
+      loading = Promise.all([
+        fetch("search.json" + v).then(function (r) { return r.json(); }).catch(function () { return []; }),
+        fetch("events.json" + v).then(function (r) { return r.json(); }).catch(function () { return []; })
+      ]).then(function (d) {
+        articles = d[0].map(function (x) { x._s = norm(x.t + " " + x.b); return x; });
+        events = d[1].map(function (x) { x._s = norm([x.title, x.place, x.kind].join(" ")); return x; });
+      });
     }
     return loading;
   }
-  var tagbar = document.getElementById("tagbar"), selectedTag = "";
-  function setTag(t) {
-    selectedTag = t;
-    if (tagbar) Array.prototype.forEach.call(tagbar.querySelectorAll(".tagbtn"), function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-tag") === t ? "true" : "false");
-    });
-    render();
-  }
-  function syncUrl(terms) {
-    // いまの検索条件を URL に反映（そのまま共有できるように）
-    try {
-      var p = new URLSearchParams();
-      if (q.value.trim()) p.set("q", q.value.trim());
-      if (selectedTag) p.set("tag", selectedTag);
-      var s = p.toString();
-      history.replaceState(null, "", location.pathname + (s ? "?" + s : ""));
-    } catch (e) {}
-  }
   function render() {
     var terms = norm(q.value).split(/\s+/).filter(Boolean);
-    syncUrl(terms);
-    if (!terms.length && !selectedTag) { results.hidden = true; days.hidden = false; return; }
+    if (!terms.length) { res.hidden = true; home.hidden = false; return; }
     load().then(function () {
-      var found = data.filter(function (x) {
-        return (!selectedTag || (x.g || []).indexOf(selectedTag) !== -1) &&
-               terms.every(function (w) { return x._s.indexOf(w) !== -1; });
-      });
-      var cond = selectedTag ? "#" + selectedTag + (terms.length ? " かつ キーワード" : "") + "で" : "";
-      hits.textContent = found.length ? cond + found.length + "件見つかりました（新しい順）" + (found.length > MAX ? "。先頭の" + MAX + "件を表示しています" : "")
-                                      : cond + "見つかりませんでした。";
-      list.innerHTML = found.slice(0, MAX).map(function (x) {
-        var chips = (x.g || []).map(function (t) { return '<button type="button" class="tagchip" data-tag="' + esc(t) + '">#' + esc(t) + '</button>'; }).join("");
-        return '<div class="result"><div class="meta"><a href="' + esc(x.d) + '.html">' + esc(x.d) + '</a> ・ ' +
-               (x.p ? '<a href="' + esc(safeUrl(x.p)) + '" rel="nofollow noopener">X上の投稿を見る</a>' : 'ふちゅニャンの投稿以外から集めた記事') + '</div>' +
-               (chips ? '<div class="tagline">' + chips + '</div>' : "") +
-               '<div><a href="' + esc(safeUrl(x.u)) + '" rel="noopener">' + mark(x.t, terms) + '</a></div>' +
-               (x.b ? '<span class="blurb"><span class="ai">AI要約</span>' + mark(x.b, terms) + '</span>' : "") + '</div>';
-      }).join("");
-      results.hidden = false; days.hidden = true;
+      var hit = function (x) { return terms.every(function (w) { return x._s.indexOf(w) !== -1; }); };
+      var ev = events.filter(hit), ar = articles.filter(hit);
+      var qs = encodeURIComponent(q.value.trim());
+      res.innerHTML =
+        '<h3>イベント（' + ev.length + '件）</h3>' +
+        (ev.slice(0, 5).map(function (e) {
+          return '<a class="r" href="calendar.html?event=' + esc(e.id) + '"><small>' + esc(md(e.start) + (e.end !== e.start ? " 〜 " + md(e.end) : "")) + ' ・ ' + esc(e.kind) + '</small>' + esc(e.title) + '</a>';
+        }).join("") || '<p class="lead">見つかりませんでした。</p>') +
+        (ev.length > 5 ? '<a class="more" href="calendar.html?q=' + qs + '">イベントをすべて見る →</a>' : "") +
+        '<h3>記事（' + ar.length + '件）</h3>' +
+        (ar.slice(0, 5).map(function (a) {
+          return '<a class="r" href="' + esc(safeUrl(a.u)) + '" rel="noopener"><small>' + esc(a.d) + '</small>' + esc(a.t) + '</a>';
+        }).join("") || '<p class="lead">見つかりませんでした。</p>') +
+        (ar.length > 5 ? '<a class="more" href="digest.html?q=' + qs + '">記事をすべて見る →</a>' : "");
+      res.hidden = false; home.hidden = true;
     });
   }
   q.addEventListener("focus", load, { once: true });
   q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(render, 150); });
-  // タグボタン：押すとそのタグの記事だけに絞り込む。もう一度押すと解除
-  if (tagbar) tagbar.addEventListener("click", function (e) {
-    var b = e.target.closest(".tagbtn"); if (!b) return;
-    var t = b.getAttribute("data-tag"); setTag(selectedTag === t ? "" : t);
-  });
-  // 検索結果の記事に付いたタグを押しても絞り込める
-  list.addEventListener("click", function (e) {
-    var b = e.target.closest(".tagchip"); if (!b) return;
-    setTag(b.getAttribute("data-tag")); window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-  // ?q=けやき や ?tag=開店 のように URL で条件を渡せる（日別ページのタグからも ?tag= で来る）
-  var params = new URLSearchParams(location.search);
-  if (params.get("q")) q.value = params.get("q");
-  if (params.get("tag")) setTag(params.get("tag")); else if (params.get("q")) render();
 })();
 </script>
 </body>

@@ -2,147 +2,311 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-07 00:18">
-<title>府中市のイベントカレンダー</title>
-<meta property="og:title" content="府中市のイベントカレンダー">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="generated-at" content="2026-12-07 00:23">
+<title>府中市のイベントカレンダー ─ fuchu-one</title>
+<meta property="og:title" content="府中市のイベントカレンダー ─ fuchu-one">
 <meta property="og:description" content="東京都府中市のイベント・キャンペーンなどの予定を、元の記事へのリンクつきでまとめたカレンダーです。">
 <meta name="twitter:card" content="summary">
+
 <style>
-  body { font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #1f2328; line-height: 1.7; }
-  h1 { font-size: 1.4rem; margin-bottom: .2rem; }
-  .lead { color: #59636e; font-size: .9rem; }
-  .bar { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .75rem 0; }
-  .btn { font: inherit; font-size: .85rem; line-height: 1.4; color: #0969da; background: #fff; border: 1px solid #b6e3ff; border-radius: 999px; padding: .25rem .8rem; cursor: pointer; }
-  .btn[aria-pressed="true"] { color: #fff; background: #0969da; border-color: #0969da; }
-  .views { margin-left: auto; display: flex; gap: .3rem; }
-  .ev { border: 1px solid #d1d9e0; border-radius: 8px; padding: .6rem .9rem; margin: .6rem 0; }
-  .ev.past { opacity: .55; }
-  .ev .when { font-size: .85rem; font-weight: 600; }
-  .ev .meta { font-size: .8rem; color: #59636e; }
-  .ev .meta a { color: inherit; }
-  .chip { display: inline-block; font-size: .7rem; color: #0969da; background: #ddf4ff; border-radius: 999px; padding: 0 .5rem; margin-right: .25rem; }
-  .empty { color: #59636e; }
-  .more { font: inherit; font-size: .85rem; background: none; border: 0; color: #0969da; cursor: pointer; padding: 0; text-decoration: underline; }
-  #month { margin-top: .5rem; }
-  .fc { font-size: .85rem; }
-  .fc .fc-toolbar-title { font-size: 1.1rem; }
-  .fc-event.past { opacity: .5; }
-  #detail { position: fixed; inset: auto 0 0 0; max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid #d1d9e0; border-radius: 12px 12px 0 0; box-shadow: 0 -4px 16px rgba(0,0,0,.12); padding: 1rem 1.2rem 1.4rem; z-index: 10; }
-  #detail .close { float: right; font: inherit; background: none; border: 0; font-size: 1.2rem; cursor: pointer; color: #59636e; }
+  :root { --bg: #f7f6f2; --card: #fff; --ink: #1f2328; --mute: #59636e; --line: #e5e3dc; --accent: #2f6b4f; --accent-soft: #ecfdf5; --nav: 60px; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7;
+         padding-bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 8px); }
+  a { color: var(--accent); }
+  main { max-width: 760px; margin: 0 auto; padding: 0 16px 24px; }
+  .topbar { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 12px 16px 6px; }
+  .logo { text-decoration: none; color: var(--ink); line-height: 1.25; }
+  .logo b { font-size: 19px; letter-spacing: .02em; }
+  .logo b span { color: var(--accent); }
+  .logo small { display: block; font-size: 11px; color: var(--mute); }
+  .topnav { margin-left: auto; display: none; gap: 4px; }
+  .topnav a { text-decoration: none; color: var(--mute); font-size: 14px; padding: 6px 10px; border-radius: 8px; }
+  .topnav a.active { color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+  nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; height: calc(var(--nav) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
+             background: var(--card); border-top: 1px solid var(--line); display: flex; z-index: 20; }
+  nav.tabs a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: var(--mute); font-size: 11px; }
+  nav.tabs svg { width: 22px; height: 22px; }
+  nav.tabs a.active { color: var(--accent); font-weight: 700; }
+  @media (min-width: 760px) {
+    .topnav { display: flex; }
+    nav.tabs { display: none; }
+    body { padding-bottom: 0; }
+    /* パソコンでは横スクロールにせず折り返す（横に回せないマウスでも全部選べるように） */
+    .chips, .tagbar { flex-wrap: wrap; overflow-x: visible; }
+    main .strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); overflow-x: visible; }
+    main .strip .long { width: auto; }
+  }
+  h1 { font-size: 1.3rem; margin: .6rem 0 .3rem; line-height: 1.4; }
+  h2.sec { font-size: 1rem; margin: 1.4rem 0 .5rem; display: flex; align-items: baseline; justify-content: space-between; }
+  h2.sec a { font-size: .8rem; font-weight: normal; text-decoration: none; }
+  .lead { color: var(--mute); font-size: .85rem; margin: .2rem 0 .8rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  .ai { font-size: .68rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; margin-right: .3rem; color: var(--mute); }
+  .oncal { display: inline-flex; align-items: center; gap: 3px; font-size: .75rem; background: var(--accent-soft); color: #065f46; border: 1px solid #a7f3d0;
+           border-radius: 999px; padding: 1px 8px; text-decoration: none; white-space: nowrap; }
+  footer { max-width: 760px; margin: 2rem auto 0; padding: 0 16px; font-size: .8rem; color: var(--mute); }
+  .site-foot { border-top: 1px solid var(--line); padding-top: 1rem; padding-bottom: 1rem; }
+  .about h2 { font-size: .85rem; color: var(--ink); margin: 0 0 .3rem; }
+  .about p { margin: 0 0 .3rem; }
+  .about ul { margin: 0; padding-left: 1.1rem; }
+  .about li { margin: .15rem 0; }
+  .analytics-note { color: var(--mute); font-size: .72rem; }
   [hidden] { display: none !important; }
-  footer { margin-top: 2rem; font-size: .85rem; }
-  .analytics-note { color: #59636e; font-size: .75rem; }
+</style>
+<style>
+  .filters { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 16px; margin: 0 -16px; border-bottom: 1px solid var(--line); }
+  .row1 { display: flex; gap: 8px; align-items: center; }
+  #q { flex: 1; min-width: 0; font-size: 15px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+  .views { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; flex: none; }
+  .views button { font: inherit; font-size: 13px; border: 0; background: var(--card); color: var(--mute); padding: 6px 12px; cursor: pointer; }
+  .views button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 8px 0 2px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 5px 11px; cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 5px; }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .chip .n { font-size: 11px; opacity: .7; }
+  .chip.on { color: #fff; border-color: transparent; }
+  h2.sec { margin-top: 1rem; }
+  .strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  .strip::-webkit-scrollbar { display: none; }
+  .long { flex: none; width: 210px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid; border-radius: 8px; padding: 8px 10px; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+  .long .t { font-size: .88rem; font-weight: 600; line-height: 1.35; }
+  .long .s { font-size: .75rem; color: var(--mute); margin-top: 2px; }
+  .dh { font-size: .82rem; font-weight: 700; color: var(--mute); margin: .9rem 0 .3rem; }
+  .dh.today { color: var(--accent); }
+  .ev { display: flex; gap: 10px; width: 100%; text-align: left; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 0 0 6px; cursor: pointer; }
+  .ev .bar { flex: none; width: 4px; border-radius: 2px; }
+  .ev .t { font-size: .92rem; font-weight: 600; line-height: 1.4; }
+  .ev .s { font-size: .76rem; color: var(--mute); }
+  .past { opacity: .5; }
+  .empty { color: var(--mute); font-size: .9rem; }
+  .more { font: inherit; font-size: .85rem; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; text-decoration: underline; margin: .6rem 0; }
+  mark { background: #fef08a; color: inherit; padding: 0; }
+  #month { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px; margin-top: 10px; }
+  .fc { font-size: 12.5px; }
+  .fc .fc-toolbar-title { font-size: 16px; }
+  .fc .fc-button { padding: 4px 8px; font-size: 12px; }
+  .fc-event.past { opacity: .45; }
+  #sheet { position: fixed; left: 0; right: 0; bottom: 0; max-width: 640px; margin: 0 auto; background: var(--card); border-radius: 14px 14px 0 0; box-shadow: 0 -6px 24px rgba(0,0,0,.18);
+           padding: 16px 16px calc(22px + env(safe-area-inset-bottom)); transform: translateY(110%); visibility: hidden; transition: transform .2s, visibility 0s .2s; z-index: 30; max-height: 75vh; overflow: auto; }
+  #sheet.open { transform: none; visibility: visible; transition: transform .2s; }
+  #sheet h2 { font-size: 1.05rem; margin: 0 28px 6px 0; line-height: 1.4; }
+  #sheet .r { font-size: .88rem; margin: 5px 0; }
+  #sheet .k { color: var(--mute); display: inline-block; min-width: 3.5em; }
+  #sheet .kind { font-size: .78rem; }
+  #sheet .close { position: absolute; right: 12px; top: 8px; border: 0; background: none; font-size: 24px; color: var(--mute); cursor: pointer; }
+  #sheet .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  #sheet .btn { font-size: .85rem; padding: 7px 12px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; }
+  #sheet .btn.sub { background: var(--accent-soft); color: #065f46; }
+  .note { font-size: .75rem; color: var(--mute); margin-top: 1rem; }
 </style>
 </head>
 <body>
-<h1>府中市のイベントカレンダー</h1>
-<p class="lead">東京都府中市のイベント・キャンペーンなどの予定です。各予定から元の記事（原典）を確認できます。日時・内容は変わることがあるので、お出かけの前に元の記事でご確認ください。</p>
 
-
-<div class="bar" id="tagbar" role="group" aria-label="タグで絞り込む">
-  <button type="button" class="btn" data-tag="" aria-pressed="true">すべて</button>
-  <button type="button" class="btn" data-tag="開店" aria-pressed="false">#開店</button>
-  <button type="button" class="btn" data-tag="閉店" aria-pressed="false">#閉店</button>
-  <button type="button" class="btn" data-tag="イベント" aria-pressed="false">#イベント</button>
-  <button type="button" class="btn" data-tag="暮らし" aria-pressed="false">#暮らし</button>
-  <button type="button" class="btn" data-tag="マネー" aria-pressed="false">#マネー</button>
-  <button type="button" class="btn" data-tag="行政・まちづくり" aria-pressed="false">#行政・まちづくり</button>
-  <button type="button" class="btn" data-tag="子育て・教育" aria-pressed="false">#子育て・教育</button>
+<header class="topbar">
+  <a class="logo" href="./"><b>fuchu<span>-one</span></b><small>府中市の話題・原典一覧</small></a>
+  <nav class="topnav" aria-label="メニュー">
+    <a href="./" class="">ホーム</a>
+    <a href="calendar.html" class="active">イベント</a>
+    <a href="digest.html" class="">話題</a>
+  </nav>
+</header>
+<main>
+<div class="filters">
+  <div class="row1">
+    <input type="search" id="q" placeholder="キーワード（例：市役所 マルシェ）" aria-label="キーワードで絞り込む" autocomplete="off" enterkeyhint="search">
+    <div class="views" role="group" aria-label="表示">
+      <button type="button" id="v-list" aria-pressed="true">リスト</button>
+      <button type="button" id="v-month" aria-pressed="false">月</button>
+    </div>
+  </div>
+  <div class="chips" id="chips">
+    <button type="button" class="chip" data-kind="">すべて</button>
+    <button type="button" class="chip" data-kind="暮らし" data-color="#a16207"><span class="dot" style="background:#a16207"></span>暮らし<span class="n">16</span></button>
+  </div>
 </div>
 
-<div class="bar">
-  <span class="views" role="group" aria-label="表示">
-    <button type="button" class="btn" id="v-list" aria-pressed="true">一覧</button>
-    <button type="button" class="btn" id="v-month" aria-pressed="false">月</button>
-  </span>
+<div id="listView">
+  <div id="longWrap" hidden>
+    <h2 class="sec">開催中・期間中のイベント</h2>
+    <div class="strip" id="longs"></div>
+  </div>
+  <div id="list"></div>
 </div>
-
-<div id="list"></div>
 <div id="month" hidden></div>
+<p class="note">元の記事と照らし合わせて確認した予定だけを載せています。日時・内容は変わることがあるので、お出かけの前に元の記事でご確認ください。</p>
+</main>
 
-<div id="detail" hidden role="dialog" aria-live="polite"></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="予定の詳細">
+  <button type="button" class="close" aria-label="閉じる">×</button>
+  <div id="sheetBody"></div>
+</div>
 
-<footer><a href="./">まとめページの一覧へ</a>
 
+<footer class="site-foot">
+  <section class="about">
+    <h2>このサイトについて</h2>
+    <p><b>fuchu-one</b>（府中市の話題・原典一覧）は、東京都府中市の話題を、元の記事（原典）へのリンクつきでまとめるサイトです。</p>
+    <ul>
+      <li>Xアカウント「ふちゅニャン」の投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた記事を、元のURLつきで載せています。</li>
+      <li>記事の説明文（「AI要約」の印）はAIによる要約のため、誤りを含むことがあります。内容は元の記事でご確認ください。</li>
+      <li>イベントカレンダーには、元の記事と照らし合わせて確認した予定だけを載せています。</li>
+    </ul>
+  </section>
+  
 
 <p class="analytics-note">アクセス解析に Cloudflare Web Analytics を使用しています（Cookie は使いません）。</p>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6627e793485f401ebdc89c957cb2bb74"}'></script>
 
 </footer>
 
+<nav class="tabs" aria-label="メニュー">
+  <a href="./" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ホーム</a>
+  <a href="calendar.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>イベント</a>
+  <a href="digest.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>話題</a>
+</nav>
+
 <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/locales/ja.global.min.js"></script>
 <script>
 (function () {
-  var TODAY = "2026-12-07", version = "2026-12-07 00:18";
-  var data = [], tag = "", showPast = false, view = "list", cal = null;
-  var list = document.getElementById("list"), month = document.getElementById("month"), detail = document.getElementById("detail");
+  var TODAY = "2026-12-07", version = "2026-12-07 00:23";
+  var data = [], kinds = new Set(), view = "list", showPast = false, cal = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var q = $("q"), sheet = $("sheet");
+  var WD = ["日", "月", "火", "水", "木", "金", "土"];
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
-  var WD = ["日", "月", "火", "水", "木", "金", "土"];
-  function jp(d) { var t = new Date(d + "T00:00:00"); return (t.getMonth() + 1) + "/" + t.getDate() + "（" + WD[t.getDay()] + "）"; }
-  function when(e) { return (e.start === e.end ? jp(e.start) : jp(e.start) + " 〜 " + jp(e.end)) + (e.time ? " " + e.time : ""); }
-  function nextDay(d) { var t = new Date(d + "T00:00:00"); t.setDate(t.getDate() + 1); return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0"); }
-  function shown() { return data.filter(function (e) { return !tag || e.tags.indexOf(tag) !== -1; }); }
-  function card(e) {
-    var src = safeUrl(e.url);
-    return '<div class="ev' + (e.end < TODAY ? ' past' : '') + '">' +
-      '<div class="when">' + esc(when(e)) + '</div>' +
-      '<div>' + (src ? '<a href="' + esc(src) + '" rel="noopener">' + esc(e.title) + '</a>' : esc(e.title)) + '</div>' +
-      '<div class="meta">' + e.tags.map(function (t) { return '<span class="chip">#' + esc(t) + '</span>'; }).join("") +
-      (e.place ? esc(e.place) : "") +
-      (e.day ? ' ・ <a href="' + esc(e.day) + '.html">' + esc(e.day) + ' のまとめ</a>' : "") + '</div></div>';
+  function dt(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function md(s) { var d = dt(s); return (d.getMonth() + 1) + "/" + d.getDate(); }
+  function mdw(s) { var d = dt(s); return (d.getMonth() + 1) + "/" + d.getDate() + "（" + WD[d.getDay()] + "）"; }
+  function when(e) { return (e.start === e.end ? mdw(e.start) : mdw(e.start) + " 〜 " + mdw(e.end)) + (e.time ? " " + e.time : ""); }
+  function nextDay(s) { var d = dt(s); d.setDate(d.getDate() + 1); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function norm(s) { return String(s || "").normalize("NFKC").toLowerCase(); }
+  function terms() { return norm(q.value).split(/\s+/).filter(Boolean); }
+  function mark(text) {
+    var t = terms(), src = String(text || ""), n = norm(src);
+    if (!t.length || n.length !== src.length) return esc(src);
+    var on = new Array(src.length).fill(false);
+    t.forEach(function (w) { var i = n.indexOf(w); while (i >= 0) { for (var k = i; k < i + w.length; k++) on[k] = true; i = n.indexOf(w, i + 1); } });
+    var out = "", open = false;
+    for (var i = 0; i < src.length; i++) { if (on[i] && !open) { out += "<mark>"; open = true; } if (!on[i] && open) { out += "</mark>"; open = false; } out += esc(src[i]); }
+    return out + (open ? "</mark>" : "");
+  }
+  function visible() {
+    var t = terms();
+    return data.filter(function (e) {
+      if (kinds.size && !kinds.has(e.kind)) return false;
+      if (!t.length) return true;
+      var hay = norm([e.title, e.place, e.kind, e.time].join(" "));
+      return t.every(function (w) { return hay.indexOf(w) !== -1; });
+    });
+  }
+  function item(e) {
+    return '<button type="button" class="ev' + (e.end < TODAY ? " past" : "") + '" data-id="' + esc(e.id) + '">' +
+      '<span class="bar" style="background:' + esc(e.color) + '"></span><span><span class="t">' + mark(e.title) + '</span><br>' +
+      '<span class="s">' + esc([e.start !== e.end ? md(e.start) + "〜" + md(e.end) : "", e.time, e.place, e.kind].filter(Boolean).join(" ・ ")) + '</span></span></button>';
   }
   function renderList() {
-    var all = shown(), past = all.filter(function (e) { return e.end < TODAY; }), now = all.filter(function (e) { return e.end >= TODAY; });
-    var rows = showPast ? past.concat(now) : now;
-    list.innerHTML = (past.length ? '<p><button type="button" class="more" id="past">' + (showPast ? "終わった予定を隠す" : "終わった予定も見る（" + past.length + "件）") + '</button></p>' : "") +
-      (rows.length ? rows.map(card).join("") : '<p class="empty">これからの予定はまだありません。</p>');
-    var b = document.getElementById("past");
-    if (b) b.addEventListener("click", function () { showPast = !showPast; renderList(); });
+    var all = visible();
+    // 開催中＝期間の長い予定のうち、今日すでに始まっていてまだ終わっていないもの（まだ始まっていないものは日付の位置へ）
+    var longs = all.filter(function (e) { return e.long && e.start <= TODAY && e.end >= TODAY; });
+    $("longWrap").hidden = !longs.length;
+    $("longs").innerHTML = longs.map(function (e) {
+      return '<button type="button" class="long" style="border-left-color:' + esc(e.color) + '" data-id="' + esc(e.id) + '"><div class="t">' + mark(e.title) + '</div><div class="s">' + esc(md(e.start) + " 〜 " + md(e.end)) + ' ・ ' + esc(e.kind) + '</div></button>';
+    }).join("");
+    var shorts = all.filter(function (e) { return longs.indexOf(e) === -1; });
+    var past = shorts.filter(function (e) { return e.end < TODAY; }), next = shorts.filter(function (e) { return e.end >= TODAY; });
+    var rows = (showPast ? past : []).concat(next), html = "", cur = "";
+    rows.forEach(function (e) {
+      var key = e.start < TODAY && e.end >= TODAY ? TODAY : e.start;
+      if (key !== cur) { cur = key; html += '<div class="dh' + (key === TODAY ? " today" : "") + '">' + esc(mdw(key)) + (key === TODAY ? " 今日" : "") + '</div>'; }
+      html += item(e);
+    });
+    $("list").innerHTML = (past.length ? '<button type="button" class="more" id="pastBtn">' + (showPast ? "終わった予定を隠す" : "終わった予定も見る（" + past.length + "件）") + '</button>' : "") +
+      (html || '<p class="empty">' + (all.length ? "これからの予定はありません。" : "この条件の予定はありません。") + '</p>');
+    var b = $("pastBtn"); if (b) b.addEventListener("click", function () { showPast = !showPast; renderList(); });
   }
   function renderMonth() {
-    var events = shown().map(function (e, i) {
-      return { id: String(data.indexOf(e)), title: e.title, start: e.start, end: nextDay(e.end), allDay: true,
-               classNames: e.end < TODAY ? ["past"] : [] };
-    });
-    if (!window.FullCalendar) { month.innerHTML = '<p class="empty">カレンダーを読み込めませんでした。「一覧」でご覧ください。</p>'; return; }
+    if (!window.FullCalendar) { $("month").innerHTML = '<p class="empty">カレンダーを読み込めませんでした。「リスト」でご覧ください。</p>'; return; }
     if (!cal) {
-      cal = new FullCalendar.Calendar(month, {
-        locale: "ja", initialView: "dayGridMonth", initialDate: TODAY, height: "auto", dayMaxEvents: 4,
-        headerToolbar: { left: "prev,next today", center: "title", right: "" },
-        eventClick: function (info) { info.jsEvent.preventDefault(); show(data[+info.event.id]); }
+      cal = new FullCalendar.Calendar($("month"), {
+        locale: "ja", initialView: "dayGridMonth", initialDate: TODAY, height: "auto", dayMaxEventRows: 3,
+        headerToolbar: { left: "prev,next today", center: "title", right: "" }, buttonText: { today: "今日" },
+        eventClick: function (info) { info.jsEvent.preventDefault(); open(info.event.id); }
       });
       cal.render();
     }
     cal.removeAllEvents();
-    cal.addEventSource(events);
+    cal.addEventSource(visible().map(function (e) {
+      return { id: e.id, title: e.title, start: e.start, end: nextDay(e.end), allDay: true, backgroundColor: e.color, borderColor: e.color, classNames: e.end < TODAY ? ["past"] : [] };
+    }));
   }
-  function show(e) {
-    detail.innerHTML = '<button type="button" class="close" aria-label="閉じる">×</button>' + card(e);
-    detail.hidden = false;
-    detail.querySelector(".close").addEventListener("click", function () { detail.hidden = true; });
+  function open(id) {
+    var e = data.filter(function (x) { return x.id === id; })[0]; if (!e) return;
+    var src = safeUrl(e.url);
+    $("sheetBody").innerHTML = '<h2>' + esc(e.title) + '</h2>' +
+      '<div class="r kind" style="color:' + esc(e.color) + '">● ' + esc(e.kind) + '</div>' +
+      '<div class="r"><span class="k">日時</span>' + esc(when(e)) + '</div>' +
+      (e.place ? '<div class="r"><span class="k">場所</span>' + esc(e.place) + '</div>' : "") +
+      '<div class="btns">' + (src ? '<a class="btn" href="' + esc(src) + '" rel="noopener" target="_blank">元の記事を開く</a>' : "") +
+      (e.day ? '<a class="btn sub" href="' + esc(e.day) + '.html' + (e.anchor ? "#" + esc(e.anchor) : "") + '">紹介された日の話題（' + esc(md(e.day)) + '）</a>' : "") + '</div>';
+    sheet.classList.add("open");
+  }
+  function close() { sheet.classList.remove("open"); }
+  function sync() {
+    try {
+      var p = new URLSearchParams();
+      if (q.value.trim()) p.set("q", q.value.trim());
+      if (kinds.size) p.set("kinds", Array.from(kinds).join(","));
+      if (view !== "list") p.set("view", view);
+      var s = p.toString(); history.replaceState(null, "", location.pathname + (s ? "?" + s : ""));
+    } catch (e) {}
   }
   function render() {
-    try { var p = new URLSearchParams(); if (tag) p.set("tag", tag); if (view !== "list") p.set("view", view);
-          var s = p.toString(); history.replaceState(null, "", location.pathname + (s ? "?" + s : "")); } catch (e) {}
-    list.hidden = view !== "list"; month.hidden = view !== "month"; detail.hidden = true;
-    document.getElementById("v-list").setAttribute("aria-pressed", view === "list");
-    document.getElementById("v-month").setAttribute("aria-pressed", view === "month");
-    var bar = document.getElementById("tagbar");
-    if (bar) Array.prototype.forEach.call(bar.querySelectorAll(".btn"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-tag") === tag); });
+    sync();
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (b) {
+      var k = b.getAttribute("data-kind"), on = k ? kinds.has(k) : kinds.size === 0;
+      b.classList.toggle("on", on); b.style.background = on ? (b.getAttribute("data-color") || "var(--ink)") : "";
+      var dot = b.querySelector(".dot"); if (dot) dot.style.background = on ? "#fff" : b.getAttribute("data-color");
+    });
+    $("v-list").setAttribute("aria-pressed", view === "list"); $("v-month").setAttribute("aria-pressed", view === "month");
+    $("listView").hidden = view !== "list"; $("month").hidden = view !== "month";
     if (view === "list") renderList(); else renderMonth();
   }
-  var bar = document.getElementById("tagbar");
-  if (bar) bar.addEventListener("click", function (e) { var b = e.target.closest(".btn"); if (!b) return; tag = b.getAttribute("data-tag"); render(); });
-  document.getElementById("v-list").addEventListener("click", function () { view = "list"; render(); });
-  document.getElementById("v-month").addEventListener("click", function () { view = "month"; render(); });
-  var params = new URLSearchParams(location.search);
-  tag = params.get("tag") || ""; view = params.get("view") === "month" ? "month" : "list";
-  fetch("events.json?v=" + encodeURIComponent(version)).then(function (r) { return r.json(); })
-    .then(function (d) { data = d; render(); })
-    .catch(function () { list.innerHTML = '<p class="empty">予定を読み込めませんでした。</p>'; });
+  $("chips").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip"); if (!b) return;
+    var k = b.getAttribute("data-kind");
+    if (!k) kinds.clear(); else if (kinds.has(k)) kinds.delete(k); else kinds.add(k);
+    render();
+  });
+  document.querySelector("main").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-id]"); if (b) open(b.getAttribute("data-id"));
+  });
+  sheet.querySelector(".close").addEventListener("click", close);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  $("v-list").addEventListener("click", function () { view = "list"; render(); });
+  $("v-month").addEventListener("click", function () { view = "month"; render(); });
+  var timer; q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(render, 150); });
+  q.addEventListener("keydown", function (e) { if (e.key === "Enter") q.blur(); });
+
+  var p = new URLSearchParams(location.search);
+  q.value = p.get("q") || "";
+  (p.get("kinds") || "").split(",").filter(Boolean).forEach(function (k) { kinds.add(k); });
+  view = p.get("view") === "month" ? "month" : "list";
+  fetch("events.json?v=" + encodeURIComponent(version)).then(function (r) { return r.json(); }).then(function (d) {
+    data = d; render();
+    var id = p.get("event");
+    if (id) {
+      var e = data.filter(function (x) { return x.id === id; })[0];
+      if (e && e.end < TODAY) { showPast = true; render(); }
+      if (e && cal) cal.gotoDate(e.start);
+      open(id);
+    }
+  }).catch(function () { $("list").innerHTML = '<p class="empty">予定を読み込めませんでした。</p>'; });
 })();
 </script>
 </body>
