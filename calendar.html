@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-06 22:55">
+<meta name="generated-at" content="2026-12-06 23:12">
 <title>府中市のイベントカレンダー</title>
 <meta property="og:title" content="府中市のイベントカレンダー">
 <meta property="og:description" content="東京都府中市のイベント・キャンペーンなどの予定を、元の記事へのリンクつきでまとめたカレンダーです。">
@@ -40,6 +40,16 @@
 <p class="lead">東京都府中市のイベント・キャンペーンなどの予定です。各予定から元の記事（原典）を確認できます。日時・内容は変わることがあるので、お出かけの前に元の記事でご確認ください。</p>
 
 
+<div class="bar" id="tagbar" role="group" aria-label="タグで絞り込む">
+  <button type="button" class="btn" data-tag="" aria-pressed="true">すべて</button>
+  <button type="button" class="btn" data-tag="開店" aria-pressed="false">#開店</button>
+  <button type="button" class="btn" data-tag="閉店" aria-pressed="false">#閉店</button>
+  <button type="button" class="btn" data-tag="イベント" aria-pressed="false">#イベント</button>
+  <button type="button" class="btn" data-tag="暮らし" aria-pressed="false">#暮らし</button>
+  <button type="button" class="btn" data-tag="行政・まちづくり" aria-pressed="false">#行政・まちづくり</button>
+  <button type="button" class="btn" data-tag="子育て・教育" aria-pressed="false">#子育て・教育</button>
+</div>
+
 <div class="bar">
   <span class="views" role="group" aria-label="表示">
     <button type="button" class="btn" id="v-list" aria-pressed="true">一覧</button>
@@ -64,7 +74,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/locales/ja.global.min.js"></script>
 <script>
 (function () {
-  var TODAY = "2026-12-06", version = "2026-12-06 22:55";
+  var TODAY = "2026-12-06", version = "2026-12-06 23:12";
   var data = [], tag = "", showPast = false, view = "list", cal = null;
   var list = document.getElementById("list"), month = document.getElementById("month"), detail = document.getElementById("detail");
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
