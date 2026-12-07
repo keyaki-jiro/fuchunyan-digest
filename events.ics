@@ -1,0 +1,774 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//fuchu-one//events//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:fuchu-one 府中のイベント
+X-WR-CALDESC:東京都府中市のイベント（元の記事と照らし
+ 合わせて確認した予定）
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:086a11af@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+SUMMARY:花屋-檸檬 閉店（9:30〜17:00）
+DESCRIPTION:時間：9:30〜17:00\n種類：開店・閉店\n元の記事
+ ：https://ameblo.jp/hanacupid/entry-12980243950.html\nfuchu-one：https:/
+ /keyaki-jiro.github.io/fuchunyan-digest/calendar.html?event=086a11af\n日
+ 時・内容は元の記事でご確認ください。
+CATEGORIES:開店・閉店
+TRANSP:TRANSPARENT
+LOCATION:花屋-檸檬
+URL:https://ameblo.jp/hanacupid/entry-12980243950.html
+END:VEVENT
+BEGIN:VEVENT
+UID:5bc689e0-start@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:ふちゅPayでドドンと20%ポイント還元キャンペーン
+ ＆抽選キャンペーン（開始）
+DESCRIPTION:期間：2026-12-01〜2027-01-08\n種類：お得・キャン
+ ペーン\n元の記事：https://fuchupay.jp/campaign/campaign_20261201_1
+ \nfuchu-one：https://keyaki-jiro.github.io/fuchunyan-digest/calendar.html
+ ?event=5bc689e0\n日時・内容は元の記事でご確認ください。
+CATEGORIES:お得・キャンペーン
+TRANSP:TRANSPARENT
+LOCATION:ふちゅPay全加盟店
+URL:https://fuchupay.jp/campaign/campaign_20261201_1
+END:VEVENT
+BEGIN:VEVENT
+UID:5bc689e0-end@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:ふちゅPayでドドンと20%ポイント還元キャンペーン
+ ＆抽選キャンペーン（最終日）
+DESCRIPTION:期間：2026-12-01〜2027-01-08\n種類：お得・キャン
+ ペーン\n元の記事：https://fuchupay.jp/campaign/campaign_20261201_1
+ \nfuchu-one：https://keyaki-jiro.github.io/fuchunyan-digest/calendar.html
+ ?event=5bc689e0\n日時・内容は元の記事でご確認ください。
+CATEGORIES:お得・キャンペーン
+TRANSP:TRANSPARENT
+LOCATION:ふちゅPay全加盟店
+URL:https://fuchupay.jp/campaign/campaign_20261201_1
+END:VEVENT
+BEGIN:VEVENT
+UID:07b79153@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261207
+SUMMARY:クリスマスワークショップ開催（10:30〜 / 14:00頃〜
+ ）
+DESCRIPTION:時間：10:30〜 / 14:00頃〜\n種類：アート・体験\n
+ 元の記事：https://tokyofuchu.goguynet.jp/2026/11/30/christmasfuchu\nf
+ uchu-one：https://keyaki-jiro.github.io/fuchunyan-digest/calendar.html?ev
+ ent=07b79153\n日時・内容は元の記事でご確認ください。
+CATEGORIES:アート・体験
+TRANSP:TRANSPARENT
+LOCATION:ル・シーニュ2階 GIGコート
+URL:https://tokyofuchu.goguynet.jp/2026/11/30/christmasfuchu
+END:VEVENT
+BEGIN:VEVENT
+UID:161a299e@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261207
+SUMMARY:中村紅雅 書道パフォーマンス（11:00〜、15:30〜）
+DESCRIPTION:時間：11:00〜、15:30〜\n種類：アート・体験\n元
+ の記事：https://prtimes.jp/main/html/rd/p/000000012.000090600.html\nfu
+ chu-one：https://keyaki-jiro.github.io/fuchunyan-digest/calendar.html?eve
+ nt=161a299e\n日時・内容は元の記事でご確認ください。
+CATEGORIES:アート・体験
+TRANSP:TRANSPARENT
+LOCATION:府中けやきテラス
+URL:https://prtimes.jp/main/html/rd/p/000000012.000090600.html
+END:VEVENT
+BEGIN:VEVENT
+UID:5ac18b86@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:ケヤキゲート クリスマスイベント（11:30〜16:00）
+DESCRIPTION:時間：11:30〜16:00\n種類：季節行事\n元の記事：h
+ ttps://www.hotel-keyakigate.jp/information\nfuchu-one：https://keyaki-jir
+ o.github.io/fuchunyan-digest/calendar.html?event=5ac18b86\n日時・内容
+ は元の記事でご確認ください。
+CATEGORIES:季節行事
+TRANSP:TRANSPARENT
+LOCATION:ホテル ケヤキゲート 東京府中 2階 多目的スペー
+ ス
+URL:https://www.hotel-keyakigate.jp/information
+END:VEVENT
+BEGIN:VEVENT
+UID:1fc05cdc@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:哪吒麻辣湯 ル・シーニュ１号店 オープン（11:00〜
+ 23:00）
+DESCRIPTION:時間：11:00〜23:00\n種類：開店・閉店\n元の記事
+ ：https://hongkongtei.com/list_6/38.html\nfuchu-one：https://keyaki-jiro
+ .github.io/fuchunyan-digest/calendar.html?event=1fc05cdc\n日時・内容
+ は元の記事でご確認ください。
+CATEGORIES:開店・閉店
+TRANSP:TRANSPARENT
+LOCATION:武蔵府中ル・シーニュ1階
+URL:https://hongkongtei.com/list_6/38.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2a2949a9@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:タリーズコーヒー 府中市役所店 開業（9:00〜）
+DESCRIPTION:時間：9:00〜\n種類：開店・閉店\n元の記事：http
+ s://www.res-keio.co.jp/\nfuchu-one：https://keyaki-jiro.github.io/fuchuny
+ an-digest/calendar.html?event=2a2949a9\n日時・内容は元の記事で
+ ご確認ください。
+CATEGORIES:開店・閉店
+TRANSP:TRANSPARENT
+LOCATION:府中市役所はなれ1階
+URL:https://www.res-keio.co.jp/
+END:VEVENT
+BEGIN:VEVENT
+UID:e4473914@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:タリーズコーヒー・ローソン オープン（9:00〜）
+DESCRIPTION:時間：9:00〜\n種類：開店・閉店\n元の記事：http
+ s://www.city.fuchu.tokyo.jp/gyosei/shincyosha/shincyoshakoji/shintyousyana
+ irannkai.html\nfuchu-one：https://keyaki-jiro.github.io/fuchunyan-digest/
+ calendar.html?event=e4473914\n日時・内容は元の記事でご確認
+ ください。
+CATEGORIES:開店・閉店
+TRANSP:TRANSPARENT
+LOCATION:府中市新庁舎「はなれ」1階
+URL:https://www.city.fuchu.tokyo.jp/gyosei/shincyosha/shincyoshakoji/shinty
+ ousyanairannkai.html
+END:VEVENT
+BEGIN:VEVENT
+UID:3df18127-start@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:郵便と／の美術（開始）
+DESCRIPTION:期間：2026-12-12〜2027-02-21\n時間：10:00〜17:00\n種
+ 類：アート・体験\n元の記事：https://lp.p.pia.jp/article/news/
+ 528818/index.html?detail=true\nfuchu-one：https://keyaki-jiro.github.io/f
+ uchunyan-digest/calendar.html?event=3df18127\n日時・内容は元の記
+ 事でご確認ください。
+CATEGORIES:アート・体験
+TRANSP:TRANSPARENT
+LOCATION:府中市美術館
+URL:https://lp.p.pia.jp/article/news/528818/index.html?detail=true
+END:VEVENT
+BEGIN:VEVENT
+UID:3df18127-end@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:郵便と／の美術（最終日）
+DESCRIPTION:期間：2026-12-12〜2027-02-21\n時間：10:00〜17:00\n種
+ 類：アート・体験\n元の記事：https://lp.p.pia.jp/article/news/
+ 528818/index.html?detail=true\nfuchu-one：https://keyaki-jiro.github.io/f
+ uchunyan-digest/calendar.html?event=3df18127\n日時・内容は元の記
+ 事でご確認ください。
+CATEGORIES:アート・体験
+TRANSP:TRANSPARENT
+LOCATION:府中市美術館
+URL:https://lp.p.pia.jp/article/news/528818/index.html?detail=true
+END:VEVENT
+BEGIN:VEVENT
+UID:e3ccfea8@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:飲食店「辰己や」オープン（11:00〜）
+DESCRIPTION:時間：11:00〜\n種類：開店・閉店\n元の記事：htt
+ ps://www.fuchu-doc.co.jp/20261204/5728?amp=1\nfuchu-one：https://keyaki-j
+ iro.github.io/fuchunyan-digest/calendar.html?event=e3ccfea8\n日時・内
+ 容は元の記事でご確認ください。
+CATEGORIES:開店・閉店
+TRANSP:TRANSPARENT
+LOCATION:大東京綜合卸売センター 第1通路
+URL:https://www.fuchu-doc.co.jp/20261204/5728?amp=1
+END:VEVENT
+BEGIN:VEVENT
+UID:bff79f62@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:府中市新庁舎内覧会（14:00〜16:30）
+DESCRIPTION:時間：14:00〜16:30\n種類：行政\n元の記事：https:/
+ /www.city.fuchu.tokyo.jp/gyosei/shincyosha/shincyoshakoji/shintyousyanaira
+ nnkai.html\nfuchu-one：https://keyaki-jiro.github.io/fuchunyan-digest/cal
+ endar.html?event=bff79f62\n日時・内容は元の記事でご確認く
+ ださい。
+CATEGORIES:行政
+TRANSP:TRANSPARENT
+LOCATION:府中市新庁舎
+URL:https://www.city.fuchu.tokyo.jp/gyosei/shincyosha/shincyoshakoji/shinty
+ ousyanairannkai.html
+END:VEVENT
+BEGIN:VEVENT
+UID:ce6e0e33@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:サンタさんがミッテンにやってくる！（11:30〜12:00
+ 、14:00〜14:30、16:00〜16:30）
+DESCRIPTION:時間：11:30〜12:00、14:00〜14:30、16:00〜16:30\n種類
+ ：季節行事\n元の記事：https://tokyofuchu.goguynet.jp/2026/12/07/
+ mittensantafuchu\nfuchu-one：https://keyaki-jiro.github.io/fuchunyan-dige
+ st/calendar.html?event=ce6e0e33\n日時・内容は元の記事でご確
+ 認ください。
+CATEGORIES:季節行事
+TRANSP:TRANSPARENT
+LOCATION:ミッテン府中
+URL:https://tokyofuchu.goguynet.jp/2026/12/07/mittensantafuchu
+END:VEVENT
+BEGIN:VEVENT
+UID:b194247d@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:中央図書館 雑誌の無料配布（9:00〜22:00）
+DESCRIPTION:時間：9:00〜22:00\n種類：暮らし\n元の記事：https
+ ://library.city.fuchu.tokyo.jp/other/202612magazinerecycle.html\nfuchu-one
+ ：https://keyaki-jiro.github.io/fuchunyan-digest/calendar.html?event=b194
+ 247d\n日時・内容は元の記事でご確認ください。
+CATEGORIES:暮らし
+TRANSP:TRANSPARENT
+LOCATION:ルミエール府中
+URL:https://library.city.fuchu.tokyo.jp/other/202612magazinerecycle.html
+END:VEVENT
+BEGIN:VEVENT
+UID:36964304@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:サンタさんがミッテンにやってくる！（11:30〜12:00
+ 、14:00〜14:30、16:00〜16:30）
+DESCRIPTION:時間：11:30〜12:00、14:00〜14:30、16:00〜16:30\n種類
+ ：季節行事\n元の記事：https://tokyofuchu.goguynet.jp/2026/12/07/
+ mittensantafuchu\nfuchu-one：https://keyaki-jiro.github.io/fuchunyan-dige
+ st/calendar.html?event=36964304\n日時・内容は元の記事でご確
+ 認ください。
+CATEGORIES:季節行事
+TRANSP:TRANSPARENT
+LOCATION:ミッテン府中
+URL:https://tokyofuchu.goguynet.jp/2026/12/07/mittensantafuchu
+END:VEVENT
+BEGIN:VEVENT
+UID:c3b0f18c@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:サンタさんがミッテンにやってくる！（11:30〜12:00
+ 、14:00〜14:30、16:00〜16:30）
+DESCRIPTION:時間：11:30〜12:00、14:00〜14:30、16:00〜16:30\n種類
+ ：季節行事\n元の記事：https://tokyofuchu.goguynet.jp/2026/12/07/
+ mittensantafuchu\nfuchu-one：https://keyaki-jiro.github.io/fuchunyan-dige
+ st/calendar.html?event=c3b0f18c\n日時・内容は元の記事でご確
+ 認ください。
+CATEGORIES:季節行事
+TRANSP:TRANSPARENT
+LOCATION:ミッテン府中
+URL:https://tokyofuchu.goguynet.jp/2026/12/07/mittensantafuchu
+END:VEVENT
+BEGIN:VEVENT
+UID:1882ec78@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:直会スタンド宮 閉店
+DESCRIPTION:種類：開店・閉店\n元の記事：https://www.instagram.
+ com/p/DfDx1oAtshW\nfuchu-one：https://keyaki-jiro.github.io/fuchunyan-dig
+ est/calendar.html?event=1882ec78\n日時・内容は元の記事でご確
+ 認ください。
+CATEGORIES:開店・閉店
+TRANSP:TRANSPARENT
+LOCATION:直会スタンド宮
+URL:https://www.instagram.com/p/DfDx1oAtshW
+END:VEVENT
+BEGIN:VEVENT
+UID:2d4ec7d5@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:大衆居酒屋 樽平 府中店 閉店
+DESCRIPTION:種類：開店・閉店\n元の記事：https://mikke-fuchu.co
+ m/feed\nfuchu-one：https://keyaki-jiro.github.io/fuchunyan-digest/calenda
+ r.html?event=2d4ec7d5\n日時・内容は元の記事でご確認くださ
+ い。
+CATEGORIES:開店・閉店
+TRANSP:TRANSPARENT
+LOCATION:大衆居酒屋 樽平 府中店
+URL:https://mikke-fuchu.com/feed
+END:VEVENT
+BEGIN:VEVENT
+UID:c4941f0f@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:府中市新庁舎 全面稼働
+DESCRIPTION:種類：行政\n元の記事：https://www.city.fuchu.tokyo.jp
+ /gyosei/shincyosha/shincyoshakoji/shintyousyanairannkai.html\nfuchu-one：
+ https://keyaki-jiro.github.io/fuchunyan-digest/calendar.html?event=c4941f0
+ f\n日時・内容は元の記事でご確認ください。
+CATEGORIES:行政
+TRANSP:TRANSPARENT
+LOCATION:府中市新庁舎
+URL:https://www.city.fuchu.tokyo.jp/gyosei/shincyosha/shincyoshakoji/shinty
+ ousyanairannkai.html
+END:VEVENT
+BEGIN:VEVENT
+UID:01fc0e54@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:府中うさぎハウス 開設（13:00〜18:00）
+DESCRIPTION:時間：13:00〜18:00\n種類：開店・閉店\n元の記事
+ ：https://usagi-support.org/archives/10269\nfuchu-one：https://keyaki-ji
+ ro.github.io/fuchunyan-digest/calendar.html?event=01fc0e54\n日時・内
+ 容は元の記事でご確認ください。
+CATEGORIES:開店・閉店
+TRANSP:TRANSPARENT
+LOCATION:府中うさぎハウス（平井ビル3階）
+URL:https://usagi-support.org/archives/10269
+END:VEVENT
+BEGIN:VEVENT
+UID:3f890987-start@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:ふちゅPay フーちゃんポイント還元キャンペーン（
+ 開始）
+DESCRIPTION:期間：2027-01-09〜2027-02-11\n種類：お得・キャン
+ ペーン\n元の記事：https://fuchupay.jp/news/news20261202\nfuchu-one
+ ：https://keyaki-jiro.github.io/fuchunyan-digest/calendar.html?event=3f89
+ 0987\n日時・内容は元の記事でご確認ください。
+CATEGORIES:お得・キャンペーン
+TRANSP:TRANSPARENT
+LOCATION:府中市商店街連合会加盟のふちゅPay加盟店
+URL:https://fuchupay.jp/news/news20261202
+END:VEVENT
+BEGIN:VEVENT
+UID:3f890987-end@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:ふちゅPay フーちゃんポイント還元キャンペーン（
+ 最終日）
+DESCRIPTION:期間：2027-01-09〜2027-02-11\n種類：お得・キャン
+ ペーン\n元の記事：https://fuchupay.jp/news/news20261202\nfuchu-one
+ ：https://keyaki-jiro.github.io/fuchunyan-digest/calendar.html?event=3f89
+ 0987\n日時・内容は元の記事でご確認ください。
+CATEGORIES:お得・キャンペーン
+TRANSP:TRANSPARENT
+LOCATION:府中市商店街連合会加盟のふちゅPay加盟店
+URL:https://fuchupay.jp/news/news20261202
+END:VEVENT
+BEGIN:VEVENT
+UID:fc28ea0f@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:特急 開運成田山初詣武蔵野号 運転
+DESCRIPTION:種類：交通\n元の記事：https://media.jreast.co.jp/arti
+ cles/7052\nfuchu-one：https://keyaki-jiro.github.io/fuchunyan-digest/cale
+ ndar.html?event=fc28ea0f\n日時・内容は元の記事でご確認くだ
+ さい。
+CATEGORIES:交通
+TRANSP:TRANSPARENT
+LOCATION:府中本町駅
+URL:https://media.jreast.co.jp/articles/7052
+END:VEVENT
+BEGIN:VEVENT
+UID:bd357878@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:親子里芋煮会（10:30〜12:30）
+DESCRIPTION:時間：10:30〜12:30\n種類：季節行事\n元の記事：h
+ ttps://www.city.fuchu.tokyo.jp/kurashi/nogyonituite/nogyokoen/nougyoukouen
+ oyakosatoimo.html\nfuchu-one：https://keyaki-jiro.github.io/fuchunyan-dig
+ est/calendar.html?event=bd357878\n日時・内容は元の記事でご確
+ 認ください。
+CATEGORIES:季節行事
+TRANSP:TRANSPARENT
+LOCATION:西府町農業公園
+URL:https://www.city.fuchu.tokyo.jp/kurashi/nogyonituite/nogyokoen/nougyouk
+ ouenoyakosatoimo.html
+END:VEVENT
+BEGIN:VEVENT
+UID:36da5733@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:図書館講演会「クマは府中に現れるのか」（14:00
+ 〜16:00）
+DESCRIPTION:時間：14:00〜16:00\n種類：学び・講演\n元の記事
+ ：https://library.city.fuchu.tokyo.jp/event/20270117kumahafuchuniarawarer
+ unoka.html\nfuchu-one：https://keyaki-jiro.github.io/fuchunyan-digest/cal
+ endar.html?event=36da5733\n日時・内容は元の記事でご確認く
+ ださい。
+CATEGORIES:学び・講演
+TRANSP:TRANSPARENT
+LOCATION:ルミエール府中１階 第１・２会議室
+URL:https://library.city.fuchu.tokyo.jp/event/20270117kumahafuchuniarawarer
+ unoka.html
+END:VEVENT
+BEGIN:VEVENT
+UID:5ab20807@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:フチュウ スープマルシェ 2027（10:00〜15:00）
+DESCRIPTION:時間：10:00〜15:00\n種類：グルメ・マルシェ\n元
+ の記事：https://machidukuri-fuchu.jp/fuchu-soup-marche-2027\nfuchu-one
+ ：https://keyaki-jiro.github.io/fuchunyan-digest/calendar.html?event=5ab2
+ 0807\n日時・内容は元の記事でご確認ください。
+CATEGORIES:グルメ・マルシェ
+TRANSP:TRANSPARENT
+LOCATION:府中市役所「通り庭」
+URL:https://machidukuri-fuchu.jp/fuchu-soup-marche-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:38a22605-start@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:郷土の森 梅まつり（開始）
+DESCRIPTION:期間：2027-01-30〜2027-03-07\n時間：9:00〜17:00（入
+ 館16時まで）\n種類：季節行事\n元の記事：https://go2senkyo
+ .com/seijika/176740/posts/1602547\nfuchu-one：https://keyaki-jiro.github.
+ io/fuchunyan-digest/calendar.html?event=38a22605\n日時・内容は元の
+ 記事でご確認ください。
+CATEGORIES:季節行事
+TRANSP:TRANSPARENT
+LOCATION:府中市郷土の森博物館
+URL:https://go2senkyo.com/seijika/176740/posts/1602547
+END:VEVENT
+BEGIN:VEVENT
+UID:38a22605-end@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:郷土の森 梅まつり（最終日）
+DESCRIPTION:期間：2027-01-30〜2027-03-07\n時間：9:00〜17:00（入
+ 館16時まで）\n種類：季節行事\n元の記事：https://go2senkyo
+ .com/seijika/176740/posts/1602547\nfuchu-one：https://keyaki-jiro.github.
+ io/fuchunyan-digest/calendar.html?event=38a22605\n日時・内容は元の
+ 記事でご確認ください。
+CATEGORIES:季節行事
+TRANSP:TRANSPARENT
+LOCATION:府中市郷土の森博物館
+URL:https://go2senkyo.com/seijika/176740/posts/1602547
+END:VEVENT
+BEGIN:VEVENT
+UID:7d59d2ab@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270222
+SUMMARY:梅のライトアップ
+DESCRIPTION:種類：季節行事\n元の記事：https://go2senkyo.com/sei
+ jika/176740/posts/1602547\nfuchu-one：https://keyaki-jiro.github.io/fuchu
+ nyan-digest/calendar.html?event=7d59d2ab\n日時・内容は元の記事
+ でご確認ください。
+CATEGORIES:季節行事
+TRANSP:TRANSPARENT
+LOCATION:府中市郷土の森博物館
+URL:https://go2senkyo.com/seijika/176740/posts/1602547
+END:VEVENT
+BEGIN:VEVENT
+UID:92e56117@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:フェブラリーS（GⅠ）
+DESCRIPTION:種類：G1レース\n元の記事：https://jra.jp/datafile/se
+ iseki/replay/2027/g1.html\nfuchu-one：https://keyaki-jiro.github.io/fuchu
+ nyan-digest/calendar.html?event=92e56117\n日時・内容は元の記事
+ でご確認ください。
+CATEGORIES:G1レース
+TRANSP:TRANSPARENT
+LOCATION:東京競馬場
+URL:https://jra.jp/datafile/seiseki/replay/2027/g1.html
+END:VEVENT
+BEGIN:VEVENT
+UID:79b4a9e4@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
+SUMMARY:梅のライトアップ
+DESCRIPTION:種類：季節行事\n元の記事：https://go2senkyo.com/sei
+ jika/176740/posts/1602547\nfuchu-one：https://keyaki-jiro.github.io/fuchu
+ nyan-digest/calendar.html?event=79b4a9e4\n日時・内容は元の記事
+ でご確認ください。
+CATEGORIES:季節行事
+TRANSP:TRANSPARENT
+LOCATION:府中市郷土の森博物館
+URL:https://go2senkyo.com/seijika/176740/posts/1602547
+END:VEVENT
+BEGIN:VEVENT
+UID:b42c4214@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270301
+SUMMARY:梅のライトアップ
+DESCRIPTION:種類：季節行事\n元の記事：https://go2senkyo.com/sei
+ jika/176740/posts/1602547\nfuchu-one：https://keyaki-jiro.github.io/fuchu
+ nyan-digest/calendar.html?event=b42c4214\n日時・内容は元の記事
+ でご確認ください。
+CATEGORIES:季節行事
+TRANSP:TRANSPARENT
+LOCATION:府中市郷土の森博物館
+URL:https://go2senkyo.com/seijika/176740/posts/1602547
+END:VEVENT
+BEGIN:VEVENT
+UID:c7394f54@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:東京競馬場 フリーパスの日
+DESCRIPTION:種類：お得・キャンペーン\n元の記事：https://ww
+ w.jra.go.jp/facilities/freepass/2027.html\nfuchu-one：https://keyaki-jiro
+ .github.io/fuchunyan-digest/calendar.html?event=c7394f54\n日時・内容
+ は元の記事でご確認ください。
+CATEGORIES:お得・キャンペーン
+TRANSP:TRANSPARENT
+LOCATION:東京競馬場
+URL:https://www.jra.go.jp/facilities/freepass/2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2243d1eb@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:NHKマイルC（GⅠ）
+DESCRIPTION:種類：G1レース\n元の記事：https://jra.jp/datafile/se
+ iseki/replay/2027/g1.html\nfuchu-one：https://keyaki-jiro.github.io/fuchu
+ nyan-digest/calendar.html?event=2243d1eb\n日時・内容は元の記事
+ でご確認ください。
+CATEGORIES:G1レース
+TRANSP:TRANSPARENT
+LOCATION:東京競馬場
+URL:https://jra.jp/datafile/seiseki/replay/2027/g1.html
+END:VEVENT
+BEGIN:VEVENT
+UID:5e4b26c0@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:ヴィクトリアマイル（GⅠ）
+DESCRIPTION:種類：G1レース\n元の記事：https://jra.jp/datafile/se
+ iseki/replay/2027/g1.html\nfuchu-one：https://keyaki-jiro.github.io/fuchu
+ nyan-digest/calendar.html?event=5e4b26c0\n日時・内容は元の記事
+ でご確認ください。
+CATEGORIES:G1レース
+TRANSP:TRANSPARENT
+LOCATION:東京競馬場
+URL:https://jra.jp/datafile/seiseki/replay/2027/g1.html
+END:VEVENT
+BEGIN:VEVENT
+UID:aee70c1f@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:オークス（GⅠ）
+DESCRIPTION:種類：G1レース\n元の記事：https://jra.jp/datafile/se
+ iseki/replay/2027/g1.html\nfuchu-one：https://keyaki-jiro.github.io/fuchu
+ nyan-digest/calendar.html?event=aee70c1f\n日時・内容は元の記事
+ でご確認ください。
+CATEGORIES:G1レース
+TRANSP:TRANSPARENT
+LOCATION:東京競馬場
+URL:https://jra.jp/datafile/seiseki/replay/2027/g1.html
+END:VEVENT
+BEGIN:VEVENT
+UID:f807a3f0@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270531
+SUMMARY:日本ダービー（GⅠ）
+DESCRIPTION:種類：G1レース\n元の記事：https://jra.jp/datafile/se
+ iseki/replay/2027/g1.html\nfuchu-one：https://keyaki-jiro.github.io/fuchu
+ nyan-digest/calendar.html?event=f807a3f0\n日時・内容は元の記事
+ でご確認ください。
+CATEGORIES:G1レース
+TRANSP:TRANSPARENT
+LOCATION:東京競馬場
+URL:https://jra.jp/datafile/seiseki/replay/2027/g1.html
+END:VEVENT
+BEGIN:VEVENT
+UID:d108c0db@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270606
+DTEND;VALUE=DATE:20270607
+SUMMARY:安田記念（GⅠ）
+DESCRIPTION:種類：G1レース\n元の記事：https://jra.jp/datafile/se
+ iseki/replay/2027/g1.html\nfuchu-one：https://keyaki-jiro.github.io/fuchu
+ nyan-digest/calendar.html?event=d108c0db\n日時・内容は元の記事
+ でご確認ください。
+CATEGORIES:G1レース
+TRANSP:TRANSPARENT
+LOCATION:東京競馬場
+URL:https://jra.jp/datafile/seiseki/replay/2027/g1.html
+END:VEVENT
+BEGIN:VEVENT
+UID:66b9bc86@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270621
+SUMMARY:東京競馬場 フリーパスの日
+DESCRIPTION:種類：お得・キャンペーン\n元の記事：https://ww
+ w.jra.go.jp/facilities/freepass/2027.html\nfuchu-one：https://keyaki-jiro
+ .github.io/fuchunyan-digest/calendar.html?event=66b9bc86\n日時・内容
+ は元の記事でご確認ください。
+CATEGORIES:お得・キャンペーン
+TRANSP:TRANSPARENT
+LOCATION:東京競馬場
+URL:https://www.jra.go.jp/facilities/freepass/2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:426d4c73@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20271002
+DTEND;VALUE=DATE:20271003
+SUMMARY:東京競馬場 フリーパスの日
+DESCRIPTION:種類：お得・キャンペーン\n元の記事：https://ww
+ w.jra.go.jp/facilities/freepass/2027.html\nfuchu-one：https://keyaki-jiro
+ .github.io/fuchunyan-digest/calendar.html?event=426d4c73\n日時・内容
+ は元の記事でご確認ください。
+CATEGORIES:お得・キャンペーン
+TRANSP:TRANSPARENT
+LOCATION:東京競馬場
+URL:https://www.jra.go.jp/facilities/freepass/2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:b2e7adc4@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20271003
+DTEND;VALUE=DATE:20271004
+SUMMARY:東京競馬場 フリーパスの日
+DESCRIPTION:種類：お得・キャンペーン\n元の記事：https://ww
+ w.jra.go.jp/facilities/freepass/2027.html\nfuchu-one：https://keyaki-jiro
+ .github.io/fuchunyan-digest/calendar.html?event=b2e7adc4\n日時・内容
+ は元の記事でご確認ください。
+CATEGORIES:お得・キャンペーン
+TRANSP:TRANSPARENT
+LOCATION:東京競馬場
+URL:https://www.jra.go.jp/facilities/freepass/2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:5109d456@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271010
+SUMMARY:東京競馬場 フリーパスの日
+DESCRIPTION:種類：お得・キャンペーン\n元の記事：https://ww
+ w.jra.go.jp/facilities/freepass/2027.html\nfuchu-one：https://keyaki-jiro
+ .github.io/fuchunyan-digest/calendar.html?event=5109d456\n日時・内容
+ は元の記事でご確認ください。
+CATEGORIES:お得・キャンペーン
+TRANSP:TRANSPARENT
+LOCATION:東京競馬場
+URL:https://www.jra.go.jp/facilities/freepass/2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:35824b9d@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20271010
+DTEND;VALUE=DATE:20271011
+SUMMARY:東京競馬場 フリーパスの日
+DESCRIPTION:種類：お得・キャンペーン\n元の記事：https://ww
+ w.jra.go.jp/facilities/freepass/2027.html\nfuchu-one：https://keyaki-jiro
+ .github.io/fuchunyan-digest/calendar.html?event=35824b9d\n日時・内容
+ は元の記事でご確認ください。
+CATEGORIES:お得・キャンペーン
+TRANSP:TRANSPARENT
+LOCATION:東京競馬場
+URL:https://www.jra.go.jp/facilities/freepass/2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:1fe7a40e@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20271011
+DTEND;VALUE=DATE:20271012
+SUMMARY:東京競馬場 フリーパスの日
+DESCRIPTION:種類：お得・キャンペーン\n元の記事：https://ww
+ w.jra.go.jp/facilities/freepass/2027.html\nfuchu-one：https://keyaki-jiro
+ .github.io/fuchunyan-digest/calendar.html?event=1fe7a40e\n日時・内容
+ は元の記事でご確認ください。
+CATEGORIES:お得・キャンペーン
+TRANSP:TRANSPARENT
+LOCATION:東京競馬場
+URL:https://www.jra.go.jp/facilities/freepass/2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:a247957e@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:天皇賞（秋）（GⅠ）
+DESCRIPTION:種類：G1レース\n元の記事：https://jra.jp/datafile/se
+ iseki/replay/2027/g1.html\nfuchu-one：https://keyaki-jiro.github.io/fuchu
+ nyan-digest/calendar.html?event=a247957e\n日時・内容は元の記事
+ でご確認ください。
+CATEGORIES:G1レース
+TRANSP:TRANSPARENT
+LOCATION:東京競馬場
+URL:https://jra.jp/datafile/seiseki/replay/2027/g1.html
+END:VEVENT
+BEGIN:VEVENT
+UID:d57bf5a9@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:東京競馬場 フリーパスの日
+DESCRIPTION:種類：お得・キャンペーン\n元の記事：https://ww
+ w.jra.go.jp/facilities/freepass/2027.html\nfuchu-one：https://keyaki-jiro
+ .github.io/fuchunyan-digest/calendar.html?event=d57bf5a9\n日時・内容
+ は元の記事でご確認ください。
+CATEGORIES:お得・キャンペーン
+TRANSP:TRANSPARENT
+LOCATION:東京競馬場
+URL:https://www.jra.go.jp/facilities/freepass/2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:f19602b5@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20271128
+DTEND;VALUE=DATE:20271129
+SUMMARY:ジャパンC（GⅠ）
+DESCRIPTION:種類：G1レース\n元の記事：https://jra.jp/datafile/se
+ iseki/replay/2027/g1.html\nfuchu-one：https://keyaki-jiro.github.io/fuchu
+ nyan-digest/calendar.html?event=f19602b5\n日時・内容は元の記事
+ でご確認ください。
+CATEGORIES:G1レース
+TRANSP:TRANSPARENT
+LOCATION:東京競馬場
+URL:https://jra.jp/datafile/seiseki/replay/2027/g1.html
+END:VEVENT
+BEGIN:VEVENT
+UID:88f2da80@fuchu-one
+DTSTAMP:20261207T143303Z
+DTSTART;VALUE=DATE:20271129
+DTEND;VALUE=DATE:20271130
+SUMMARY:東京競馬場 フリーパスの日
+DESCRIPTION:種類：お得・キャンペーン\n元の記事：https://ww
+ w.jra.go.jp/facilities/freepass/2027.html\nfuchu-one：https://keyaki-jiro
+ .github.io/fuchunyan-digest/calendar.html?event=88f2da80\n日時・内容
+ は元の記事でご確認ください。
+CATEGORIES:お得・キャンペーン
+TRANSP:TRANSPARENT
+LOCATION:東京競馬場
+URL:https://www.jra.go.jp/facilities/freepass/2027.html
+END:VEVENT
+END:VCALENDAR

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="generated-at" content="2026-12-07 23:06">
+<meta name="generated-at" content="2026-12-07 23:33">
 <title>fuchu-one ─ 府中市の話題・原典一覧</title>
 <meta property="og:title" content="fuchu-one ─ 府中市の話題・原典一覧">
 <meta property="og:description" content="東京都府中市の話題を、元の記事（原典）へのリンクつきで毎日まとめています。府中市のイベントカレンダーもあります。">
@@ -72,6 +72,7 @@
   .up .t { font-size: .88rem; font-weight: 600; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .up .s { font-size: .72rem; color: var(--mute); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .empty { padding: 12px; color: var(--mute); font-size: .9rem; }
+  .sec .wk { font-size: .8rem; font-weight: 600; color: var(--mute); margin-left: 4px; }
   .strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
   .strip::-webkit-scrollbar { display: none; }
   .long { flex: none; width: 210px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid; border-radius: 8px; padding: 8px 10px; text-decoration: none; color: inherit; }
@@ -141,6 +142,18 @@
 
 </div>
 
+<h2 class="sec" id="weekend">今週末の府中 <small class="wk">12/12（土）・13（日）</small></h2>
+<div class="card">
+
+  <a class="up" href="calendar.html?event=3df18127">
+    <div class="datebox" style="background:#7c3aed" data-date="2026-12-12"></div>
+    <div class="b"><div class="t">郵便と／の美術</div><div class="s">この日から〜2/21・10:00〜17:00・府中市美術館</div></div>
+  </a>
+
+</div>
+
+
+
 <h2 class="sec">開催中・期間中のイベント <a href="calendar.html">カレンダーへ →</a></h2>
 <div class="strip">
 
@@ -170,14 +183,14 @@
     <div class="b"><div class="t">タリーズコーヒー・ローソン オープン</div><div class="s">9:00〜・府中市新庁舎「はなれ」1階</div></div>
   </a>
 
-  <a class="up" href="calendar.html?event=3df18127">
-    <div class="datebox" style="background:#7c3aed" data-date="2026-12-12"></div>
-    <div class="b"><div class="t">郵便と／の美術</div><div class="s">〜2/21・10:00〜17:00・府中市美術館</div></div>
-  </a>
-
   <a class="up" href="calendar.html?event=e3ccfea8">
     <div class="datebox" style="background:#db2777" data-date="2026-12-15"></div>
     <div class="b"><div class="t">飲食店「辰己や」オープン</div><div class="s">11:00〜・大東京綜合卸売センター 第1通路</div></div>
+  </a>
+
+  <a class="up" href="calendar.html?event=bff79f62">
+    <div class="datebox" style="background:#475569" data-date="2026-12-19"></div>
+    <div class="b"><div class="t">府中市新庁舎内覧会</div><div class="s">14:00〜16:30・府中市新庁舎</div></div>
   </a>
 
 </div>
@@ -228,7 +241,7 @@
 
   // 記事（search.json）とイベント（events.json）をまとめて探す
   var q = document.getElementById("q"), res = document.getElementById("res"), home = document.getElementById("home");
-  var version = "2026-12-07 23:06", articles = null, events = null, loading = null, timer = null;
+  var version = "2026-12-07 23:33", articles = null, events = null, loading = null, timer = null;
   function norm(s) { return (s || "").normalize("NFKC").toLowerCase(); }
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : "#"; }

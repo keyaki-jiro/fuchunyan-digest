@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="generated-at" content="2026-12-07 23:06">
+<meta name="generated-at" content="2026-12-07 23:33">
 <title>府中市のイベントカレンダー ─ fuchu-one</title>
 <meta property="og:title" content="府中市のイベントカレンダー ─ fuchu-one">
 <meta property="og:description" content="東京都府中市のイベント・キャンペーンなどの予定を、元の記事へのリンクつきでまとめたカレンダーです。">
@@ -101,6 +101,14 @@
   #sheet .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   #sheet .btn { font-size: .85rem; padding: 7px 12px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; }
   #sheet .btn.sub { background: var(--accent-soft); color: #065f46; }
+  .subbar { display: flex; justify-content: flex-end; margin-top: 6px; }
+  .subbtn { font-size: .78rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--accent); cursor: pointer; font-family: inherit; }
+  .subscribe { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 1rem; font-size: .88rem; }
+  .subscribe summary { cursor: pointer; font-weight: 600; }
+  .subscribe p { margin: 8px 0 4px; font-size: .8rem; color: var(--mute); line-height: 1.6; }
+  .subscribe .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .subscribe .btn { font-size: .85rem; padding: 7px 12px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; }
+  .subscribe .btn.sub { background: var(--accent-soft); color: #065f46; }
   .note { font-size: .75rem; color: var(--mute); margin-top: 1rem; }
 </style>
 </head>
@@ -136,6 +144,7 @@
     <button type="button" class="chip" data-kind="G1レース" data-color="#15803d"><span class="dot" style="background:#15803d"></span>G1レース<span class="n">8</span></button>
     <button type="button" class="chip" data-kind="暮らし" data-color="#a16207"><span class="dot" style="background:#a16207"></span>暮らし<span class="n">1</span></button>
   </div>
+  <div class="subbar"><button type="button" class="subbtn" id="sub-open">📆 スマホのカレンダーに追加</button></div>
 </div>
 
 <div id="listView">
@@ -146,6 +155,16 @@
   <div id="list"></div>
 </div>
 <div id="month" hidden></div>
+<details class="subscribe" id="subscribe">
+  <summary>📆 スマホのカレンダーに追加（購読）</summary>
+  <p>一度登録すると、ここに載る府中のイベントが、お使いのカレンダーアプリに自動で入ります（追加・変更も数時間ごとに反映）。</p>
+  <div class="btns">
+    <a class="btn" id="sub-apple" href="#">iPhone・Mac</a>
+    <a class="btn" id="sub-google" href="#" target="_blank" rel="noopener">Googleカレンダー</a>
+    <button type="button" class="btn sub" id="sub-copy">URL をコピー</button>
+  </div>
+  <p>Googleカレンダーはパソコンのブラウザで開くと登録できます（スマホのアプリには、登録後に自動で出ます）。ほかのアプリは、コピーした URL を「URL で照会・購読」に貼ってください。</p>
+</details>
 <p class="note">元の記事と照らし合わせて確認した予定だけを載せています。日時・内容は変わることがあるので、お出かけの前に元の記事でご確認ください。</p>
 </main>
 
@@ -182,7 +201,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/locales/ja.global.min.js"></script>
 <script>
 (function () {
-  var TODAY = "2026-12-07", version = "2026-12-07 23:06";
+  var TODAY = "2026-12-07", version = "2026-12-07 23:33";
   var data = [], kinds = new Set(), view = "list", showPast = false, cal = null;
   var $ = function (id) { return document.getElementById(id); };
   var q = $("q"), sheet = $("sheet");
@@ -286,6 +305,23 @@
     $("listView").hidden = view !== "list"; $("month").hidden = view !== "month";
     if (view === "list") renderList(); else renderMonth();
   }
+  (function () {
+    var ics = new URL("events.ics", location.href).href;
+    var webcal = ics.replace(/^https?:/, "webcal:");
+    $("sub-apple").href = webcal;
+    $("sub-google").href = "https://calendar.google.com/calendar/r?cid=" + encodeURIComponent(webcal);
+    $("sub-open").addEventListener("click", function () {
+      var d = $("subscribe");
+      d.open = true;
+      d.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    $("sub-copy").addEventListener("click", function () {
+      var b = this;
+      (navigator.clipboard ? navigator.clipboard.writeText(ics) : Promise.reject()).then(function () {
+        b.textContent = "コピーしました";
+      }, function () { window.prompt("この URL をコピーしてください", ics); });
+    });
+  })();
   $("chips").addEventListener("click", function (e) {
     var b = e.target.closest(".chip"); if (!b) return;
     var k = b.getAttribute("data-kind");
