@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-08 00:44">
+<meta name="generated-at" content="2026-12-08 00:52">
 <title>開店・閉店マップ ─ fuchu-one</title>
 <meta name="description" content="東京都府中市で開店・閉店したお店を地図で。元の記事へのリンクつき。">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
@@ -109,12 +109,13 @@
     <button type="button" class="chip close" data-k="閉店" aria-pressed="true"><span class="dot" style="background:#b91c1c"></span>閉店<span class="n" id="n-close"></span></button>
     <div class="selects">
       <select class="period" id="sort" aria-label="並び順">
-        <option value="new" selected>新着順</option>
-        <option value="date">日付順</option>
+        <option value="date" selected>日付順</option>
+        <option value="new">新着順</option>
       </select>
       <select class="period" id="period" aria-label="期間（開店日・閉店日がこの期間内か、これから）" title="開店日・閉店日（書かれていなければ記事の日付）がこの期間内の店と、これから開店・閉店する店">
+        <option value="-1" selected>これから</option>
         <option value="30">1か月</option>
-        <option value="90" selected>3か月</option>
+        <option value="90">3か月</option>
         <option value="365">1年</option>
         <option value="0">すべて</option>
       </select>
@@ -123,7 +124,7 @@
 </div>
 <div id="map" role="region" aria-label="地図"></div>
 <div class="list" id="list"></div>
-<p class="note">記事で紹介された開店・閉店のお店です。期間（1か月・3か月・1年）は、開店日・閉店日（書かれていなければ記事の日付）がその期間内のお店と、これから開店・閉店するお店です。地図の位置は記事の住所・店名から自動で探したもので、ずれることがあります。営業日・閉店日は元の記事でご確認ください。地図：© OpenStreetMap contributors</p>
+<p class="note">記事で紹介された開店・閉店のお店です。「これから」は、開店日・閉店日が今日以降のお店です（日付が記事に書かれていないお店は出ません）。1か月・3か月・1年は、開店日・閉店日（書かれていなければ記事の日付）がその期間内のお店と、これから開店・閉店するお店です。地図の位置は記事の住所・店名から自動で探したもので、ずれることがあります。営業日・閉店日は元の記事でご確認ください。地図：© OpenStreetMap contributors</p>
 </main>
 
 <div id="sheet" role="dialog" aria-modal="true" aria-label="お店の詳細">
@@ -166,7 +167,10 @@
   function md(d) { return d ? (+d.slice(5, 7)) + "/" + (+d.slice(8, 10)) : ""; }
   function daysAgo(d) { return (new Date(today) - new Date(d)) / 86400000; }
   // 期間：開店日・閉店日（なければ記事の日付）が、今日から days 日前まで。これから開店・閉店する店は必ず入れる
-  function inPeriod(x, days) { return !days || daysAgo(x.shop_date || x.date) <= days; }
+  function inPeriod(x, days) {
+    if (days < 0) return !!x.shop_date && x.shop_date >= today;  // これから：開店日・閉店日が今日以降の店だけ（日付のない店は出さない）
+    return !days || daysAgo(x.shop_date || x.date) <= days;
+  }
   function on(k) { return document.querySelector('.chip[data-k="' + k + '"]').getAttribute("aria-pressed") === "true"; }
   function pinIcon(k) {
     return L.divIcon({ className: "", iconSize: [26, 26], iconAnchor: [13, 26],
@@ -215,7 +219,7 @@
     $("list").innerHTML = rows.map(function (x, i) {
       return '<div class="item' + (x.lat ? "" : " nomap") + '" data-i="' + all.indexOf(x) + '"><span class="badge" style="background:' + COLORS[x.kind] + '">' + esc(x.kind) + "</span>" +
         '<div><div class="t">' + esc(x.name) + '</div><div class="s">' + esc(x.when || md(x.date) + " の記事") + (x.area ? "・" + esc(x.area) : "") + "</div></div></div>";
-    }).join("") || '<p class="note">この条件のお店はありません。</p>';
+    }).join("") || '<p class="note">' + (days < 0 ? "これから開店・閉店するお店は、いまはありません。「1か月」などに切り替えると、最近のお店が見られます。" : "この条件のお店はありません。") + "</p>";
   }
   $("list").addEventListener("click", function (e) {
     var el = e.target.closest(".item"); if (!el) return;
