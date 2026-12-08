@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-09 01:38">
+<meta name="generated-at" content="2026-12-09 03:25">
 <title>2026年11月の府中 ─ fuchu-one</title>
 <meta name="description" content="2026年11月の東京都府中市の話題のまとめ。記事29件・開店3・閉店1。元の記事へのリンクつき。">
 <meta property="og:title" content="2026年11月の府中（記事29件・開店3・閉店1）">
@@ -115,6 +115,8 @@
 
 
 
+
+
 <h2 class="sec">開店・閉店 <a class="s" href="shops.html">お店の地図へ →</a></h2>
 <div class="box"><ul style="list-style:none;padding-left:0">
 <li><span class="badge" style="background:#b91c1c">閉店</span><a href="shops.html?shop=a-911eddfc">大衆居酒屋 樽平 府中店</a> <span class="s">12/30 閉店</span></li>
@@ -165,6 +167,7 @@
       <li>Xアカウント「ふちゅニャン」の投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた記事を、元のURLつきで載せています。</li>
       <li>記事の説明文（「AI要約」の印）はAIによる要約のため、誤りを含むことがあります。内容は元の記事でご確認ください。</li>
       <li>イベントカレンダーには、元の記事と照らし合わせて確認した予定だけを載せています。</li>
+      <li>どの記事の元の記事がよく開かれたかを、月まとめで紹介するために数えています（記事と日付だけで、閲覧した人の情報は保存しません）。</li>
     </ul>
   </section>
   
@@ -172,6 +175,15 @@
 <p class="analytics-note">アクセス解析に Cloudflare Web Analytics を使用しています（Cookie は使いません）。</p>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6627e793485f401ebdc89c957cb2bb74"}'></script>
 
+  <script>
+  // 日別ページの記事のタイトル（元の記事へのリンク）が押されたら、記事のアンカーと日付だけを送る（lib/monthly.py の「よく見られた話題」）
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('li[id^="a-"] > a[href^="http"]');
+    var d = (location.pathname.match(/(\d{4}-\d{2}-\d{2})\.html$/) || [])[1];
+    if (!a || !d || !navigator.sendBeacon) return;
+    try { navigator.sendBeacon("https://fuchunyan-watcher-cron.iwahashiei1980.workers.dev/click", JSON.stringify({ a: a.parentNode.id, d: d })); } catch (_) {}
+  }, true);
+  </script>
 </footer>
 
 <nav class="tabs" aria-label="メニュー">
