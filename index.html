@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="generated-at" content="2026-12-08 12:47">
+<meta name="generated-at" content="2026-12-08 13:25">
 <title>fuchu-one ─ 府中市の話題・原典一覧</title>
 <meta property="og:title" content="fuchu-one ─ 府中市の話題・原典一覧">
 <meta property="og:description" content="東京都府中市の話題を、元の記事（原典）へのリンクつきで毎日まとめています。府中市のイベントカレンダーもあります。">
@@ -201,6 +201,11 @@
 <h2 class="sec">新着の開店・閉店情報 <a href="shops.html">お店へ →</a></h2>
 <div class="card">
 
+  <a class="up" href="shops.html?shop=a-20c1d9da">
+    <div class="shopbadge" style="background:#15803d">開店</div>
+    <div class="b"><div class="t">喫茶ちゃぷた</div><div class="s">12/8 の記事・美好町</div></div>
+  </a>
+
   <a class="up" href="shops.html?shop=a-68e4d105">
     <div class="shopbadge" style="background:#15803d">開店</div>
     <div class="b"><div class="t">スペラボ府中緑町店</div><div class="s">1/1 オープン・府中競馬正門前駅</div></div>
@@ -214,11 +219,6 @@
   <a class="up" href="shops.html?shop=a-4f2e446e">
     <div class="shopbadge" style="background:#b91c1c">閉店</div>
     <div class="b"><div class="t">直会スタンド宮</div><div class="s">12/28 閉店</div></div>
-  </a>
-
-  <a class="up" href="shops.html?shop=a-04565e8a">
-    <div class="shopbadge" style="background:#15803d">開店</div>
-    <div class="b"><div class="t">辰己や</div><div class="s">12/15 オープン</div></div>
   </a>
 
 </div>
@@ -271,7 +271,7 @@
 
   // 記事（search.json）とイベント（events.json）をまとめて探す
   var q = document.getElementById("q"), res = document.getElementById("res"), home = document.getElementById("home");
-  var version = "2026-12-08 12:47", articles = null, events = null, loading = null, timer = null;
+  var version = "2026-12-08 13:25", articles = null, events = null, loading = null, timer = null;
   function norm(s) { return (s || "").normalize("NFKC").toLowerCase(); }
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : "#"; }
