@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="generated-at" content="2026-12-09 07:30">
+<meta name="generated-at" content="2026-12-09 08:40">
 <title>府中市のイベントカレンダー ─ fuchu-one</title>
 <meta property="og:title" content="府中市のイベントカレンダー ─ fuchu-one">
 <meta property="og:description" content="東京都府中市のイベント・キャンペーンなどの予定を、元の記事へのリンクつきでまとめたカレンダーです。">
@@ -213,7 +213,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/locales/ja.global.min.js"></script>
 <script>
 (function () {
-  var TODAY = "2026-12-09", version = "2026-12-09 07:30";
+  var TODAY = "2026-12-09", version = "2026-12-09 08:40";
   var data = [], kinds = new Set(), view = "list", showPast = false, cal = null;
   var $ = function (id) { return document.getElementById(id); };
   var q = $("q"), sheet = $("sheet");
@@ -293,7 +293,8 @@
       '<div class="r"><span class="k">日時</span>' + esc(when(e)) + '</div>' +
       (e.place ? '<div class="r"><span class="k">場所</span>' + esc(e.place) + '</div>' : "") +
       '<div class="btns">' + (src ? '<a class="btn" href="' + esc(src) + '" rel="noopener" target="_blank">元の記事を開く</a>' : "") +
-      (e.day ? '<a class="btn sub" href="' + esc(e.day) + '.html' + (e.anchor ? "#" + esc(e.anchor) : "") + '">紹介された日の話題（' + esc(md(e.day)) + '）</a>' : "") + '</div>';
+      (e.day ? '<a class="btn sub" href="' + esc(e.day) + '.html' + (e.anchor ? "#" + esc(e.anchor) : "") + '">紹介された日の話題（' + esc(md(e.day)) + '）</a>' : "") +
+      (e.kind === "G1レース" ? '<a class="btn sub" href="g1-' + esc(e.start) + '.html">この日の府中（周辺のお店・イベント）</a>' : "") + '</div>';
     sheet.classList.add("open");
   }
   function close() { sheet.classList.remove("open"); }
