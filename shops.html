@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-09 21:25">
+<meta name="generated-at" content="2026-12-10 00:38">
 <title>開店・閉店マップ ─ fuchu-one</title>
 <meta name="description" content="東京都府中市で開店・閉店したお店を地図で。元の記事へのリンクつき。">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
@@ -144,6 +144,7 @@
   </div>
 </div>
 <div id="map" role="region" aria-label="地図"></div>
+<div class="listhead" id="listhead">一覧</div>
 <div class="list" id="list"></div>
 <p class="note">記事で紹介された開店・閉店のお店です。「これから」は、開店日・閉店日が今日以降のお店です（日付が記事に書かれていないお店は出ません）。1か月・3か月・1年は、開店日・閉店日（書かれていなければ記事の日付）がその期間内のお店と、これから開店・閉店するお店です。地図の位置は記事の住所・店名から自動で探したもので、ずれることがあります。営業日・閉店日は元の記事でご確認ください。地図：© OpenStreetMap contributors</p>
 </main>
@@ -247,11 +248,59 @@ function addLocate(map, onFound) {
   map.addControl(new Ctl());
 }
 </script>
+
+<style>
+  @media (max-width: 640px) { #map { height: 42vh; height: 42svh; min-height: 260px; } }
+  #map.big { height: 78vh; height: 78svh; }
+  .listbtn { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 1000; border: 0; border-radius: 999px;
+             background: #1f2328; color: #fff; font: inherit; font-size: .85rem; font-weight: 700; padding: 7px 16px; box-shadow: 0 2px 8px rgba(0,0,0,.3); cursor: pointer; white-space: nowrap; }
+  .bigbtn { width: 34px; height: 34px; border: 0; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #1f2328; }
+  .bigbtn svg { width: 18px; height: 18px; }
+  .listhead { font-size: 1rem; font-weight: 700; margin: 12px 0 0; padding-top: 4px; scroll-margin-top: 8px; }
+  .listhead + .list { margin-top: 6px; }
+</style>
+<script>
+function addMapTools(map, headId) {
+  var box = map.getContainer(), head = document.getElementById(headId);
+  var go = document.createElement("button");
+  go.type = "button"; go.className = "listbtn"; go.textContent = "↓ 一覧";
+  L.DomEvent.disableClickPropagation(go);
+  go.addEventListener("click", function () { head.scrollIntoView({ behavior: "smooth", block: "start" }); });
+  box.appendChild(go);
+  var OPEN = '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', CLOSE = '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>';
+  var Big = L.Control.extend({
+    options: { position: "topright" },
+    onAdd: function () {
+      var wrap = L.DomUtil.create("div", "leaflet-bar leaflet-control"), b = L.DomUtil.create("button", "bigbtn", wrap);
+      b.type = "button";
+      function draw() {
+        var big = box.classList.contains("big");
+        b.title = big ? "地図を元の大きさに" : "地図を広げる"; b.setAttribute("aria-label", b.title);
+        b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">' + (big ? CLOSE : OPEN) + "</svg>";
+      }
+      draw();
+      L.DomEvent.disableClickPropagation(wrap);
+      L.DomEvent.on(b, "click", function () {
+        box.classList.toggle("big"); draw(); map.invalidateSize();
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+      return wrap;
+    }
+  });
+  map.addControl(new Big());
+  return {
+    count: function (n, unit) {
+      go.textContent = "↓ 一覧（" + n + unit + "）";
+      head.textContent = "一覧（" + n + unit + "）";
+    }
+  };
+}
+</script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var COLORS = { "開店": "#15803d", "閉店": "#b91c1c" };
-  var today = "2026-12-09";
+  var today = "2026-12-10";
   var all = [], markers = [], map = null, first = true;
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function md(d) { return d ? (+d.slice(5, 7)) + "/" + (+d.slice(8, 10)) : ""; }
@@ -310,6 +359,7 @@ function addLocate(map, onFound) {
     var view = map.getBounds();
     if (pts.length && (first || !pts.some(function (p) { return view.contains(p); }))) map.fitBounds(pts, { padding: [30, 30], maxZoom: 15 });
     first = false;
+    if (tools) tools.count(rows.length, "店");
     $("list").innerHTML = rows.map(function (x, i) {
       return '<div class="item' + (x.lat ? "" : " nomap") + '" data-i="' + all.indexOf(x) + '"><span class="badge" style="background:' + COLORS[x.kind] + '">' + esc(x.kind) + "</span>" +
         '<div><div class="t">' + esc(x.name) + '</div><div class="s">' + esc(x.when || md(x.date) + " の記事") + (x.area ? "・" + esc(x.area) : "") + "</div></div></div>";
@@ -329,6 +379,7 @@ function addLocate(map, onFound) {
   map = L.map("map", { scrollWheelZoom: false }).setView([35.6689, 139.4776], 13);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
   addLocate(map);  // 現在地ボタン（_locate.html）
+  var tools = addMapTools(map, "listhead");  // 一覧へのボタン・地図を広げる（_maptools.html）
   fetch("shops.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
       all = d;
       // ホームの「最近の開店・閉店」から来たとき（?shop=記事のアンカー）は、その店を開く

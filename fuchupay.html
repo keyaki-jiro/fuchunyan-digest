@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-09 21:25">
+<meta name="generated-at" content="2026-12-10 00:38">
 <title>ふちゅPayが使えるお店（地図・カテゴリで探す）─ fuchu-one</title>
 <meta name="description" content="東京都府中市のデジタル地域通貨「ふちゅPay」が使えるお店を、地図・カテゴリ・キーワードで探せます（非公式）。">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
@@ -162,6 +162,7 @@
   <div class="count"><span id="count"></span><label><input type="checkbox" id="inView"> 地図に見えている範囲だけ</label></div>
 </div>
 <div id="map" role="region" aria-label="地図"></div>
+<div class="listhead" id="listhead">一覧</div>
 <div class="list" id="list"></div>
 <p class="note">デジタル地域通貨「ふちゅPay」の加盟店一覧（公開されているスプレッドシート）をもとに、毎日作り直しています。<strong>このページは非公式です。</strong>営業時間・定休日・利用できるかどうかは、お店や<a href="https://fuchupay.jp/" rel="noopener">ふちゅPay公式サイト</a>・公式アプリでご確認ください。お店の紹介文・写真は加盟店一覧に登録されたものです。「新しく加わった」は登録から180日以内のお店です。地図：© OpenStreetMap contributors</p>
 </main>
@@ -266,11 +267,59 @@ function addLocate(map, onFound) {
   map.addControl(new Ctl());
 }
 </script>
+
+<style>
+  @media (max-width: 640px) { #map { height: 42vh; height: 42svh; min-height: 260px; } }
+  #map.big { height: 78vh; height: 78svh; }
+  .listbtn { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 1000; border: 0; border-radius: 999px;
+             background: #1f2328; color: #fff; font: inherit; font-size: .85rem; font-weight: 700; padding: 7px 16px; box-shadow: 0 2px 8px rgba(0,0,0,.3); cursor: pointer; white-space: nowrap; }
+  .bigbtn { width: 34px; height: 34px; border: 0; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #1f2328; }
+  .bigbtn svg { width: 18px; height: 18px; }
+  .listhead { font-size: 1rem; font-weight: 700; margin: 12px 0 0; padding-top: 4px; scroll-margin-top: 8px; }
+  .listhead + .list { margin-top: 6px; }
+</style>
+<script>
+function addMapTools(map, headId) {
+  var box = map.getContainer(), head = document.getElementById(headId);
+  var go = document.createElement("button");
+  go.type = "button"; go.className = "listbtn"; go.textContent = "↓ 一覧";
+  L.DomEvent.disableClickPropagation(go);
+  go.addEventListener("click", function () { head.scrollIntoView({ behavior: "smooth", block: "start" }); });
+  box.appendChild(go);
+  var OPEN = '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', CLOSE = '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>';
+  var Big = L.Control.extend({
+    options: { position: "topright" },
+    onAdd: function () {
+      var wrap = L.DomUtil.create("div", "leaflet-bar leaflet-control"), b = L.DomUtil.create("button", "bigbtn", wrap);
+      b.type = "button";
+      function draw() {
+        var big = box.classList.contains("big");
+        b.title = big ? "地図を元の大きさに" : "地図を広げる"; b.setAttribute("aria-label", b.title);
+        b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">' + (big ? CLOSE : OPEN) + "</svg>";
+      }
+      draw();
+      L.DomEvent.disableClickPropagation(wrap);
+      L.DomEvent.on(b, "click", function () {
+        box.classList.toggle("big"); draw(); map.invalidateSize();
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+      return wrap;
+    }
+  });
+  map.addControl(new Big());
+  return {
+    count: function (n, unit) {
+      go.textContent = "↓ 一覧（" + n + unit + "）";
+      head.textContent = "一覧（" + n + unit + "）";
+    }
+  };
+}
+</script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var COLORS = { "食べる": "#ea580c","買う": "#2563eb","暮らし": "#16a34a","泊まる": "#7c3aed","その他": "#6b7280" };
-  var today = "2026-12-09", NEW_DAYS = 180, PAGE = 60;
+  var today = "2026-12-10", NEW_DAYS = 180, PAGE = 60;
   var all = [], byId = {}, map, layer, shown = PAGE, filtered = [];
   var cats = new Set(), subs = new Set(), onlyNew = false;
   var here = null;  // 現在地（現在地ボタンで分かったら [緯度, 経度]）。距離と「近い順」に使う。送らない・保存しない
@@ -381,6 +430,7 @@ function addLocate(map, onFound) {
     var rows = filtered;
     if ($("inView").checked) { var b = map.getBounds(); rows = rows.filter(function (x) { return x.lat && b.contains([x.lat, x.lng]); }); }
     $("count").textContent = all.length + "店中 " + rows.length + "店";
+    if (tools) tools.count(rows.length, "店");
     $("list").innerHTML = rows.slice(0, shown).map(function (x) {
       return '<div class="item" data-id="' + esc(x.id) + '"><span class="badge" style="background:' + color(x) + '">' + esc(x.cat) + "</span>" +
         '<div><div class="t">' + esc(x.name) + (isNew(x) ? '<span class="new">NEW</span>' : "") + '</div><div class="s">' + (here && x.lat ? '<b class="km">' + distText(dist(x)) + "</b>・" : "") + esc(x.sub) + (x.town ? "・" + esc(x.town) : "") + "</div></div></div>";
@@ -426,6 +476,7 @@ function addLocate(map, onFound) {
 
   map = L.map("map", { scrollWheelZoom: false }).setView([35.6689, 139.4776], 13);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+  var tools = addMapTools(map, "listhead");  // 一覧へのボタン・地図を広げる（_maptools.html）
   // 現在地ボタン（_locate.html）。現在地が分かったら、一覧を近い順にして距離を出す
   addLocate(map, function (ll) {
     here = ll;
