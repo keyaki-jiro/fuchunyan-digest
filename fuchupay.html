@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-10 00:38">
+<meta name="generated-at" content="2026-12-10 01:27">
 <title>ふちゅPayが使えるお店（地図・カテゴリで探す）─ fuchu-one</title>
 <meta name="description" content="東京都府中市のデジタル地域通貨「ふちゅPay」が使えるお店を、地図・カテゴリ・キーワードで探せます（非公式）。">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
@@ -112,6 +112,11 @@
   #sheet .btn { font-size: .85rem; padding: 7px 12px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; border: 0; font-family: inherit; cursor: pointer; }
   #sheet .btn.sub { background: var(--accent-soft); color: #065f46; }
   #sheet .src { font-size: .72rem; color: var(--mute); margin-top: 10px; }
+  /* 詳細のページ送り（同じまとまり・同じ場所・一覧の中で前後のお店へ。左右にスワイプでも） */
+  #sheet .pager { position: sticky; top: 0; z-index: 1; background: var(--card); padding: 2px 0; display: flex; align-items: center; gap: 8px; margin: 0 50px 10px 0; font-size: .82rem; color: var(--mute); }
+  #sheet .pager button { flex: none; width: 40px; height: 36px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+  #sheet .pager span { flex: 1; text-align: center; }
+  #sheet .pager b { color: var(--ink); }
   #sheet .g { list-style: none; padding: 0; margin: 6px 0 0; }
   #sheet .g li { padding: 8px 4px; border-bottom: 1px solid var(--line); cursor: pointer; font-size: .9rem; display: flex; gap: 8px; align-items: center; }
   #sheet .g li .badge { flex: none; font-size: .7rem; font-weight: 700; color: #fff; border-radius: 6px; padding: 2px 6px; }
@@ -322,6 +327,7 @@ function addMapTools(map, headId) {
   var today = "2026-12-10", NEW_DAYS = 180, PAGE = 60;
   var all = [], byId = {}, map, layer, shown = PAGE, filtered = [];
   var cats = new Set(), subs = new Set(), onlyNew = false;
+  var listRows = [];  // 今の一覧に出ているお店（もっと見るで隠れている分も）。詳細のページ送りに使う
   var here = null;  // 現在地（現在地ボタンで分かったら [緯度, 経度]）。距離と「近い順」に使う。送らない・保存しない
   function dist(x) { return here && x.lat ? map.distance(here, [x.lat, x.lng]) : null; }
   function distText(m) { return m == null ? "" : m < 1000 ? "約" + (Math.round(m / 10) * 10) + "m" : "約" + (m / 1000).toFixed(1) + "km"; }
@@ -339,10 +345,22 @@ function addMapTools(map, headId) {
       html: '<div class="pin" style="background:' + c + '"><span>' + (n > 1 ? n : "") + "</span></div>" });
   }
   function telLink(t) { return "tel:" + t.replace(/[^\d+]/g, ""); }
-  function openShop(x, back) {
+  // ctx：{ set: 前後に送るお店の並び, label: 並びの名前, back: 戻る先の「同じ場所のお店」, pan: 送るたびに地図をそのお店へ }
+  var pageFn = null;  // 今の詳細の前後へ送る関数（送れないときは null）。スワイプ・矢印キーから呼ぶ
+  function openShop(x, ctx) {
+    ctx = ctx || {};
+    var back = ctx.back, set = ctx.set && ctx.set.length > 1 ? ctx.set : null, i = set ? set.indexOf(x) : -1;
+    if (i < 0) set = null;
+    pageFn = set ? function (d) {
+      var y = set[(i + d + set.length) % set.length];
+      if (ctx.pan && y.lat) map.setView([y.lat, y.lng], Math.max(map.getZoom(), 17));
+      openShop(y, ctx);
+    } : null;
+    var pager = set ? '<div class="pager"><button type="button" id="prev" aria-label="前のお店">‹</button><span>' + esc(ctx.label || "") + " <b>" + (i + 1) + " / " + set.length + "</b></span>" +
+      '<button type="button" id="next" aria-label="次のお店">›</button></div>' : "";
     var hours = x.hours ? '<div class="r">🕒 ' + esc(x.hours) + "</div>" : "";
     var closed = x.closed ? '<div class="r">定休日：' + esc(x.closed) + "</div>" : "";
-    $("sheetBody").innerHTML = (x.img ? '<img class="photo" src="' + esc(x.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : "") +
+    $("sheetBody").innerHTML = pager + (x.img ? '<img class="photo" src="' + esc(x.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : "") +
       '<div class="tags"><span style="background:' + color(x) + '">' + esc(x.cat) + '</span><span class="subtag">' + esc(x.sub) + "</span>" + (isNew(x) ? '<span style="background:#b45309">新しく加わったお店</span>' : "") + "</div>" +
       "<h2>" + esc(x.name) + "</h2>" +
       (x.address ? '<div class="r">📍 ' + esc(x.address) + (here && x.lat ? '<span class="km">（現在地から' + distText(dist(x)) + "）</span>" : "") + "</div>" : "") + hours + closed +
@@ -354,10 +372,15 @@ function addMapTools(map, headId) {
       (x.lat ? '<a class="btn sub" href="https://www.google.com/maps/search/?api=1&query=' + x.lat + "," + x.lng + '" rel="noopener" target="_blank">地図アプリで開く</a>' : "") +
       "</div>" + '<p class="src">加盟店一覧に登録された情報です（非公式ページ）。</p>';
     if (back) $("back").addEventListener("click", function () { openGroup(back); });
+    if (set) {
+      $("prev").addEventListener("click", function () { pageFn(-1); });
+      $("next").addEventListener("click", function () { pageFn(1); });
+    }
     $("sheet").classList.add("open");
     $("sheet").scrollTop = 0;
   }
   function openGroup(group) {
+    pageFn = null;
     if (group.length === 1) return openShop(group[0]);
     $("sheetBody").innerHTML = "<h2>この場所のお店（" + group.length + "）</h2>" +
       (group[0].address ? '<div class="r">📍 ' + esc(group[0].address.replace(/\s.*$/, "")) + "</div>" : "") +
@@ -365,12 +388,24 @@ function addMapTools(map, headId) {
         return '<li data-id="' + esc(x.id) + '"><span class="badge" style="background:' + color(x) + '">' + esc(x.cat) + "</span>" + esc(x.name) + (isNew(x) ? '<span class="new">NEW</span>' : "") + "</li>";
       }).join("") + "</ul>";
     $("sheetBody").querySelectorAll(".g li").forEach(function (li) {
-      li.addEventListener("click", function () { openShop(byId[li.dataset.id], group); });
+      li.addEventListener("click", function () { openShop(byId[li.dataset.id], { set: group, label: "同じ場所のお店", back: group }); });
     });
     $("sheet").classList.add("open");
     $("sheet").scrollTop = 0;
   }
-  $("sheet").querySelector(".close").addEventListener("click", function () { $("sheet").classList.remove("open"); });
+  $("sheet").querySelector(".close").addEventListener("click", function () { $("sheet").classList.remove("open"); pageFn = null; });
+  // 詳細を左右にスワイプ → 次・前のお店（縦のスクロールとは向きで区別）
+  var tx = null, ty = 0;
+  $("sheet").addEventListener("touchstart", function (e) { tx = e.touches.length === 1 ? e.touches[0].clientX : null; ty = tx == null ? 0 : e.touches[0].clientY; }, { passive: true });
+  $("sheet").addEventListener("touchend", function (e) {
+    if (tx == null || !pageFn) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) pageFn(dx < 0 ? 1 : -1);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!pageFn || !$("sheet").classList.contains("open") || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    if (e.key === "ArrowRight") pageFn(1); else if (e.key === "ArrowLeft") pageFn(-1);
+  });
 
   function sorted(rows) {
     var k = $("sort").value;
@@ -413,7 +448,13 @@ function addMapTools(map, headId) {
     var ms = Object.keys(groups).map(function (k) {
       var g = groups[k];
       pts.push([g[0].lat, g[0].lng]);
-      return L.marker([g[0].lat, g[0].lng], { icon: pinIcon(g), n: g.length, title: g.length > 1 ? g.length + "店" : g[0].name }).on("click", function () { openGroup(g); });
+      return L.marker([g[0].lat, g[0].lng], { icon: pinIcon(g), n: g.length, g: g, title: g.length > 1 ? g.length + "店" : g[0].name }).on("click", function () {
+        // まとまりを開いた（広げた）中のピンなら、そのまとまりのお店を前後に送れるように
+        if (spider && spider.length > 1 && spider.indexOf(this) >= 0) {
+          var set = [].concat.apply([], spider.map(function (m) { return m.options.g; }));
+          openShop(g[0], { set: set, label: "このまとまりのお店" });
+        } else openGroup(g);
+      });
     });
     layer.addLayers(ms);
     // 絞り込みを変えても、今の地図の範囲に当てはまるお店が1つでもあれば地図は動かさない（ズームしたまま選び直せるように）。
@@ -429,6 +470,7 @@ function addMapTools(map, headId) {
   function renderList() {
     var rows = filtered;
     if ($("inView").checked) { var b = map.getBounds(); rows = rows.filter(function (x) { return x.lat && b.contains([x.lat, x.lng]); }); }
+    listRows = rows;
     $("count").textContent = all.length + "店中 " + rows.length + "店";
     if (tools) tools.count(rows.length, "店");
     $("list").innerHTML = rows.slice(0, shown).map(function (x) {
@@ -451,7 +493,7 @@ function addMapTools(map, headId) {
     var el = e.target.closest(".item"); if (!el) return;
     var x = byId[el.dataset.id];
     if (x.lat) map.setView([x.lat, x.lng], 17);
-    openShop(x);
+    openShop(x, { set: listRows, label: "一覧", pan: true });
   });
   $("cats").addEventListener("click", function (e) {
     var b = e.target.closest(".chip"); if (!b) return;
@@ -493,6 +535,10 @@ function addMapTools(map, headId) {
       return L.divIcon({ className: "", iconSize: [40, 40], html: '<div class="clu' + (n >= 100 ? " l" : n >= 20 ? " m" : "") + '">' + n + "</div>" });
     }
   }).addTo(map);
+  // 広げたまとまり（spiderfy）のピン。詳細のページ送りに使う
+  var spider = null;
+  layer.on("spiderfied", function (e) { spider = e.markers; });
+  layer.on("unspiderfied", function () { spider = null; });
   map.on("moveend", function () { if ($("inView").checked) { shown = PAGE; renderList(); } });
 
   fetch("fuchupay.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
