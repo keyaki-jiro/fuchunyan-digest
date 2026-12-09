@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-09 20:18">
+<meta name="generated-at" content="2026-12-09 20:34">
 <title>ふちゅPayが使えるお店（地図・カテゴリで探す）─ fuchu-one</title>
 <meta name="description" content="東京都府中市のデジタル地域通貨「ふちゅPay」が使えるお店を、地図・カテゴリ・キーワードで探せます（非公式）。">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
@@ -103,7 +103,10 @@
   #sheet .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
   #sheet .tags span { font-size: .75rem; border-radius: 6px; padding: 2px 7px; color: #fff; }
   #sheet .tags span.subtag { background: var(--accent-soft); color: #065f46; }
-  #sheet .close { position: absolute; right: 12px; top: 8px; border: 0; background: none; font-size: 24px; color: var(--mute); cursor: pointer; }
+  /* 閉じるボタン：写真に重なっても見えるよう白い丸に影、40px。下へ読み進めても右上に残る（2026-12-09 ユーザー指摘） */
+  #sheet .close { position: sticky; top: 0; float: right; z-index: 2; width: 40px; height: 40px; margin: -6px -6px 6px 10px; padding: 0; border: 0; border-radius: 50%;
+                  background: var(--card); box-shadow: 0 1px 6px rgba(0,0,0,.28); color: var(--ink); font-size: 26px; line-height: 1; cursor: pointer;
+                  display: flex; align-items: center; justify-content: center; }
   #sheet .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   #sheet .btn { font-size: .85rem; padding: 7px 12px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; border: 0; font-family: inherit; cursor: pointer; }
   #sheet .btn.sub { background: var(--accent-soft); color: #065f46; }
