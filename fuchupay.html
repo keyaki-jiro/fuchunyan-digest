@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-09 15:08">
+<meta name="generated-at" content="2026-12-09 17:37">
 <title>ふちゅPayが使えるお店（地図・カテゴリで探す）─ fuchu-one</title>
 <meta name="description" content="東京都府中市のデジタル地域通貨「ふちゅPay」が使えるお店を、地図・カテゴリ・キーワードで探せます（非公式）。">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
@@ -149,7 +149,7 @@
 </div>
 <div id="map" role="region" aria-label="地図"></div>
 <div class="list" id="list"></div>
-<p class="note">デジタル地域通貨「ふちゅPay」の加盟店一覧（公開されているスプレッドシート）をもとに、毎日作り直しています。<strong>このページは非公式です。</strong>営業時間・定休日・利用できるかどうかは、お店や<a href="https://fuchupay.jp/" rel="noopener">ふちゅPay公式サイト</a>・公式アプリでご確認ください。お店の紹介文・写真は加盟店一覧に登録されたものです。「新しく加わった」は登録から90日以内のお店です。地図：© OpenStreetMap contributors</p>
+<p class="note">デジタル地域通貨「ふちゅPay」の加盟店一覧（公開されているスプレッドシート）をもとに、毎日作り直しています。<strong>このページは非公式です。</strong>営業時間・定休日・利用できるかどうかは、お店や<a href="https://fuchupay.jp/" rel="noopener">ふちゅPay公式サイト</a>・公式アプリでご確認ください。お店の紹介文・写真は加盟店一覧に登録されたものです。「新しく加わった」は登録から180日以内のお店です。地図：© OpenStreetMap contributors</p>
 </main>
 
 <div id="sheet" role="dialog" aria-modal="true" aria-label="お店の詳細">
@@ -197,7 +197,7 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var COLORS = { "食べる": "#ea580c","買う": "#2563eb","暮らし": "#16a34a","泊まる": "#7c3aed","その他": "#6b7280" };
-  var today = "2026-12-09", NEW_DAYS = 90, PAGE = 60;
+  var today = "2026-12-09", NEW_DAYS = 180, PAGE = 60;
   var all = [], byId = {}, map, layer, shown = PAGE, filtered = [];
   var cats = new Set(), subs = new Set(), onlyNew = false;
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
