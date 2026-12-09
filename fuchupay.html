@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-09 20:34">
+<meta name="generated-at" content="2026-12-09 21:25">
 <title>ふちゅPayが使えるお店（地図・カテゴリで探す）─ fuchu-one</title>
 <meta name="description" content="東京都府中市のデジタル地域通貨「ふちゅPay」が使えるお店を、地図・カテゴリ・キーワードで探せます（非公式）。">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
@@ -92,6 +92,7 @@
   .item .t { font-weight: 600; font-size: .92rem; line-height: 1.4; }
   .item .s { font-size: .78rem; color: var(--mute); margin-top: 2px; }
   .new { font-size: .68rem; font-weight: 700; color: #b45309; border: 1px solid #f59e0b; border-radius: 4px; padding: 0 4px; margin-left: 4px; vertical-align: 1px; }
+  .km { color: #1a73e8; font-weight: 700; }
   .more { display: block; width: 100%; padding: 9px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: inherit; font-family: inherit; font-size: .88rem; cursor: pointer; }
   #sheet { position: fixed; left: 0; right: 0; bottom: 0; max-width: 640px; margin: 0 auto; background: var(--card); border-radius: 14px 14px 0 0; box-shadow: 0 -6px 24px rgba(0,0,0,.18);
            padding: 16px 16px calc(22px + env(safe-area-inset-bottom)); transform: translateY(110%); visibility: hidden; transition: transform .2s, visibility 0s .2s; z-index: 1000; max-height: 75vh; overflow: auto; }
@@ -146,6 +147,7 @@
       <option value="new" selected>新着順</option>
       <option value="name">名前順</option>
       <option value="town">町名順</option>
+      <option value="near" disabled>近い順（現在地ボタンで）</option>
     </select>
   </div>
   <div class="chips" id="cats" aria-label="カテゴリ">
@@ -209,6 +211,61 @@
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+<style>
+  .locbtn { width: 34px; height: 34px; border: 0; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #1f2328; }
+  .locbtn svg { width: 20px; height: 20px; }
+  .locbtn.busy svg { animation: locspin 1s linear infinite; }
+  .locbtn.on { color: #1a73e8; }
+  @keyframes locspin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .locbtn.busy svg { animation: none; opacity: .5; } }
+  .locdot { width: 16px; height: 16px; border-radius: 50%; background: #1a73e8; border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15), 0 1px 4px rgba(0,0,0,.35); }
+  .locmsg { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 1000; background: rgba(31,35,40,.88); color: #fff; font-size: 13px;
+            padding: 6px 12px; border-radius: 999px; max-width: 90%; text-align: center; pointer-events: none; }
+</style>
+<script>
+function addLocate(map, onFound) {
+  if (!navigator.geolocation) return;
+  var dot = null, ring = null, btn, timer;
+  function say(text) {
+    var box = map.getContainer(), el = box.querySelector(".locmsg");
+    if (!el) { el = document.createElement("div"); el.className = "locmsg"; box.appendChild(el); }
+    el.textContent = text; el.hidden = false;
+    clearTimeout(timer); timer = setTimeout(function () { el.hidden = true; }, 4000);
+  }
+  var Ctl = L.Control.extend({
+    options: { position: "topleft" },
+    onAdd: function () {
+      var wrap = L.DomUtil.create("div", "leaflet-bar leaflet-control");
+      btn = L.DomUtil.create("button", "locbtn", wrap);
+      btn.type = "button"; btn.title = "現在地"; btn.setAttribute("aria-label", "現在地を表示");
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
+      L.DomEvent.disableClickPropagation(wrap);
+      L.DomEvent.on(btn, "click", locate);
+      return wrap;
+    }
+  });
+  function locate() {
+    btn.classList.add("busy");
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      btn.classList.remove("busy"); btn.classList.add("on");
+      var ll = [pos.coords.latitude, pos.coords.longitude], acc = Math.min(pos.coords.accuracy || 0, 2000);
+      if (!dot) {
+        ring = L.circle(ll, { radius: acc, color: "#1a73e8", weight: 1, fillColor: "#1a73e8", fillOpacity: .12, interactive: false }).addTo(map);
+        dot = L.marker(ll, { icon: L.divIcon({ className: "", iconSize: [16, 16], iconAnchor: [8, 8], html: '<div class="locdot"></div>' }), interactive: false, zIndexOffset: 1000 }).addTo(map);
+      } else { dot.setLatLng(ll); ring.setLatLng(ll).setRadius(acc); }
+      map.setView(ll, Math.max(map.getZoom(), 16));
+      if (onFound) onFound(ll);
+      // 府中市から遠いとき（市外で開いたなど）はひとこと
+      if (map.distance(ll, [35.6689, 139.4776]) > 8000) say("いまの場所は府中市から離れています");
+    }, function (err) {
+      btn.classList.remove("busy");
+      say(err.code === 1 ? "位置情報の利用が許可されていません（ブラウザやスマホの設定で許可してください）" : "現在地を取得できませんでした");
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+  }
+  map.addControl(new Ctl());
+}
+</script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -216,6 +273,9 @@
   var today = "2026-12-09", NEW_DAYS = 180, PAGE = 60;
   var all = [], byId = {}, map, layer, shown = PAGE, filtered = [];
   var cats = new Set(), subs = new Set(), onlyNew = false;
+  var here = null;  // 現在地（現在地ボタンで分かったら [緯度, 経度]）。距離と「近い順」に使う。送らない・保存しない
+  function dist(x) { return here && x.lat ? map.distance(here, [x.lat, x.lng]) : null; }
+  function distText(m) { return m == null ? "" : m < 1000 ? "約" + (Math.round(m / 10) * 10) + "m" : "約" + (m / 1000).toFixed(1) + "km"; }
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   // 全角半角・大小文字・ひらがなカタカナを区別しない
   function norm(s) { return String(s || "").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); }); }
@@ -236,7 +296,7 @@
     $("sheetBody").innerHTML = (x.img ? '<img class="photo" src="' + esc(x.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : "") +
       '<div class="tags"><span style="background:' + color(x) + '">' + esc(x.cat) + '</span><span class="subtag">' + esc(x.sub) + "</span>" + (isNew(x) ? '<span style="background:#b45309">新しく加わったお店</span>' : "") + "</div>" +
       "<h2>" + esc(x.name) + "</h2>" +
-      (x.address ? '<div class="r">📍 ' + esc(x.address) + "</div>" : "") + hours + closed +
+      (x.address ? '<div class="r">📍 ' + esc(x.address) + (here && x.lat ? '<span class="km">（現在地から' + distText(dist(x)) + "）</span>" : "") + "</div>" : "") + hours + closed +
       (x.desc ? '<p class="desc">' + esc(x.desc) + "</p>" : "") +
       '<div class="btns">' +
       (back ? '<button type="button" class="btn sub" id="back">← 同じ場所のお店</button>' : "") +
@@ -266,6 +326,7 @@
   function sorted(rows) {
     var k = $("sort").value;
     if (k === "new") return rows;  // データは登録の新しい順
+    if (k === "near" && here) return rows.slice().sort(function (a, b) { var da = dist(a), db = dist(b); return (da == null) - (db == null) || da - db; });
     var col = new Intl.Collator("ja");
     return rows.slice().sort(k === "name" ? function (a, b) { return col.compare(a.name, b.name); }
       : function (a, b) { return col.compare(a.town || "ん", b.town || "ん") || col.compare(a.name, b.name); });
@@ -322,7 +383,7 @@
     $("count").textContent = all.length + "店中 " + rows.length + "店";
     $("list").innerHTML = rows.slice(0, shown).map(function (x) {
       return '<div class="item" data-id="' + esc(x.id) + '"><span class="badge" style="background:' + color(x) + '">' + esc(x.cat) + "</span>" +
-        '<div><div class="t">' + esc(x.name) + (isNew(x) ? '<span class="new">NEW</span>' : "") + '</div><div class="s">' + esc(x.sub) + (x.town ? "・" + esc(x.town) : "") + "</div></div></div>";
+        '<div><div class="t">' + esc(x.name) + (isNew(x) ? '<span class="new">NEW</span>' : "") + '</div><div class="s">' + (here && x.lat ? '<b class="km">' + distText(dist(x)) + "</b>・" : "") + esc(x.sub) + (x.town ? "・" + esc(x.town) : "") + "</div></div></div>";
     }).join("") + (rows.length > shown ? '<button type="button" class="more" id="more">もっと見る（残り' + (rows.length - shown) + "店）</button>" : "") +
       (rows.length ? "" : '<p class="note">この条件のお店はありません。キーワードやカテゴリを変えてみてください。</p>');
     if ($("more")) $("more").addEventListener("click", function () { shown += PAGE; renderList(); });
@@ -365,6 +426,14 @@
 
   map = L.map("map", { scrollWheelZoom: false }).setView([35.6689, 139.4776], 13);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+  // 現在地ボタン（_locate.html）。現在地が分かったら、一覧を近い順にして距離を出す
+  addLocate(map, function (ll) {
+    here = ll;
+    var o = $("sort").querySelector('option[value="near"]');
+    o.disabled = false; o.textContent = "近い順";
+    $("sort").value = "near";
+    apply(false);
+  });
   layer = L.markerClusterGroup({
     maxClusterRadius: 45, disableClusteringAtZoom: 17, showCoverageOnHover: false,
     // まとまりの数字は、ピンの数ではなくお店の数（同じ場所のお店を1つのピンにしているため）
