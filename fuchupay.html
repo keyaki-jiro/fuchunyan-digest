@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generated-at" content="2026-12-09 14:36">
+<title>ふちゅPayが使えるお店（地図・カテゴリで探す）─ fuchu-one</title>
+<meta name="description" content="東京都府中市のデジタル地域通貨「ふちゅPay」が使えるお店を、地図・カテゴリ・キーワードで探せます（非公式）。">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+
+<style>
+  :root { --bg: #f7f6f2; --card: #fff; --ink: #1f2328; --mute: #59636e; --line: #e5e3dc; --accent: #2f6b4f; --accent-soft: #ecfdf5; --nav: 60px; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7;
+         padding-bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 8px); }
+  a { color: var(--accent); }
+  main { max-width: 760px; margin: 0 auto; padding: 0 16px 24px; }
+  .topbar { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 12px 16px 6px; }
+  .logo { text-decoration: none; color: var(--ink); line-height: 1.25; }
+  .logo b { font-size: 19px; letter-spacing: .02em; }
+  .logo b span { color: var(--accent); }
+  .logo small { display: block; font-size: 11px; color: var(--mute); }
+  .topnav { margin-left: auto; display: none; gap: 4px; }
+  .topnav a { text-decoration: none; color: var(--mute); font-size: 14px; padding: 6px 10px; border-radius: 8px; }
+  .topnav a.active { color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+  nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; height: calc(var(--nav) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
+             background: var(--card); border-top: 1px solid var(--line); display: flex; z-index: 20; }
+  nav.tabs a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: var(--mute); font-size: 11px; }
+  nav.tabs svg { width: 22px; height: 22px; }
+  nav.tabs a.active { color: var(--accent); font-weight: 700; }
+  @media (min-width: 760px) {
+    .topnav { display: flex; }
+    nav.tabs { display: none; }
+    body { padding-bottom: 0; }
+    /* パソコンでは横スクロールにせず折り返す（横に回せないマウスでも全部選べるように） */
+    .chips, .tagbar { flex-wrap: wrap; overflow-x: visible; }
+    main .strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); overflow-x: visible; }
+    main .strip .long { width: auto; }
+  }
+  h1 { font-size: 1.3rem; margin: .6rem 0 .3rem; line-height: 1.4; }
+  h2.sec { font-size: 1rem; margin: 1.4rem 0 .5rem; display: flex; align-items: baseline; justify-content: space-between; }
+  h2.sec a { font-size: .8rem; font-weight: normal; text-decoration: none; }
+  .lead { color: var(--mute); font-size: .85rem; margin: .2rem 0 .8rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  .ai { font-size: .68rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; margin-right: .3rem; color: var(--mute); }
+  .oncal { display: inline-flex; align-items: center; gap: 3px; font-size: .75rem; background: var(--accent-soft); color: #065f46; border: 1px solid #a7f3d0;
+           border-radius: 999px; padding: 1px 8px; text-decoration: none; white-space: nowrap; }
+  footer { max-width: 760px; margin: 2rem auto 0; padding: 0 16px; font-size: .8rem; color: var(--mute); }
+  .site-foot { border-top: 1px solid var(--line); padding-top: 1rem; padding-bottom: 1rem; }
+  .about h2 { font-size: .85rem; color: var(--ink); margin: 0 0 .3rem; }
+  .about p { margin: 0 0 .3rem; }
+  .about ul { margin: 0; padding-left: 1.1rem; }
+  .about li { margin: .15rem 0; }
+  .analytics-note { color: var(--mute); font-size: .72rem; }
+  [hidden] { display: none !important; }
+</style>
+<style>
+  .filters { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 6px 0 4px; }
+  .search { display: flex; gap: 6px; align-items: center; }
+  .search input { flex: 1; min-width: 0; font-size: 16px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: inherit; font-family: inherit; }
+  .period { font-size: .82rem; border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: var(--card); color: inherit; font-family: inherit; flex: none; }
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding: 6px 0 2px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 5px 10px; font-size: .85rem; cursor: pointer; font-family: inherit; color: inherit; display: inline-flex; align-items: center; gap: 5px; }
+  .chip[aria-pressed="true"] { border-color: var(--c, currentColor); background: var(--c, var(--accent)); color: #fff; font-weight: 600; }
+  .chip[aria-pressed="true"] .n { color: rgba(255,255,255,.85); }
+  .chip .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; background: var(--c); }
+  .chip[aria-pressed="true"] .dot { background: #fff; }
+  .chip .n { color: var(--mute); font-size: .75rem; font-weight: 400; }
+  .chips.sub .chip { font-size: .8rem; padding: 4px 9px; }
+  .count { font-size: .8rem; color: var(--mute); margin: 4px 0 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .count label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+  #map { height: 55vh; min-height: 300px; border-radius: 12px; border: 1px solid var(--line); margin-top: 6px; z-index: 1; }
+  .pin { width: 24px; height: 24px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; }
+  .pin span { transform: rotate(45deg); color: #fff; font-size: 11px; font-weight: 700; }
+  .clu { width: 36px; height: 36px; border-radius: 50%; background: rgba(6,95,70,.85); color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; border: 3px solid rgba(255,255,255,.85); box-shadow: 0 1px 5px rgba(0,0,0,.3); }
+  .clu.m { width: 42px; height: 42px; } .clu.l { width: 50px; height: 50px; font-size: 14px; }
+  .list { margin-top: 10px; }
+  .item { display: flex; gap: 10px; padding: 9px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; cursor: pointer; align-items: flex-start; }
+  .item .badge { flex: none; font-size: .72rem; font-weight: 700; color: #fff; border-radius: 6px; padding: 3px 6px; }
+  .item .t { font-weight: 600; font-size: .92rem; line-height: 1.4; }
+  .item .s { font-size: .78rem; color: var(--mute); margin-top: 2px; }
+  .new { font-size: .68rem; font-weight: 700; color: #b45309; border: 1px solid #f59e0b; border-radius: 4px; padding: 0 4px; margin-left: 4px; vertical-align: 1px; }
+  .more { display: block; width: 100%; padding: 9px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: inherit; font-family: inherit; font-size: .88rem; cursor: pointer; }
+  #sheet { position: fixed; left: 0; right: 0; bottom: 0; max-width: 640px; margin: 0 auto; background: var(--card); border-radius: 14px 14px 0 0; box-shadow: 0 -6px 24px rgba(0,0,0,.18);
+           padding: 16px 16px calc(22px + env(safe-area-inset-bottom)); transform: translateY(110%); visibility: hidden; transition: transform .2s, visibility 0s .2s; z-index: 1000; max-height: 75vh; overflow: auto; }
+  #sheet.open { transform: none; visibility: visible; transition: transform .2s; }
+  #sheet h2 { font-size: 1.05rem; margin: 0 28px 6px 0; line-height: 1.4; }
+  #sheet .r { font-size: .88rem; margin: 5px 0; }
+  #sheet .photo { width: 100%; max-height: 190px; object-fit: cover; border-radius: 10px; margin-bottom: 8px; background: var(--line); }
+  #sheet .desc { font-size: .86rem; line-height: 1.7; margin: 8px 0; white-space: pre-line; }
+  #sheet .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+  #sheet .tags span { font-size: .75rem; border-radius: 6px; padding: 2px 7px; color: #fff; }
+  #sheet .tags span.subtag { background: var(--accent-soft); color: #065f46; }
+  #sheet .close { position: absolute; right: 12px; top: 8px; border: 0; background: none; font-size: 24px; color: var(--mute); cursor: pointer; }
+  #sheet .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  #sheet .btn { font-size: .85rem; padding: 7px 12px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; border: 0; font-family: inherit; cursor: pointer; }
+  #sheet .btn.sub { background: var(--accent-soft); color: #065f46; }
+  #sheet .src { font-size: .72rem; color: var(--mute); margin-top: 10px; }
+  #sheet .g { list-style: none; padding: 0; margin: 6px 0 0; }
+  #sheet .g li { padding: 8px 4px; border-bottom: 1px solid var(--line); cursor: pointer; font-size: .9rem; display: flex; gap: 8px; align-items: center; }
+  #sheet .g li .badge { flex: none; font-size: .7rem; font-weight: 700; color: #fff; border-radius: 6px; padding: 2px 6px; }
+  .note { font-size: .75rem; color: var(--mute); margin-top: 1rem; line-height: 1.7; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="./"><b>fuchu<span>-one</span></b><small>府中市の話題・原典一覧</small></a>
+  <nav class="topnav" aria-label="メニュー">
+    <a href="./" class="">ホーム</a>
+    <a href="calendar.html" class="">イベント</a>
+    <a href="shops.html" class="active">お店</a>
+    <a href="digest.html" class="">話題</a>
+  </nav>
+</header>
+<main>
+<nav class="shopnav" aria-label="お店のページの切り替え">
+  <a href="shops.html" >開店・閉店</a>
+  <a href="fuchupay.html" aria-current="page">ふちゅPayが使えるお店</a>
+</nav>
+<style>
+  .shopnav { display: flex; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 3px; margin: .6rem 0 .2rem; }
+  .shopnav a { flex: 1; text-align: center; padding: 6px 4px; border-radius: 8px; font-size: .88rem; text-decoration: none; color: var(--mute); }
+  .shopnav a[aria-current] { background: var(--accent); color: #fff; font-weight: 600; }
+</style>
+<h1 class="pagetitle" style="font-size:1.15rem;margin:.6rem 0 .2rem">ふちゅPayが使えるお店</h1>
+<div class="filters">
+  <div class="search">
+    <input type="search" id="q" placeholder="店名・料理・紹介文で探す（例：ラーメン 駐車場）" aria-label="キーワード" enterkeyhint="search">
+    <select class="period" id="sort" aria-label="並び順">
+      <option value="new" selected>新着順</option>
+      <option value="name">名前順</option>
+      <option value="town">町名順</option>
+    </select>
+  </div>
+  <div class="chips" id="cats" aria-label="カテゴリ">
+    <button type="button" class="chip" data-cat="食べる" style="--c:#ea580c" aria-pressed="false"><span class="dot"></span>食べる<span class="n"></span></button>
+    <button type="button" class="chip" data-cat="買う" style="--c:#2563eb" aria-pressed="false"><span class="dot"></span>買う<span class="n"></span></button>
+    <button type="button" class="chip" data-cat="暮らし" style="--c:#16a34a" aria-pressed="false"><span class="dot"></span>暮らし<span class="n"></span></button>
+    <button type="button" class="chip" data-cat="泊まる" style="--c:#7c3aed" aria-pressed="false"><span class="dot"></span>泊まる<span class="n"></span></button>
+    <button type="button" class="chip" data-cat="その他" style="--c:#6b7280" aria-pressed="false"><span class="dot"></span>その他<span class="n"></span></button>
+    <button type="button" class="chip" id="onlyNew" style="--c:#b45309" aria-pressed="false">🆕 新しく加わった<span class="n"></span></button>
+  </div>
+  <div class="chips sub" id="subs" aria-label="細かいカテゴリ" hidden></div>
+  <div class="count"><span id="count"></span><label><input type="checkbox" id="inView"> 地図に見えている範囲だけ</label></div>
+</div>
+<div id="map" role="region" aria-label="地図"></div>
+<div class="list" id="list"></div>
+<p class="note">デジタル地域通貨「ふちゅPay」の加盟店一覧（公開されているスプレッドシート）をもとに、毎日作り直しています。<strong>このページは非公式です。</strong>営業時間・定休日・利用できるかどうかは、お店や<a href="https://fuchupay.jp/" rel="noopener">ふちゅPay公式サイト</a>・公式アプリでご確認ください。お店の紹介文・写真は加盟店一覧に登録されたものです。「新しく加わった」は登録から90日以内のお店です。地図：© OpenStreetMap contributors</p>
+</main>
+
+<div id="sheet" role="dialog" aria-modal="true" aria-label="お店の詳細">
+  <button type="button" class="close" aria-label="閉じる">×</button>
+  <div id="sheetBody"></div>
+</div>
+
+
+<footer class="site-foot">
+  <section class="about">
+    <h2>このサイトについて</h2>
+    <p><b>fuchu-one</b>（府中市の話題・原典一覧）は、東京都府中市の話題を、元の記事（原典）へのリンクつきでまとめるサイトです。</p>
+    <ul>
+      <li>Xアカウント「ふちゅニャン」の投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた記事を、元のURLつきで載せています。</li>
+      <li>記事の説明文（「AI要約」の印）はAIによる要約のため、誤りを含むことがあります。内容は元の記事でご確認ください。</li>
+      <li>イベントカレンダーには、元の記事と照らし合わせて確認した予定だけを載せています。</li>
+      <li>どの記事の元の記事がよく開かれたかを、月まとめで紹介するために数えています（記事と日付だけで、閲覧した人の情報は保存しません）。</li>
+    </ul>
+  </section>
+  
+
+<p class="analytics-note">アクセス解析に Cloudflare Web Analytics を使用しています（Cookie は使いません）。</p>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6627e793485f401ebdc89c957cb2bb74"}'></script>
+
+  <script>
+  // 日別ページの記事のタイトル（元の記事へのリンク）が押されたら、記事のアンカーと日付だけを送る（lib/monthly.py の「よく見られた話題」）
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('li[id^="a-"] > a[href^="http"]');
+    var d = (location.pathname.match(/(\d{4}-\d{2}-\d{2})\.html$/) || [])[1];
+    if (!a || !d || !navigator.sendBeacon) return;
+    try { navigator.sendBeacon("https://fuchunyan-watcher-cron.iwahashiei1980.workers.dev/click", JSON.stringify({ a: a.parentNode.id, d: d })); } catch (_) {}
+  }, true);
+  </script>
+</footer>
+
+<nav class="tabs" aria-label="メニュー">
+  <a href="./" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ホーム</a>
+  <a href="calendar.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>イベント</a>
+  <a href="shops.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 11v9h14v-9M10 20v-5h4v5"/></svg>お店</a>
+  <a href="digest.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>話題</a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var COLORS = { "食べる": "#ea580c","買う": "#2563eb","暮らし": "#16a34a","泊まる": "#7c3aed","その他": "#6b7280" };
+  var today = "2026-12-09", NEW_DAYS = 90, PAGE = 60;
+  var all = [], byId = {}, map, layer, shown = PAGE, filtered = [];
+  var cats = new Set(), subs = new Set(), onlyNew = false;
+  function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  // 全角半角・大小文字・ひらがなカタカナを区別しない
+  function norm(s) { return String(s || "").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); }); }
+  function isNew(x) { return x.created && (new Date(today) - new Date(x.created)) / 86400000 <= NEW_DAYS; }
+  function color(x) { return COLORS[x.cat] || "#6b7280"; }
+  function terms() { return norm($("q").value).split(/\s+/).filter(Boolean); }
+  function hitQ(x, ts) { return ts.every(function (t) { return x._s.indexOf(t) >= 0; }); }
+
+  function pinIcon(group) {
+    var c = color(group[0]), n = group.length;
+    return L.divIcon({ className: "", iconSize: [24, 24], iconAnchor: [12, 24],
+      html: '<div class="pin" style="background:' + c + '"><span>' + (n > 1 ? n : "") + "</span></div>" });
+  }
+  function telLink(t) { return "tel:" + t.replace(/[^\d+]/g, ""); }
+  function openShop(x, back) {
+    var hours = x.hours ? '<div class="r">🕒 ' + esc(x.hours) + "</div>" : "";
+    var closed = x.closed ? '<div class="r">定休日：' + esc(x.closed) + "</div>" : "";
+    $("sheetBody").innerHTML = (x.img ? '<img class="photo" src="' + esc(x.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : "") +
+      '<div class="tags"><span style="background:' + color(x) + '">' + esc(x.cat) + '</span><span class="subtag">' + esc(x.sub) + "</span>" + (isNew(x) ? '<span style="background:#b45309">新しく加わったお店</span>' : "") + "</div>" +
+      "<h2>" + esc(x.name) + "</h2>" +
+      (x.address ? '<div class="r">📍 ' + esc(x.address) + "</div>" : "") + hours + closed +
+      (x.desc ? '<p class="desc">' + esc(x.desc) + "</p>" : "") +
+      '<div class="btns">' +
+      (back ? '<button type="button" class="btn sub" id="back">← 同じ場所のお店</button>' : "") +
+      (x.url ? '<a class="btn" href="' + esc(x.url) + '" rel="noopener" target="_blank">お店のサイト</a>' : "") +
+      (x.tel ? '<a class="btn sub" href="' + esc(telLink(x.tel)) + '">電話する</a>' : "") +
+      (x.lat ? '<a class="btn sub" href="https://www.google.com/maps/search/?api=1&query=' + x.lat + "," + x.lng + '" rel="noopener" target="_blank">地図アプリで開く</a>' : "") +
+      "</div>" + '<p class="src">加盟店一覧に登録された情報です（非公式ページ）。</p>';
+    if (back) $("back").addEventListener("click", function () { openGroup(back); });
+    $("sheet").classList.add("open");
+    $("sheet").scrollTop = 0;
+  }
+  function openGroup(group) {
+    if (group.length === 1) return openShop(group[0]);
+    $("sheetBody").innerHTML = "<h2>この場所のお店（" + group.length + "）</h2>" +
+      (group[0].address ? '<div class="r">📍 ' + esc(group[0].address.replace(/\s.*$/, "")) + "</div>" : "") +
+      '<ul class="g">' + group.map(function (x) {
+        return '<li data-id="' + esc(x.id) + '"><span class="badge" style="background:' + color(x) + '">' + esc(x.cat) + "</span>" + esc(x.name) + (isNew(x) ? '<span class="new">NEW</span>' : "") + "</li>";
+      }).join("") + "</ul>";
+    $("sheetBody").querySelectorAll(".g li").forEach(function (li) {
+      li.addEventListener("click", function () { openShop(byId[li.dataset.id], group); });
+    });
+    $("sheet").classList.add("open");
+    $("sheet").scrollTop = 0;
+  }
+  $("sheet").querySelector(".close").addEventListener("click", function () { $("sheet").classList.remove("open"); });
+
+  function sorted(rows) {
+    var k = $("sort").value;
+    if (k === "new") return rows;  // データは登録の新しい順
+    var col = new Intl.Collator("ja");
+    return rows.slice().sort(k === "name" ? function (a, b) { return col.compare(a.name, b.name); }
+      : function (a, b) { return col.compare(a.town || "ん", b.town || "ん") || col.compare(a.name, b.name); });
+  }
+  function renderChips(ts) {
+    // 件数は、ほかの絞り込み（キーワード・新しく加わった）をかけたときの数
+    var base = all.filter(function (x) { return hitQ(x, ts) && (!onlyNew || isNew(x)); });
+    document.querySelectorAll("#cats .chip[data-cat]").forEach(function (b) {
+      var n = base.filter(function (x) { return x.cat === b.dataset.cat; }).length;
+      b.querySelector(".n").textContent = n;
+      b.hidden = !n && !cats.has(b.dataset.cat);
+    });
+    $("onlyNew").querySelector(".n").textContent = all.filter(function (x) { return hitQ(x, ts) && isNew(x); }).length;
+    if (!cats.size) { $("subs").hidden = true; $("subs").innerHTML = ""; return; }
+    var cnt = {};
+    base.forEach(function (x) { if (cats.has(x.cat)) { var k = x.cat + "/" + x.sub; cnt[k] = (cnt[k] || 0) + 1; } });
+    subs.forEach(function (k) { if (!(k in cnt)) cnt[k] = 0; });
+    var keys = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; });
+    $("subs").innerHTML = keys.map(function (k) {
+      var p = k.split("/");
+      return '<button type="button" class="chip" data-sub="' + esc(k) + '" style="--c:' + (COLORS[p[0]] || "#6b7280") + '" aria-pressed="' + subs.has(k) + '">' + esc(p[1]) + '<span class="n">' + cnt[k] + "</span></button>";
+    }).join("");
+    $("subs").hidden = !keys.length;
+  }
+  function apply(fit) {
+    var ts = terms();
+    renderChips(ts);
+    filtered = sorted(all.filter(function (x) {
+      return (!cats.size || cats.has(x.cat)) && (!subs.size || subs.has(x.cat + "/" + x.sub)) && (!onlyNew || isNew(x)) && hitQ(x, ts);
+    }));
+    // 同じ場所（緯度・経度が同じ）のお店は1つのピンに
+    var groups = {}, pts = [];
+    filtered.forEach(function (x) { if (x.lat) { var k = x.lat.toFixed(5) + "," + x.lng.toFixed(5); (groups[k] = groups[k] || []).push(x); } });
+    layer.clearLayers();
+    var ms = Object.keys(groups).map(function (k) {
+      var g = groups[k];
+      pts.push([g[0].lat, g[0].lng]);
+      return L.marker([g[0].lat, g[0].lng], { icon: pinIcon(g), n: g.length, title: g.length > 1 ? g.length + "店" : g[0].name }).on("click", function () { openGroup(g); });
+    });
+    layer.addLayers(ms);
+    if (fit && pts.length) map.fitBounds(pts, { padding: [30, 30], maxZoom: 16 });
+    shown = PAGE;
+    renderList();
+    syncUrl();
+  }
+  function renderList() {
+    var rows = filtered;
+    if ($("inView").checked) { var b = map.getBounds(); rows = rows.filter(function (x) { return x.lat && b.contains([x.lat, x.lng]); }); }
+    $("count").textContent = all.length + "店中 " + rows.length + "店";
+    $("list").innerHTML = rows.slice(0, shown).map(function (x) {
+      return '<div class="item" data-id="' + esc(x.id) + '"><span class="badge" style="background:' + color(x) + '">' + esc(x.cat) + "</span>" +
+        '<div><div class="t">' + esc(x.name) + (isNew(x) ? '<span class="new">NEW</span>' : "") + '</div><div class="s">' + esc(x.sub) + (x.town ? "・" + esc(x.town) : "") + "</div></div></div>";
+    }).join("") + (rows.length > shown ? '<button type="button" class="more" id="more">もっと見る（残り' + (rows.length - shown) + "店）</button>" : "") +
+      (rows.length ? "" : '<p class="note">この条件のお店はありません。キーワードやカテゴリを変えてみてください。</p>');
+    if ($("more")) $("more").addEventListener("click", function () { shown += PAGE; renderList(); });
+  }
+  function syncUrl() {
+    var p = new URLSearchParams();
+    if ($("q").value.trim()) p.set("q", $("q").value.trim());
+    if (cats.size) p.set("cat", Array.from(cats).join(","));
+    if (subs.size) p.set("sub", Array.from(subs).join(","));
+    if (onlyNew) p.set("new", "1");
+    history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
+  }
+
+  $("list").addEventListener("click", function (e) {
+    var el = e.target.closest(".item"); if (!el) return;
+    var x = byId[el.dataset.id];
+    if (x.lat) map.setView([x.lat, x.lng], 17);
+    openShop(x);
+  });
+  $("cats").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip"); if (!b) return;
+    if (b.id === "onlyNew") onlyNew = !onlyNew;
+    else if (cats.has(b.dataset.cat)) {
+      cats.delete(b.dataset.cat);
+      subs.forEach(function (k) { if (k.split("/")[0] === b.dataset.cat) subs.delete(k); });
+    } else cats.add(b.dataset.cat);
+    b.setAttribute("aria-pressed", b.id === "onlyNew" ? onlyNew : cats.has(b.dataset.cat));
+    apply(true);
+  });
+  $("subs").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip"); if (!b) return;
+    var k = b.dataset.sub;
+    if (subs.has(k)) subs.delete(k); else subs.add(k);
+    apply(true);
+  });
+  var timer;
+  $("q").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { apply(true); }, 300); });
+  $("sort").addEventListener("change", function () { apply(false); });
+  $("inView").addEventListener("change", function () { shown = PAGE; renderList(); });
+
+  map = L.map("map", { scrollWheelZoom: false }).setView([35.6689, 139.4776], 13);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+  layer = L.markerClusterGroup({
+    maxClusterRadius: 45, disableClusteringAtZoom: 17, showCoverageOnHover: false,
+    // まとまりの数字は、ピンの数ではなくお店の数（同じ場所のお店を1つのピンにしているため）
+    iconCreateFunction: function (c) {
+      var n = c.getAllChildMarkers().reduce(function (s, m) { return s + (m.options.n || 1); }, 0);
+      return L.divIcon({ className: "", iconSize: [40, 40], html: '<div class="clu' + (n >= 100 ? " l" : n >= 20 ? " m" : "") + '">' + n + "</div>" });
+    }
+  }).addTo(map);
+  map.on("moveend", function () { if ($("inView").checked) { shown = PAGE; renderList(); } });
+
+  fetch("fuchupay.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+    all = d;
+    all.forEach(function (x) { byId[x.id] = x; x._s = norm([x.name, x.cat, x.sub, x.town, x.address, x.desc].join(" ")); });
+    var p = new URLSearchParams(location.search);
+    if (p.get("q")) $("q").value = p.get("q");
+    (p.get("cat") || "").split(",").filter(Boolean).forEach(function (c) { if (COLORS[c]) cats.add(c); });
+    (p.get("sub") || "").split(",").filter(Boolean).forEach(function (s) { if (cats.has(s.split("/")[0])) subs.add(s); });
+    onlyNew = p.get("new") === "1";
+    document.querySelectorAll("#cats .chip[data-cat]").forEach(function (b) { b.setAttribute("aria-pressed", cats.has(b.dataset.cat)); });
+    $("onlyNew").setAttribute("aria-pressed", onlyNew);
+    apply(!!(p.get("q") || cats.size || onlyNew));
+    var want = p.get("m") && byId[p.get("m")];
+    if (want) { if (want.lat) map.setView([want.lat, want.lng], 17); openShop(want); }
+  }).catch(function () { $("list").innerHTML = '<p class="note">お店の情報を読み込めませんでした。</p>'; });
+})();
+</script>
+</body>
+</html>
