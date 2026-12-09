@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-09 14:54">
+<meta name="generated-at" content="2026-12-09 15:08">
 <title>ふちゅPayが使えるお店（地図・カテゴリで探す）─ fuchu-one</title>
 <meta name="description" content="東京都府中市のデジタル地域通貨「ふちゅPay」が使えるお店を、地図・カテゴリ・キーワードで探せます（非公式）。">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
@@ -290,7 +290,12 @@
       return L.marker([g[0].lat, g[0].lng], { icon: pinIcon(g), n: g.length, title: g.length > 1 ? g.length + "店" : g[0].name }).on("click", function () { openGroup(g); });
     });
     layer.addLayers(ms);
-    if (fit && pts.length) map.fitBounds(pts, { padding: [30, 30], maxZoom: 16 });
+    // 絞り込みを変えても、今の地図の範囲に当てはまるお店が1つでもあれば地図は動かさない（ズームしたまま選び直せるように）。
+    // 範囲の中に1つもないときだけ、当てはまるお店が全部見えるように動かす。"force"（URL で絞り込んで開いたとき）は必ず合わせる
+    if (fit && pts.length) {
+      var view = map.getBounds();
+      if (fit === "force" || !pts.some(function (p) { return view.contains(p); })) map.fitBounds(pts, { padding: [30, 30], maxZoom: 16 });
+    }
     shown = PAGE;
     renderList();
     syncUrl();
@@ -364,7 +369,7 @@
     onlyNew = p.get("new") === "1";
     document.querySelectorAll("#cats .chip[data-cat]").forEach(function (b) { b.setAttribute("aria-pressed", cats.has(b.dataset.cat)); });
     $("onlyNew").setAttribute("aria-pressed", onlyNew);
-    apply(!!(p.get("q") || cats.size || onlyNew));
+    apply(p.get("q") || cats.size || onlyNew ? "force" : false);
     var want = p.get("m") && byId[p.get("m")];
     if (want) { if (want.lat) map.setView([want.lat, want.lng], 17); openShop(want); }
   }).catch(function () { $("list").innerHTML = '<p class="note">お店の情報を読み込めませんでした。</p>'; });
