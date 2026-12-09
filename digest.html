@@ -3,11 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-09 17:37">
+<meta name="generated-at" content="2026-12-09 18:11">
 <title>府中市の話題 ─ fuchu-one ─ 府中市の話題・原典一覧</title>
 <meta property="og:title" content="府中市の話題 ─ fuchu-one">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事の元URLを、日付ごとにまとめています。">
 
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2f6b4f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="fuchu-one">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   :root { --bg: #f7f6f2; --card: #fff; --ink: #1f2328; --mute: #59636e; --line: #e5e3dc; --accent: #2f6b4f; --accent-soft: #ecfdf5; --nav: 60px; }
   * { box-sizing: border-box; }
@@ -133,14 +142,14 @@
 
 <div id="days">
 <p class="months">月まとめ：<a href="2026-11.html">2026年11月</a></p>
-<p class="stamp">最終更新：2026-12-09 17:37</p>
+<p class="stamp">最終更新：2026-12-09 18:11</p>
 <div class="card">
 
   <div class="day">
-    <div class="h"><a href="2026-12-09.html">2026-12-09</a><span>7件・<span class="live">集計中</span></span></div>
-    <ul><li><a href="2026-12-09.html#a-8d1e27c7">府中市の公示地価で商業地が6.9％上昇</a></li><li><a href="2026-12-09.html#a-4e7df792">府中郷土の森で19日から星空聖夜音楽会</a> <span title="カレンダーに掲載">📅</span></li><li><a href="2026-12-09.html#a-f7a60ff5">けやき並木通りの工事入札を15日まで募集</a></li></ul>
+    <div class="h"><a href="2026-12-09.html">2026-12-09</a><span>8件・<span class="live">集計中</span></span></div>
+    <ul><li><a href="2026-12-09.html#a-72c340c2">府中市役所にタリーズが12月10日開店</a></li><li><a href="2026-12-09.html#a-8d1e27c7">府中市の公示地価で商業地が6.9％上昇</a></li><li><a href="2026-12-09.html#a-4e7df792">府中郷土の森で19日から星空聖夜音楽会</a> <span title="カレンダーに掲載">📅</span></li></ul>
     
-    <a class="all" href="2026-12-09.html">この日の話題をすべて見る（ほか4件） ›</a>
+    <a class="all" href="2026-12-09.html">この日の話題をすべて見る（ほか5件） ›</a>
   </div>
 
   <div class="day">
@@ -257,6 +266,10 @@
     try { navigator.sendBeacon("https://fuchunyan-watcher-cron.iwahashiei1980.workers.dev/click", JSON.stringify({ a: a.parentNode.id, d: d })); } catch (_) {}
   }, true);
   </script>
+  <script>
+  // ホーム画面に追加（Android の Chrome のインストール）用の service worker（static/sw.js。キャッシュはしない）
+  if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }
+  </script>
 </footer>
 
 <nav class="tabs" aria-label="メニュー">
@@ -272,7 +285,7 @@
   var q = document.getElementById("q"), results = document.getElementById("results"),
       hits = document.getElementById("hits"), list = document.getElementById("list"), days = document.getElementById("days");
   var data = null, loading = null, timer = null, MAX = 100;
-  var version = "2026-12-09 17:37";
+  var version = "2026-12-09 18:11";
   function norm(s) { return (s || "").normalize("NFKC").toLowerCase(); }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : "#"; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }

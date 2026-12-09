@@ -3,12 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-09 17:37">
+<meta name="generated-at" content="2026-12-09 18:11">
 <title>2026-12-08 の府中市の話題・原典一覧 ─ fuchu-one</title>
 <meta property="og:title" content="2026-12-08 の府中市の話題・原典一覧（9件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
 <meta name="twitter:card" content="summary">
 
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2f6b4f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="fuchu-one">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   :root { --bg: #f7f6f2; --card: #fff; --ink: #1f2328; --mute: #59636e; --line: #e5e3dc; --accent: #2f6b4f; --accent-soft: #ecfdf5; --nav: 60px; }
   * { box-sizing: border-box; }
@@ -312,6 +321,10 @@
     if (!a || !d || !navigator.sendBeacon) return;
     try { navigator.sendBeacon("https://fuchunyan-watcher-cron.iwahashiei1980.workers.dev/click", JSON.stringify({ a: a.parentNode.id, d: d })); } catch (_) {}
   }, true);
+  </script>
+  <script>
+  // ホーム画面に追加（Android の Chrome のインストール）用の service worker（static/sw.js。キャッシュはしない）
+  if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }
   </script>
 </footer>
 

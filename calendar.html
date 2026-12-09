@@ -3,12 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="generated-at" content="2026-12-09 17:37">
+<meta name="generated-at" content="2026-12-09 18:11">
 <title>府中市のイベントカレンダー ─ fuchu-one</title>
 <meta property="og:title" content="府中市のイベントカレンダー ─ fuchu-one">
 <meta property="og:description" content="東京都府中市のイベント・キャンペーンなどの予定を、元の記事へのリンクつきでまとめたカレンダーです。">
 <meta name="twitter:card" content="summary">
 
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2f6b4f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="fuchu-one">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   :root { --bg: #f7f6f2; --card: #fff; --ink: #1f2328; --mute: #59636e; --line: #e5e3dc; --accent: #2f6b4f; --accent-soft: #ecfdf5; --nav: 60px; }
   * { box-sizing: border-box; }
@@ -200,6 +209,10 @@
     try { navigator.sendBeacon("https://fuchunyan-watcher-cron.iwahashiei1980.workers.dev/click", JSON.stringify({ a: a.parentNode.id, d: d })); } catch (_) {}
   }, true);
   </script>
+  <script>
+  // ホーム画面に追加（Android の Chrome のインストール）用の service worker（static/sw.js。キャッシュはしない）
+  if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }
+  </script>
 </footer>
 
 <nav class="tabs" aria-label="メニュー">
@@ -213,7 +226,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/locales/ja.global.min.js"></script>
 <script>
 (function () {
-  var TODAY = "2026-12-09", version = "2026-12-09 17:37";
+  var TODAY = "2026-12-09", version = "2026-12-09 18:11";
   var data = [], kinds = new Set(), view = "list", showPast = false, cal = null;
   var $ = function (id) { return document.getElementById(id); };
   var q = $("q"), sheet = $("sheet");
