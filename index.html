@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="generated-at" content="2026-12-11 18:10">
+<meta name="generated-at" content="2026-12-11 19:57">
 <title>fuchu-one ─ 府中市の話題・原典一覧</title>
 <meta property="og:title" content="fuchu-one ─ 府中市の話題・原典一覧">
 <meta property="og:description" content="東京都府中市の話題を、元の記事（原典）へのリンクつきで毎日まとめています。府中市のイベントカレンダーもあります。">
@@ -229,6 +229,11 @@
 <h2 class="sec">新着の開店・閉店情報 <a href="shops.html">お店へ →</a></h2>
 <div class="card">
 
+  <a class="up" href="shops.html?shop=a-d477929e">
+    <div class="shopbadge" style="background:#15803d">開店</div>
+    <div class="b"><div class="t">タリーズコーヒー 府中市役所店</div><div class="s">12/10 オープン・府中駅</div></div>
+  </a>
+
   <a class="up" href="shops.html?shop=a-9012e24d">
     <div class="shopbadge" style="background:#b91c1c">閉店</div>
     <div class="b"><div class="t">シェトスヤマザキ 府中店</div><div class="s">1/31 閉店・府中駅</div></div>
@@ -237,11 +242,6 @@
   <a class="up" href="shops.html?shop=a-4fbae904">
     <div class="shopbadge" style="background:#15803d">開店</div>
     <div class="b"><div class="t">哪吒麻辣湯 府中1号店</div><div class="s">12/9 オープン・府中駅</div></div>
-  </a>
-
-  <a class="up" href="shops.html?shop=a-72c340c2">
-    <div class="shopbadge" style="background:#15803d">開店</div>
-    <div class="b"><div class="t">タリーズコーヒー 府中市役所店</div><div class="s">12/10 オープン・府中駅</div></div>
   </a>
 
   <a class="up" href="shops.html?shop=a-20c1d9da">
@@ -313,7 +313,7 @@
 
   // 記事（search.json）とイベント（events.json）をまとめて探す
   var q = document.getElementById("q"), res = document.getElementById("res"), home = document.getElementById("home");
-  var version = "2026-12-11 18:10", articles = null, events = null, loading = null, timer = null;
+  var version = "2026-12-11 19:57", articles = null, events = null, loading = null, timer = null;
   function norm(s) { return (s || "").normalize("NFKC").toLowerCase(); }
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : "#"; }
