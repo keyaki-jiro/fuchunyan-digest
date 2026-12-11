@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-11 22:46">
+<meta name="generated-at" content="2026-12-12 02:08">
 <title>ふちゅPayが使えるお店（地図・カテゴリで探す）─ fuchu-one</title>
 <meta name="description" content="東京都府中市のデジタル地域通貨「ふちゅPay」が使えるお店を、地図・カテゴリ・キーワードで探せます（非公式）。">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
@@ -325,7 +325,7 @@ function addMapTools(map, headId) {
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var COLORS = { "食べる": "#ea580c","買う": "#2563eb","暮らし": "#16a34a","泊まる": "#7c3aed","その他": "#6b7280" };
-  var today = "2026-12-11", NEW_DAYS = 180, PAGE = 60;
+  var today = "2026-12-12", NEW_DAYS = 180, PAGE = 60;
   var all = [], byId = {}, map, layer, shown = PAGE, filtered = [];
   var cats = new Set(), subs = new Set(), onlyNew = false;
   var listRows = [];  // 今の一覧に出ているお店（もっと見るで隠れている分も）。詳細のページ送りに使う
