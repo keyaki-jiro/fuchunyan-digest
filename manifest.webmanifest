@@ -1,7 +1,7 @@
 {
-  "name": "fuchu-one ─ 府中市の話題・原典一覧",
+  "name": "fuchu-one ─ 府中市のイベント・お店・話題がまるわかり",
   "short_name": "fuchu-one",
-  "description": "東京都府中市の話題・イベント・お店（非公式）",
+  "description": "東京都府中市のイベント・開店閉店・ふちゅPayが使えるお店・地域ニュース（非公式）",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",

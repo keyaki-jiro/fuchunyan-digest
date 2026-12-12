@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="generated-at" content="2026-12-12 08:30">
-<title>fuchu-one ─ 府中市の話題・原典一覧</title>
-<meta property="og:title" content="fuchu-one ─ 府中市の話題・原典一覧">
-<meta property="og:description" content="東京都府中市の話題を、元の記事（原典）へのリンクつきで毎日まとめています。府中市のイベントカレンダーもあります。">
+<meta name="generated-at" content="2026-12-12 09:27">
+<title>fuchu-one｜府中市のイベント・開店閉店・ふちゅPay・地域ニュース</title>
+<meta name="description" content="東京都府中市のイベントカレンダー、開店・閉店マップ、ふちゅPayが使えるお店の地図、毎日の地域ニュースをひとつにまとめた市民向けの情報サイトです。今週末のおでかけ先探しにも。">
+<meta property="og:title" content="fuchu-one｜府中市のイベント・開店閉店・ふちゅPay・地域ニュース">
+<meta property="og:description" content="東京都府中市のイベントカレンダー、開店・閉店マップ、ふちゅPayが使えるお店の地図、毎日の地域ニュースをひとつにまとめた市民向けの情報サイトです。今週末のおでかけ先探しにも。">
 <meta name="twitter:card" content="summary">
 <script>
 // 以前の一覧ページ（このURL）に ?q= / ?tag= で来たら、記事の検索がある話題の一覧（digest.html）へ
@@ -112,7 +113,7 @@
 <body>
 
 <header class="topbar">
-  <a class="logo" href="./"><b>fuchu<span>-one</span></b><small>府中市の話題・原典一覧</small></a>
+  <a class="logo" href="./"><b>fuchu<span>-one</span></b><small>府中市のイベント・お店・話題がまるわかり</small></a>
   <nav class="topnav" aria-label="メニュー">
     <a href="./" class="active">ホーム</a>
     <a href="calendar.html" class="">イベント</a>
@@ -260,7 +261,7 @@
 <footer class="site-foot">
   <section class="about">
     <h2>このサイトについて</h2>
-    <p><b>fuchu-one</b>（府中市の話題・原典一覧）は、東京都府中市の話題を、元の記事（原典）へのリンクつきでまとめるサイトです。</p>
+    <p><b>fuchu-one</b>は、東京都府中市のイベントカレンダー、開店・閉店マップ、ふちゅPayが使えるお店の地図、毎日の地域ニュースをひとつにまとめた、府中市民のための情報サイトです（非公式）。ニュースはどれも元の記事へのリンクつきです。</p>
     <ul>
       <li>Xアカウント「ふちゅニャン」の投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた記事を、元のURLつきで載せています。</li>
       <li>記事の説明文（「AI要約」の印）はAIによる要約のため、誤りを含むことがあります。内容は元の記事でご確認ください。</li>
@@ -313,7 +314,7 @@
 
   // 記事（search.json）とイベント（events.json）をまとめて探す
   var q = document.getElementById("q"), res = document.getElementById("res"), home = document.getElementById("home");
-  var version = "2026-12-12 08:30", articles = null, events = null, loading = null, timer = null;
+  var version = "2026-12-12 09:27", articles = null, events = null, loading = null, timer = null;
   function norm(s) { return (s || "").normalize("NFKC").toLowerCase(); }
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : "#"; }
