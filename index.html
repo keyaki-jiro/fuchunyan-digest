@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="generated-at" content="2026-12-13 00:02">
+<meta name="generated-at" content="2026-12-13 00:04">
 <title>fuchu-one｜府中市のイベント・開店閉店・ふちゅPay・地域ニュース</title>
 <meta name="description" content="東京都府中市のイベントカレンダー、開店・閉店マップ、ふちゅPayが使えるお店の地図、毎日の地域ニュースをひとつにまとめた市民向けの情報サイトです。今週末のおでかけ先探しにも。">
 <meta property="og:title" content="fuchu-one｜府中市のイベント・開店閉店・ふちゅPay・地域ニュース">
@@ -106,7 +106,10 @@
   .res .r small { display: block; color: var(--mute); font-size: .75rem; }
   .res .more { font-size: .85rem; }
   mark { background: #fef08a; color: inherit; padding: 0; }
-  .monthlink.speciallink { background: #fef3c7; color: #7c2d12; margin: .2rem 0 .6rem; }
+  .spband { display: flex; align-items: center; gap: 6px; margin: .2rem 0 .4rem; padding: 4px 10px; background: #fef3c7; color: #7c2d12; border-radius: 8px;
+            text-decoration: none; font-weight: 600; font-size: .8rem; line-height: 1.5; }
+  .spband .tx { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .spband > span:last-child { margin-left: auto; flex: none; }
   .monthlink.racelink { background: #dcfce7; color: #14532d; }
   .monthlink { display: block; margin: .5rem 0 0; padding: .6rem .9rem; background: var(--accent-soft); border-radius: 10px; text-decoration: none; font-weight: 600; font-size: .9rem; color: #065f46; }
 </style>
@@ -131,7 +134,8 @@
 <div id="res" class="res" hidden></div>
 
 <div id="home">
-<a class="monthlink speciallink" href="special-fuchupay-20-2026.html">💰 特集：ふちゅPay 20%還元（2026〜27年）の違いと注意点 ›</a>
+
+<a class="spband" href="special-fuchupay-20-2026.html"><span class="tx">💰 特集：ふちゅPay 20%還元（2026〜27年）の違いと注意点</span><span aria-hidden="true">›</span></a>
 <h2 class="sec">府中市の最新の話題 <a href="digest.html">一覧へ →</a></h2>
 <div class="card">
 
@@ -301,7 +305,7 @@
 
   // 記事（search.json）とイベント（events.json）をまとめて探す
   var q = document.getElementById("q"), res = document.getElementById("res"), home = document.getElementById("home");
-  var version = "2026-12-13 00:02", articles = null, events = null, loading = null, timer = null;
+  var version = "2026-12-13 00:04", articles = null, events = null, loading = null, timer = null;
   function norm(s) { return (s || "").normalize("NFKC").toLowerCase(); }
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : "#"; }
