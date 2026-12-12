@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="generated-at" content="2026-12-12 16:00">
+<meta name="generated-at" content="2026-12-12 16:35">
 <title>府中市のイベントカレンダー ─ fuchu-one</title>
 <meta property="og:title" content="府中市のイベントカレンダー ─ fuchu-one">
 <meta property="og:description" content="東京都府中市のイベント・キャンペーンなどの予定を、元の記事へのリンクつきでまとめたカレンダーです。">
@@ -99,6 +99,14 @@
   .fc .fc-toolbar-title { font-size: 16px; }
   .fc .fc-button { padding: 4px 8px; font-size: 12px; }
   .fc-event.past { opacity: .45; }
+  /* 月表示：期間の長い催しは上の帯（開閉）。カレンダーには始まる日・終わる日の印だけ（2026-12-12 ユーザー指定） */
+  .mlong { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-top: 10px; }
+  .mlong summary { cursor: pointer; font-size: .88rem; font-weight: 700; }
+  .mlong .strip { margin-top: 8px; }
+  .lgtoggle { display: flex; align-items: center; justify-content: flex-end; gap: 5px; font-size: .78rem; color: var(--mute); margin: 8px 2px 0; cursor: pointer; }
+  .fc .fc-daygrid-day { cursor: pointer; }
+  #sheet .dayev { margin-top: 8px; }
+  #sheet .back { font: inherit; font-size: .82rem; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; margin-bottom: 6px; }
   #sheet { position: fixed; left: 0; right: 0; bottom: 0; max-width: 640px; margin: 0 auto; background: var(--card); border-radius: 14px 14px 0 0; box-shadow: 0 -6px 24px rgba(0,0,0,.18);
            padding: 16px 16px calc(22px + env(safe-area-inset-bottom)); transform: translateY(110%); visibility: hidden; transition: transform .2s, visibility 0s .2s; z-index: 30; max-height: 75vh; overflow: auto; }
   #sheet.open { transform: none; visibility: visible; transition: transform .2s; }
@@ -167,7 +175,14 @@
   </div>
   <div id="list"></div>
 </div>
-<div id="month" hidden></div>
+<div id="monthView" hidden>
+  <details class="mlong" id="mLongWrap" hidden>
+    <summary id="mLongSum">開催中・期間中のイベント</summary>
+    <div class="strip" id="mLongs"></div>
+  </details>
+  <label class="lgtoggle"><input type="checkbox" id="showLong"> 期間の長いイベントもカレンダーに帯で出す</label>
+  <div id="month"></div>
+</div>
 <details class="subscribe" id="subscribe">
   <summary>📆 スマホのカレンダーに追加（購読）</summary>
   <p>一度登録すると、ここに載る府中のイベントが、お使いのカレンダーアプリに自動で入ります（追加・変更も数時間ごとに反映）。</p>
@@ -229,8 +244,9 @@
 <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/locales/ja.global.min.js"></script>
 <script>
 (function () {
-  var TODAY = "2026-12-12", version = "2026-12-12 16:00";
+  var TODAY = "2026-12-12", version = "2026-12-12 16:35";
   var data = [], kinds = new Set(), view = "list", showPast = false, cal = null;
+  var fromDay = "";  // 日付のシートから予定を開いたときのその日（「← その日の予定」で戻る）
   var $ = function (id) { return document.getElementById(id); };
   var q = $("q"), sheet = $("sheet");
   var WD = ["日", "月", "火", "水", "木", "金", "土"];
@@ -240,6 +256,7 @@
   function md(s) { var d = dt(s); return (d.getMonth() + 1) + "/" + d.getDate(); }
   function mdw(s) { var d = dt(s); return (d.getMonth() + 1) + "/" + d.getDate() + "（" + WD[d.getDay()] + "）"; }
   function when(e) { return (e.start === e.end ? mdw(e.start) : mdw(e.start) + " 〜 " + mdw(e.end)) + (e.time ? " " + e.time : ""); }
+  function ymd(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function nextDay(s) { var d = dt(s); d.setDate(d.getDate() + 1); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function norm(s) { return String(s || "").normalize("NFKC").toLowerCase(); }
   function terms() { return norm(q.value).split(/\s+/).filter(Boolean); }
@@ -292,19 +309,57 @@
       cal = new FullCalendar.Calendar($("month"), {
         locale: "ja", initialView: "dayGridMonth", initialDate: TODAY, height: "auto", dayMaxEventRows: 3,
         headerToolbar: { left: "prev,next today", center: "title", right: "" }, buttonText: { today: "今日" },
-        eventClick: function (info) { info.jsEvent.preventDefault(); open(info.event.id); }
+        eventClick: function (info) { info.jsEvent.preventDefault(); info.jsEvent.stopPropagation(); fromDay = ""; open(info.event.extendedProps.eid || info.event.id); },
+        // 日付の枠・「他◯件」を押すと、その日の予定をすべて下のシートに（小さな吹き出しは出さない）
+        dateClick: function (info) { openDay(info.dateStr); },
+        moreLinkClick: function (info) { openDay(ymd(info.date)); },
+        datesSet: renderMonthLongs
       });
       cal.render();
     }
+    var bars = $("showLong").checked;
+    var evs = [];
+    visible().forEach(function (e) {
+      var past = e.end < TODAY ? ["past"] : [];
+      if (e.long && !bars) {
+        // 期間の長い催しは、始まる日と終わる日に印だけ（帯にすると毎週の段をふさぐため）
+        evs.push({ id: e.id + ":s", title: "▶ " + e.title, start: e.start, allDay: true, display: "list-item", color: e.color, classNames: past, extendedProps: { eid: e.id } });
+        evs.push({ id: e.id + ":e", title: e.title + "（最終日）", start: e.end, allDay: true, display: "list-item", color: e.color, classNames: past, extendedProps: { eid: e.id } });
+        return;
+      }
+      evs.push({ id: e.id, title: e.title, start: e.start, end: nextDay(e.end), allDay: true, backgroundColor: e.color, borderColor: e.color, classNames: past });
+    });
     cal.removeAllEvents();
-    cal.addEventSource(visible().map(function (e) {
-      return { id: e.id, title: e.title, start: e.start, end: nextDay(e.end), allDay: true, backgroundColor: e.color, borderColor: e.color, classNames: e.end < TODAY ? ["past"] : [] };
-    }));
+    cal.addEventSource(evs);
+    renderMonthLongs();
+  }
+  // 月表示の上の帯：表示中の月に重なる、期間の長い催し（帯で出すときは出さない）
+  function renderMonthLongs() {
+    if (!cal) return;
+    var from = ymd(cal.view.currentStart), last = new Date(cal.view.currentEnd); last.setDate(last.getDate() - 1);
+    var to = ymd(last);
+    var longs = $("showLong").checked ? [] : visible().filter(function (e) { return e.long && e.start <= to && e.end >= from; });
+    $("mLongWrap").hidden = !longs.length;
+    $("mLongSum").textContent = "🎪 この月の開催中・期間中のイベント（" + longs.length + "件）";
+    $("mLongs").innerHTML = longs.map(function (e) {
+      return '<button type="button" class="long" style="border-left-color:' + esc(e.color) + '" data-id="' + esc(e.id) + '"><div class="t">' + mark(e.title) + '</div><div class="s">' + esc(md(e.start) + " 〜 " + md(e.end)) + ' ・ ' + esc(e.kind) + '</div></button>';
+    }).join("");
+  }
+  // その日の予定（日付の枠・「他◯件」から）。短い予定を先に、期間の長い催しは後に
+  function openDay(day) {
+    var list = visible().filter(function (e) { return e.start <= day && e.end >= day; });
+    list.sort(function (a, b) { return (a.long ? 1 : 0) - (b.long ? 1 : 0); });
+    $("sheetBody").innerHTML = '<h2>' + esc(mdw(day)) + ' の予定（' + list.length + '件）</h2>' +
+      (list.length ? '<div class="dayev">' + list.map(item).join("") + '</div>' : '<p class="empty">この日の予定はありません。</p>');
+    fromDay = day;
+    sheet.classList.add("open");
+    sheet.scrollTop = 0;
   }
   function open(id) {
     var e = data.filter(function (x) { return x.id === id; })[0]; if (!e) return;
     var src = safeUrl(e.url);
-    $("sheetBody").innerHTML = '<h2>' + esc(e.title) + '</h2>' +
+    var back = fromDay ? '<button type="button" class="back" data-day="' + esc(fromDay) + '">← ' + esc(mdw(fromDay)) + ' の予定</button>' : "";
+    $("sheetBody").innerHTML = back + '<h2>' + esc(e.title) + '</h2>' +
       '<div class="r kind" style="color:' + esc(e.color) + '">● ' + esc(e.kind) + '</div>' +
       '<div class="r"><span class="k">日時</span>' + esc(when(e)) + '</div>' +
       (e.place ? '<div class="r"><span class="k">場所</span>' + esc(e.place) + '</div>' : "") +
@@ -312,14 +367,16 @@
       (e.day ? '<a class="btn sub" href="' + esc(e.day) + '.html' + (e.anchor ? "#" + esc(e.anchor) : "") + '">紹介された日の話題（' + esc(md(e.day)) + '）</a>' : "") +
       (e.kind === "G1レース" ? '<a class="btn sub" href="g1-' + esc(e.start) + '.html">この日の府中（周辺のお店・イベント）</a>' : "") + '</div>';
     sheet.classList.add("open");
+    sheet.scrollTop = 0;
   }
-  function close() { sheet.classList.remove("open"); }
+  function close() { sheet.classList.remove("open"); fromDay = ""; }
   function sync() {
     try {
       var p = new URLSearchParams();
       if (q.value.trim()) p.set("q", q.value.trim());
       if (kinds.size) p.set("kinds", Array.from(kinds).join(","));
       if (view !== "list") p.set("view", view);
+      if ($("showLong").checked) p.set("long", "1");
       var s = p.toString(); history.replaceState(null, "", location.pathname + (s ? "?" + s : ""));
     } catch (e) {}
   }
@@ -331,7 +388,7 @@
       var dot = b.querySelector(".dot"); if (dot) dot.style.background = on ? "#fff" : b.getAttribute("data-color");
     });
     $("v-list").setAttribute("aria-pressed", view === "list"); $("v-month").setAttribute("aria-pressed", view === "month");
-    $("listView").hidden = view !== "list"; $("month").hidden = view !== "month";
+    $("listView").hidden = view !== "list"; $("monthView").hidden = view !== "month";
     if (view === "list") renderList(); else renderMonth();
   }
   (function () {
@@ -358,9 +415,15 @@
     render();
   });
   document.querySelector("main").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-id]"); if (b) open(b.getAttribute("data-id"));
+    var b = e.target.closest("[data-id]"); if (b) { fromDay = ""; open(b.getAttribute("data-id")); }
   });
   sheet.querySelector(".close").addEventListener("click", close);
+  // シートの中：その日の予定から詳細へ、詳細から「← その日の予定」へ
+  $("sheetBody").addEventListener("click", function (e) {
+    var d = e.target.closest("[data-day]"); if (d) { openDay(d.getAttribute("data-day")); return; }
+    var b = e.target.closest("[data-id]"); if (b) open(b.getAttribute("data-id"));
+  });
+  $("showLong").addEventListener("change", render);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   $("v-list").addEventListener("click", function () { view = "list"; render(); });
   $("v-month").addEventListener("click", function () { view = "month"; render(); });
@@ -371,6 +434,7 @@
   q.value = p.get("q") || "";
   (p.get("kinds") || "").split(",").filter(Boolean).forEach(function (k) { kinds.add(k); });
   view = p.get("view") === "month" ? "month" : "list";
+  $("showLong").checked = p.get("long") === "1";
   fetch("events.json?v=" + encodeURIComponent(version)).then(function (r) { return r.json(); }).then(function (d) {
     data = d; render();
     var id = p.get("event");
