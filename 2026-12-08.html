@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-14 06:35">
+<meta name="generated-at" content="2026-12-14 07:17">
 
 <title>府中市の話題（2026年12月8日）─ fuchu-one</title>
 <meta property="og:title" content="府中市の話題（2026年12月8日・9件）">
@@ -69,15 +69,13 @@
   [hidden] { display: none !important; }
 </style>
 <style>
-  .entry { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .75rem 1rem; margin: 1rem 0; }
+  /* 記事は1件ずつカードに（1枚のカードに線で区切ると切れ目が分かりづらかった。2026-12-14 ユーザー指摘） */
+  .entry { margin: 1rem 0; }
+  .entry ul { list-style: none; padding-left: 0; margin: 0; }
+  .entry li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .7rem .9rem; margin: 0 0 .7rem;
+              box-shadow: 0 1px 2px rgba(0,0,0,.04); scroll-margin-top: 12px; }
   .meta { font-size: .82rem; color: var(--mute); }
   .meta a { color: inherit; }
-  .entry ul { list-style: none; padding-left: 0; margin: .5rem 0 0; }
-  .entry li { padding: .55rem 0; scroll-margin-top: 12px; }
-  .entry li + li { border-top: 1px solid #eeece6; }  /* 記事どうしは薄い線で区切る */
-  .entry > ul { margin-top: 0; }
-  .entry li:first-child { padding-top: .1rem; }
-  .entry li:last-child { padding-bottom: .1rem; }
   .src { display: flex; flex-wrap: wrap; gap: .15rem .6rem; font-size: .76rem; color: var(--mute); margin-top: .3rem; }
   .src a { color: inherit; }
   .src .fn a { color: #9a3412; text-decoration: none; border-bottom: 1px dotted #9a3412; }
@@ -93,7 +91,7 @@
   .topics ul { margin: 0; padding-left: 1.2rem; }
   .topics li { margin: .15rem 0; }
   .cals { margin-top: .3rem; display: flex; flex-wrap: wrap; gap: .3rem; }
-  li:target { background: #fff8c5; }
+  .entry li:target { background: #fff8c5; border-color: #e3c75a; }
   .racelink { display: block; margin: 0 0 1rem; padding: .6rem .9rem; background: #dcfce7; color: #14532d; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: .9rem; }
   .back { display: inline-block; font-size: .85rem; margin: .4rem 0 0; text-decoration: none; }
 </style>
