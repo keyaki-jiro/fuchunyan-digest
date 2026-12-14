@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-14 10:10">
+<meta name="generated-at" content="2026-12-14 10:24">
 <title>府中市のスーパー 年末年始の営業時間とごみ収集（2026〜2027） ─ fuchu-one</title>
 <meta name="description" content="府中市内のスーパーの年末年始（12/29〜1/4）の営業時間・休業日を日付ごとに地図と一覧で。年末年始のごみ収集のお休みも。">
 <meta property="og:title" content="🎍 府中市のスーパー 年末年始の営業時間とごみ収集（2026〜2027）">
@@ -128,7 +128,7 @@
 <nav class="shopnav" aria-label="お店のページの切り替え">
   <a href="shops.html" >開店・閉店</a>
   <a href="fuchupay.html" >ふちゅPayが使えるお店</a>
-  <a href="special-nenmatsu-2026.html" aria-current="page">🎍 年末年始の営業</a>
+  
 </nav>
 <style>
   .shopnav { display: flex; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 3px; margin: .6rem 0 .2rem; }
@@ -136,35 +136,12 @@
   .shopnav a[aria-current] { background: var(--accent); color: #fff; font-weight: 600; }
 </style>
 <h1 class="pagetitle" style="font-size:1.15rem;margin:.6rem 0 .2rem">🎍 年末年始のスーパーの営業・ごみ収集（2026〜2027）</h1>
-<p class="lead">12/29〜1/4の営業時間・休業日を日付ごとに。最終更新 2026-12-12 23:43。お出かけ前に各店のお知らせもご確認ください。</p>
+<p class="lead">12/29〜1/4の営業時間・休業日を日付ごとに。お出かけ前に各店のお知らせもご確認ください。</p>
 
 
 
 
-<div class="days" id="days" role="group" aria-label="日付">
-
-  <button type="button" class="day" data-d="2026-12-29" aria-pressed="true"><b>12/29</b><small>火・0店</small></button>
-
-  <button type="button" class="day" data-d="2026-12-30" aria-pressed="false"><b>12/30</b><small>水・0店</small></button>
-
-  <button type="button" class="day" data-d="2026-12-31" aria-pressed="false"><b>12/31</b><small>木・0店</small></button>
-
-  <button type="button" class="day hol" data-d="2027-01-01" aria-pressed="false"><b>1/1</b><small>金・祝・0店</small></button>
-
-  <button type="button" class="day" data-d="2027-01-02" aria-pressed="false"><b>1/2</b><small>土・0店</small></button>
-
-  <button type="button" class="day hol" data-d="2027-01-03" aria-pressed="false"><b>1/3</b><small>日・0店</small></button>
-
-  <button type="button" class="day" data-d="2027-01-04" aria-pressed="false"><b>1/4</b><small>月・0店</small></button>
-
-</div>
-<div class="legend">
-  <span><i style="background:#15803d"></i>通常どおり</span><span><i style="background:#d97706"></i>時間が変わる</span><span><i style="background:#6b7280"></i>休み</span><span><i style="background:#cbd5e1"></i>未確認</span>
-  <select id="sort" aria-label="並び順"><option value="open" selected>営業している順</option><option value="name">名前順</option><option value="near" disabled>近い順</option></select>
-</div>
-<div id="map" role="region" aria-label="地図"></div>
-<div class="listhead" id="listhead">一覧</div>
-<div class="list" id="list"></div>
+<p class="empty">お店の営業時間は、各店のお知らせが出そろってから載せます。しばらくお待ちください。</p>
 
 <p class="note">fuchu-one が各店・各チェーンのお知らせをもとにまとめた非公式の一覧です（AI が下書きし、人が確認しています）。営業時間は変わることがあります。お出かけ前に各店の発表をご確認ください。地図：© OpenStreetMap contributors</p>
 </main>
@@ -212,201 +189,6 @@
   <a href="shops.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 11v9h14v-9M10 20v-5h4v5"/></svg>お店</a>
   <a href="digest.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>話題</a>
 </nav>
-
-<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-
-<style>
-  .locbtn { width: 34px; height: 34px; border: 0; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #1f2328; }
-  .locbtn svg { width: 20px; height: 20px; }
-  .locbtn.busy svg { animation: locspin 1s linear infinite; }
-  .locbtn.on { color: #1a73e8; }
-  @keyframes locspin { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) { .locbtn.busy svg { animation: none; opacity: .5; } }
-  .locdot { width: 16px; height: 16px; border-radius: 50%; background: #1a73e8; border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15), 0 1px 4px rgba(0,0,0,.35); }
-  .locmsg { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 1000; background: rgba(31,35,40,.88); color: #fff; font-size: 13px;
-            padding: 6px 12px; border-radius: 999px; max-width: 90%; text-align: center; pointer-events: none; }
-</style>
-<script>
-function addLocate(map, onFound) {
-  if (!navigator.geolocation) return;
-  var dot = null, ring = null, btn, timer;
-  function say(text) {
-    var box = map.getContainer(), el = box.querySelector(".locmsg");
-    if (!el) { el = document.createElement("div"); el.className = "locmsg"; box.appendChild(el); }
-    el.textContent = text; el.hidden = false;
-    clearTimeout(timer); timer = setTimeout(function () { el.hidden = true; }, 4000);
-  }
-  var Ctl = L.Control.extend({
-    options: { position: "topleft" },
-    onAdd: function () {
-      var wrap = L.DomUtil.create("div", "leaflet-bar leaflet-control");
-      btn = L.DomUtil.create("button", "locbtn", wrap);
-      btn.type = "button"; btn.title = "現在地"; btn.setAttribute("aria-label", "現在地を表示");
-      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
-      L.DomEvent.disableClickPropagation(wrap);
-      L.DomEvent.on(btn, "click", locate);
-      return wrap;
-    }
-  });
-  function locate() {
-    btn.classList.add("busy");
-    navigator.geolocation.getCurrentPosition(function (pos) {
-      btn.classList.remove("busy"); btn.classList.add("on");
-      var ll = [pos.coords.latitude, pos.coords.longitude], acc = Math.min(pos.coords.accuracy || 0, 2000);
-      if (!dot) {
-        ring = L.circle(ll, { radius: acc, color: "#1a73e8", weight: 1, fillColor: "#1a73e8", fillOpacity: .12, interactive: false }).addTo(map);
-        dot = L.marker(ll, { icon: L.divIcon({ className: "", iconSize: [16, 16], iconAnchor: [8, 8], html: '<div class="locdot"></div>' }), interactive: false, zIndexOffset: 1000 }).addTo(map);
-      } else { dot.setLatLng(ll); ring.setLatLng(ll).setRadius(acc); }
-      map.setView(ll, Math.max(map.getZoom(), 16));
-      if (onFound) onFound(ll);
-      // 府中市から遠いとき（市外で開いたなど）はひとこと
-      if (map.distance(ll, [35.6689, 139.4776]) > 8000) say("いまの場所は府中市から離れています");
-    }, function (err) {
-      btn.classList.remove("busy");
-      say(err.code === 1 ? "位置情報の利用が許可されていません（ブラウザやスマホの設定で許可してください）" : "現在地を取得できませんでした");
-    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
-  }
-  map.addControl(new Ctl());
-}
-</script>
-
-<style>
-  @media (max-width: 640px) { #map { height: 42vh; height: 42svh; min-height: 260px; } }
-  #map.big { height: 78vh; height: 78svh; }
-  .listbtn { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 1000; border: 0; border-radius: 999px;
-             background: #1f2328; color: #fff; font: inherit; font-size: .85rem; font-weight: 700; padding: 7px 16px; box-shadow: 0 2px 8px rgba(0,0,0,.3); cursor: pointer; white-space: nowrap; }
-  .bigbtn { width: 34px; height: 34px; border: 0; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #1f2328; }
-  .bigbtn svg { width: 18px; height: 18px; }
-  .listhead { font-size: 1rem; font-weight: 700; margin: 12px 0 0; padding-top: 4px; scroll-margin-top: 8px; }
-  .listhead + .list { margin-top: 6px; }
-</style>
-<script>
-function addMapTools(map, headId) {
-  var box = map.getContainer(), head = document.getElementById(headId);
-  var go = document.createElement("button");
-  go.type = "button"; go.className = "listbtn"; go.textContent = "↓ 一覧";
-  L.DomEvent.disableClickPropagation(go);
-  go.addEventListener("click", function () { head.scrollIntoView({ behavior: "smooth", block: "start" }); });
-  box.appendChild(go);
-  var OPEN = '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', CLOSE = '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>';
-  var Big = L.Control.extend({
-    options: { position: "topright" },
-    onAdd: function () {
-      var wrap = L.DomUtil.create("div", "leaflet-bar leaflet-control"), b = L.DomUtil.create("button", "bigbtn", wrap);
-      b.type = "button";
-      function draw() {
-        var big = box.classList.contains("big");
-        b.title = big ? "地図を元の大きさに" : "地図を広げる"; b.setAttribute("aria-label", b.title);
-        b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">' + (big ? CLOSE : OPEN) + "</svg>";
-      }
-      draw();
-      L.DomEvent.disableClickPropagation(wrap);
-      L.DomEvent.on(b, "click", function () {
-        box.classList.toggle("big"); draw(); map.invalidateSize();
-        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      });
-      return wrap;
-    }
-  });
-  map.addControl(new Big());
-  return {
-    count: function (n, unit) {
-      go.textContent = "↓ 一覧（" + n + unit + "）";
-      head.textContent = "一覧（" + n + unit + "）";
-    }
-  };
-}
-</script>
-<script>
-(function () {
-  var $ = function (id) { return document.getElementById(id); };
-  var STORES = [{"address": "", "chain": "\u30b5\u30df\u30c3\u30c8", "days": {"2026-12-29": {"st": "unknown", "text": "\u4e0d\u660e"}, "2026-12-30": {"st": "unknown", "text": "\u4e0d\u660e"}, "2026-12-31": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-01": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-02": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-03": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-04": {"st": "unknown", "text": "\u4e0d\u660e"}}, "lat": 35.666873, "lng": 139.468981, "name": "\u30b5\u30df\u30c3\u30c8\u30b9\u30c8\u30a2 \u30df\u30ca\u30ce\u5206\u500d\u6cb3\u539f\u5e97", "town": "\u7247\u753a\u4e09\u4e01\u76ee", "url": "https://www.summitstore.co.jp/store/tokyo/post/?id=151"}, {"address": "", "chain": "\u30b5\u30df\u30c3\u30c8", "days": {"2026-12-29": {"st": "unknown", "text": "\u4e0d\u660e"}, "2026-12-30": {"st": "unknown", "text": "\u4e0d\u660e"}, "2026-12-31": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-01": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-02": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-03": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-04": {"st": "unknown", "text": "\u4e0d\u660e"}}, "lat": 35.670604, "lng": 139.499198, "name": "\u30b5\u30df\u30c3\u30c8\u30b9\u30c8\u30a2\u5e9c\u4e2d\u82e5\u677e\u5e97", "town": "\u82e5\u677e\u753a\u4e8c\u4e01\u76ee", "url": "https://www.summitstore.co.jp/store/tokyo/post/?id=141"}, {"address": "", "chain": "\u30b5\u30df\u30c3\u30c8", "days": {"2026-12-29": {"st": "unknown", "text": "\u4e0d\u660e"}, "2026-12-30": {"st": "unknown", "text": "\u4e0d\u660e"}, "2026-12-31": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-01": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-02": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-03": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-04": {"st": "unknown", "text": "\u4e0d\u660e"}}, "lat": 35.681159, "lng": 139.459946, "name": "\u30b5\u30df\u30c3\u30c8\u30b9\u30c8\u30a2\u5e9c\u4e2d\u897f\u539f\u5e97", "town": "\u897f\u539f\u753a\u4e00\u4e01\u76ee", "url": "https://www.summitstore.co.jp/store/tokyo/post/?id=137"}, {"address": "", "chain": "\u30b5\u30df\u30c3\u30c8", "days": {"2026-12-29": {"st": "unknown", "text": "\u4e0d\u660e"}, "2026-12-30": {"st": "unknown", "text": "\u4e0d\u660e"}, "2026-12-31": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-01": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-02": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-03": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-04": {"st": "unknown", "text": "\u4e0d\u660e"}}, "lat": 35.668676, "lng": 139.494264, "name": "\u30b5\u30df\u30c3\u30c8\u30b9\u30c8\u30a2\u6771\u5e9c\u4e2d\u5e97", "town": "\u6e05\u6c34\u304c\u4e18\u4e00\u4e01\u76ee", "url": "https://www.summitstore.co.jp/store/tokyo/post/?id=117"}, {"address": "", "chain": "\u30e4\u30aa\u30b3\u30fc", "days": {"2026-12-29": {"st": "unknown", "text": "\u4e0d\u660e"}, "2026-12-30": {"st": "unknown", "text": "\u4e0d\u660e"}, "2026-12-31": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-01": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-02": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-03": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-04": {"st": "unknown", "text": "\u4e0d\u660e"}}, "lat": 35.670283, "lng": 139.479395, "name": "\u30e4\u30aa\u30b3\u30fc\uff08\u5bae\u753a\uff09", "town": "\u5bae\u753a\u4e00\u4e01\u76ee", "url": "https://contents.xj-storage.jp/xcontents/82790/c7bb10c7/6663/4edd/bf8f/940f1d4791c8/20261130160622211s.pdf"}, {"address": "", "chain": "\u30e9\u30a4\u30d5", "days": {"2026-12-29": {"st": "unknown", "text": "\u4e0d\u660e"}, "2026-12-30": {"st": "unknown", "text": "\u4e0d\u660e"}, "2026-12-31": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-01": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-02": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-03": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-04": {"st": "unknown", "text": "\u4e0d\u660e"}}, "lat": 35.660118, "lng": 139.458481, "name": "\u30e9\u30a4\u30d5 \u5e9c\u4e2d\u4e2d\u6cb3\u539f\u5e97", "town": "\u4f4f\u5409\u753a\u4e00\u4e01\u76ee", "url": "https://www.lifecorp.jp/vc-files/images/banner/26-27business_hours1208.pdf"}, {"address": "", "chain": "\u30e9\u30a4\u30d5", "days": {"2026-12-29": {"st": "unknown", "text": "\u4e0d\u660e"}, "2026-12-30": {"st": "unknown", "text": "\u4e0d\u660e"}, "2026-12-31": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-01": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-02": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-03": {"st": "unknown", "text": "\u4e0d\u660e"}, "2027-01-04": {"st": "unknown", "text": "\u4e0d\u660e"}}, "lat": 35.670659, "lng": 139.495044, "name": "\u30e9\u30a4\u30d5 \u6771\u5e9c\u4e2d\u5e97", "town": "\u82e5\u677e\u753a\u4e8c\u4e01\u76ee", "url": "https://www.lifecorp.jp/vc-files/images/banner/26-27business_hours1208.pdf"}];
-  var DAYS = [{"closed": 0, "date": "2026-12-29", "label": "12/29", "open": 0, "wd": "\u706b"}, {"closed": 0, "date": "2026-12-30", "label": "12/30", "open": 0, "wd": "\u6c34"}, {"closed": 0, "date": "2026-12-31", "label": "12/31", "open": 0, "wd": "\u6728"}, {"closed": 0, "date": "2027-01-01", "label": "1/1", "open": 0, "wd": "\u91d1\u30fb\u795d"}, {"closed": 0, "date": "2027-01-02", "label": "1/2", "open": 0, "wd": "\u571f"}, {"closed": 0, "date": "2027-01-03", "label": "1/3", "open": 0, "wd": "\u65e5"}, {"closed": 0, "date": "2027-01-04", "label": "1/4", "open": 0, "wd": "\u6708"}];
-  var COLORS = { normal: "#15803d", hours: "#d97706", closed: "#6b7280", unknown: "#cbd5e1" };
-  var LABEL = { normal: "通常", hours: "時間変更", closed: "休み", unknown: "未確認" };
-  var RANK = { normal: 0, hours: 0, unknown: 1, closed: 2 };
-  var day = "2026-12-29", here = null, markers = [], first = true, map, tools;
-  function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function st(x) { return x.days[day] || { st: "unknown", text: "未確認" }; }
-  function dist(x) { return here && x.lat ? map.distance(here, [x.lat, x.lng]) : null; }
-  function distText(m) { return m == null ? "" : m < 1000 ? "約" + Math.round(m / 10) * 10 + "m" : "約" + (m / 1000).toFixed(1) + "km"; }
-  function pinIcon(s) {
-    return L.divIcon({ className: "", iconSize: [24, 24], iconAnchor: [12, 12],
-      html: '<div class="pin" style="background:' + COLORS[s] + '">' + (s === "closed" ? "休" : s === "unknown" ? "?" : "") + "</div>" });
-  }
-  function dayLabel(d) { var x = DAYS.filter(function (y) { return y.date === d; })[0]; return x ? x.label + "（" + x.wd + "）" : d; }
-  function openSheet(x) {
-    var rows = DAYS.map(function (d) {
-      var s = x.days[d.date];
-      return '<tr class="' + (d.date === day ? "sel" : "") + '"><td>' + esc(d.label + "（" + d.wd + "）") + '</td><td><span style="color:' + COLORS[s.st] + '">●</span> ' + esc(s.text) + "</td></tr>";
-    }).join("");
-    $("sheetBody").innerHTML = "<h2>" + esc(x.name) + "</h2>" +
-      '<div class="r">' + esc([x.address || x.town, distText(dist(x))].filter(Boolean).join("・")) + "</div>" +
-      "<table>" + rows + "</table>" +
-      '<div class="btns">' + (x.url ? '<a class="btn" href="' + esc(x.url) + '" rel="noopener">お店のお知らせ</a>' : "") +
-      (x.lat ? '<a class="btn sub" href="https://www.google.com/maps/search/?api=1&query=' + x.lat + "," + x.lng + '" rel="noopener">地図アプリで開く</a>' : "") + "</div>";
-    $("sheet").classList.add("open");
-    $("sheet").scrollTop = 0;
-  }
-  $("sheet").querySelector(".close").addEventListener("click", function () { $("sheet").classList.remove("open"); });
-  function sorted() {
-    var how = $("sort").value, rows = STORES.slice();
-    rows.sort(function (a, b) {
-      if (how === "near" && here) return (dist(a) == null ? 1e9 : dist(a)) - (dist(b) == null ? 1e9 : dist(b));
-      if (how === "open") { var r = RANK[st(a).st] - RANK[st(b).st]; if (r) return r; }
-      return a.name.localeCompare(b.name, "ja");
-    });
-    return rows;
-  }
-  function render() {
-    document.querySelectorAll(".day").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.d === day ? "true" : "false"); });
-    markers.forEach(function (m) { map.removeLayer(m); });
-    markers = [];
-    var pts = [];
-    STORES.forEach(function (x) {
-      if (x.lat == null) return;
-      var s = st(x).st;
-      markers.push(L.marker([x.lat, x.lng], { icon: pinIcon(s), zIndexOffset: s === "closed" ? -100 : 0 }).addTo(map).on("click", function () { openSheet(x); }));
-      pts.push([x.lat, x.lng]);
-    });
-    if (first && pts.length) { map.invalidateSize(); map.fitBounds(pts, { padding: [24, 24], maxZoom: 15 }); }
-    first = false;
-    var rows = sorted();
-    tools.count(rows.length, "店");
-    $("list").innerHTML = rows.map(function (x) {
-      var s = st(x), d = distText(dist(x));
-      return '<div class="item' + (s.st === "closed" ? " closed" : "") + '" data-i="' + STORES.indexOf(x) + '"><span class="badge" style="background:' + COLORS[s.st] + (s.st === "unknown" ? ";color:#334155" : "") + '">' + LABEL[s.st] + "</span>" +
-        '<div><div class="t">' + esc(x.name) + '</div><div class="h">' + esc(dayLabel(day) + "：" + s.text) + '</div><div class="s">' + esc([x.town, d].filter(Boolean).join("・")) + "</div></div></div>";
-    }).join("");
-  }
-  $("list").addEventListener("click", function (e) {
-    var el = e.target.closest(".item"); if (!el) return;
-    var x = STORES[+el.dataset.i];
-    if (x.lat != null) map.setView([x.lat, x.lng], 16);
-    openSheet(x);
-  });
-  $("days").addEventListener("click", function (e) {
-    var b = e.target.closest(".day"); if (!b) return;
-    day = b.dataset.d;
-    var p = new URLSearchParams(location.search); p.set("d", day); history.replaceState(null, "", "?" + p.toString());
-    render();
-  });
-  $("sort").addEventListener("change", render);
-  map = L.map("map", { scrollWheelZoom: false }).setView([35.6689, 139.4776], 13);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
-  tools = addMapTools(map, "listhead");
-  addLocate(map, function (ll) {
-    here = ll;
-    var o = $("sort").querySelector('option[value="near"]'); o.disabled = false;
-    if ($("sort").value === "name") $("sort").value = "near";
-    render();
-  });
-  var want = new URLSearchParams(location.search).get("d");
-  if (want && DAYS.some(function (d) { return d.date === want; })) day = want;
-  render();
-  var sel = document.querySelector('.day[aria-pressed="true"]'); if (sel) $("days").scrollLeft = sel.offsetLeft - $("days").clientWidth / 2 + sel.clientWidth / 2;
-})();
-</script>
 
 </body>
 </html>
