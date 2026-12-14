@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-14 15:17">
+<meta name="generated-at" content="2026-12-14 15:48">
 <title>府中市のスーパー 年末年始の営業時間（2026〜2027） ─ fuchu-one</title>
 <meta name="description" content="府中市内のスーパーの年末年始（12/29〜1/4）の営業時間・休業日を日付ごとに地図と一覧で。">
 <meta property="og:title" content="🎍 府中市のスーパー 年末年始の営業時間（2026〜2027）">
@@ -324,7 +324,7 @@ function addMapTools(map, headId) {
   var DAYS = [{"closed": 0, "date": "2026-12-29", "label": "12/29", "open": 7, "wd": "\u706b"}, {"closed": 0, "date": "2026-12-30", "label": "12/30", "open": 7, "wd": "\u6c34"}, {"closed": 0, "date": "2026-12-31", "label": "12/31", "open": 7, "wd": "\u6728"}, {"closed": 7, "date": "2027-01-01", "label": "1/1", "open": 0, "wd": "\u91d1\u30fb\u795d"}, {"closed": 7, "date": "2027-01-02", "label": "1/2", "open": 0, "wd": "\u571f"}, {"closed": 6, "date": "2027-01-03", "label": "1/3", "open": 1, "wd": "\u65e5"}, {"closed": 0, "date": "2027-01-04", "label": "1/4", "open": 7, "wd": "\u6708"}];
   var COLORS = { normal: "#15803d", hours: "#d97706", closed: "#6b7280", unknown: "#cbd5e1" };
   var LABEL = { normal: "通常", hours: "時間変更", closed: "休み", unknown: "未確認" };
-  var RANK = { normal: 0, hours: 0, unknown: 1, closed: 2 };
+  var RANK = { normal: 0, hours: 0, closed: 1, unknown: 2 };  // 営業している順：営業→休み→未確認（2026-12-14 ユーザー指定）
   var day = "2026-12-29", here = null, markers = [], first = true, map, tools;
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function st(x) { return x.days[day] || { st: "unknown", text: "未確認" }; }
