@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="generated-at" content="2026-12-14 22:56">
+<meta name="generated-at" content="2026-12-15 00:41">
 <title>府中市のイベントカレンダー ─ fuchu-one</title>
 <meta property="og:title" content="府中市のイベントカレンダー ─ fuchu-one">
 <meta property="og:description" content="東京都府中市のイベント・キャンペーンなどの予定を、元の記事へのリンクつきでまとめたカレンダーです。">
@@ -27,6 +27,8 @@
   body { font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7;
          padding-bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 8px); }
   a { color: var(--accent); }
+  /* 主なトピックの先頭の色ラベル（記事の最初のタグ。2026-12-15 ユーザー指定） */
+  .tchip { display: inline-block; font-size: .68rem; font-weight: 700; color: #fff; border-radius: 4px; padding: 0 .4em; margin-right: .4em; line-height: 1.6; vertical-align: .1em; white-space: nowrap; }
   main { max-width: 760px; margin: 0 auto; padding: 0 16px 24px; }
   .topbar { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 12px 16px 6px; }
   .logo { text-decoration: none; color: var(--ink); line-height: 1.25; }
@@ -246,7 +248,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/locales/ja.global.min.js"></script>
 <script>
 (function () {
-  var TODAY = "2026-12-14", version = "2026-12-14 22:56";
+  var TODAY = "2026-12-15", version = "2026-12-15 00:41";
   var data = [], kinds = new Set(), view = "list", showPast = false, cal = null;
   var fromDay = "";  // 日付のシートから予定を開いたときのその日（「← その日の予定」で戻る）
   var $ = function (id) { return document.getElementById(id); };

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-14 22:56">
+<meta name="generated-at" content="2026-12-15 00:41">
 
 <title>府中市の話題（2026年12月5日）─ fuchu-one</title>
 <meta property="og:title" content="府中市の話題（2026年12月5日・10件）">
@@ -28,6 +28,8 @@
   body { font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7;
          padding-bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 8px); }
   a { color: var(--accent); }
+  /* 主なトピックの先頭の色ラベル（記事の最初のタグ。2026-12-15 ユーザー指定） */
+  .tchip { display: inline-block; font-size: .68rem; font-weight: 700; color: #fff; border-radius: 4px; padding: 0 .4em; margin-right: .4em; line-height: 1.6; vertical-align: .1em; white-space: nowrap; }
   main { max-width: 760px; margin: 0 auto; padding: 0 16px 24px; }
   .topbar { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 12px 16px 6px; }
   .logo { text-decoration: none; color: var(--ink); line-height: 1.25; }
@@ -88,8 +90,9 @@
   .status.live { border-color: #bf8700; background: #fff8c5; }
   .topics { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .5rem .9rem; margin: .75rem 0 1rem; }
   .topics h2 { font-size: .95rem; margin: 0 0 .25rem; }
-  .topics ul { margin: 0; padding-left: 1.2rem; }
-  .topics li { margin: .15rem 0; }
+  .topics ul { margin: 0; padding-left: 0; list-style: none; }  /* 色ラベルが行頭の印の代わり */
+  .topics li { margin: .2rem 0; font-size: .95rem; }
+  @media (max-width: 380px) { .topics li { font-size: .88rem; } }  /* 小さいスマホでも色ラベル＋20字の見出しを1行に */
   .cals { margin-top: .3rem; display: flex; flex-wrap: wrap; gap: .3rem; }
   .entry li:target { background: #fff8c5; border-color: #e3c75a; }
   .racelink { display: block; margin: 0 0 1rem; padding: .6rem .9rem; background: #dcfce7; color: #14532d; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: .9rem; }
@@ -119,9 +122,9 @@
 <section class="topics">
   <h2>この日の主なトピック <span class="ai">AI要約</span></h2>
   <ul>
-  <li><a href="#a-b7b55789">府中の25curryクロロでカレー実食</a></li>
-  <li><a href="#a-737ce309">大東京綜合卸売センター抽選会で金券当選</a></li>
-  <li><a href="#a-fb5b83da">府中市役所通り庭で1月24日にスープマルシェ</a></li>
+  <li><span class="tchip" style="background:#d97706" title="食レポ">食レポ</span><a href="#a-b7b55789">府中の25curryクロロでカレー実食</a></li>
+  <li><span class="tchip" style="background:#dc2626" title="イベント">イベント</span><a href="#a-737ce309">大東京綜合卸売センター抽選会で金券当選</a></li>
+  <li><span class="tchip" style="background:#dc2626" title="イベント">イベント</span><a href="#a-fb5b83da">府中市役所通り庭で1月24日にスープマルシェ</a></li>
   </ul>
 </section>
 
