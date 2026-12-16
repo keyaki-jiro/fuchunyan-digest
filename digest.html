@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-16 18:31">
+<meta name="generated-at" content="2026-12-16 18:49">
 <title>府中市の話題（地域ニュースまとめ）─ fuchu-one</title>
 <meta property="og:title" content="府中市の話題 ─ fuchu-one">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事の元URLを、日付ごとにまとめています。">
@@ -66,6 +66,17 @@
   .about p { margin: 0 0 .3rem; }
   .about ul { margin: 0; padding-left: 1.1rem; }
   .about li { margin: .15rem 0; }
+  .about ul.xacc { list-style: none; padding-left: 0; margin-top: .5rem; }
+  .about ul.xacc a { font-weight: 700; text-decoration: none; }
+  /* ふちゅワンの X をフォローしてもらう枠（_follow.html） */
+  .follow { display: flex; gap: .8rem; align-items: center; background: var(--accent-soft); border: 1px solid #bfe3d0;
+            border-radius: 12px; padding: .8rem .9rem; margin: 1.4rem 0 .6rem; }
+  .follow img { width: 64px; height: 64px; border-radius: 50%; flex: none; }
+  .follow .fb { min-width: 0; }
+  .follow .ft { font-weight: 700; color: var(--ink); }
+  .follow .fs { font-size: .82rem; color: var(--mute); margin: .15rem 0 .45rem; }
+  .follow .fbtn { display: inline-block; background: #0f1419; color: #fff; text-decoration: none; font-weight: 700;
+                  font-size: .85rem; padding: .4rem .9rem; border-radius: 999px; }
   .analytics-note { color: var(--mute); font-size: .72rem; }
   [hidden] { display: none !important; }
 </style>
@@ -147,14 +158,14 @@
 
 <div id="days">
 <p class="months">月まとめ：<a href="2026-11.html">2026年11月</a></p>
-<p class="stamp">最終更新：2026-12-16 18:31</p>
+<p class="stamp">最終更新：2026-12-16 18:49</p>
 <div class="card">
 
   <div class="day">
-    <div class="h"><a href="2026-12-16.html">2026-12-16</a><span>11件・<span class="live">集計中</span></span></div>
+    <div class="h"><a href="2026-12-16.html">2026-12-16</a><span>12件・<span class="live">集計中</span></span></div>
     <ul><li><span class="tchip" style="color:#d97706;background:#d977061a;border:1px solid #d9770640" title="食レポ">食レポ</span><a href="2026-12-16.html#a-b3ed5c9f">西府のクロロで極みスペシャルプレート食レポ</a></li><li><span class="tchip" style="color:#15803d;background:#15803d1a;border:1px solid #15803d40" title="東京競馬場">競馬場</span><a href="2026-12-16.html#a-9924cdf5">東京競馬場で12月26日と27日に感謝祭</a></li><li><span class="tchip" style="color:#d97706;background:#d977061a;border:1px solid #d9770640" title="食レポ">食レポ</span><a href="2026-12-16.html#a-9b67400c">麺処よっちゃんで極チャーハンを食レポ</a></li></ul>
     
-    <a class="all" href="2026-12-16.html">この日の話題をすべて見る（ほか8件） ›</a>
+    <a class="all" href="2026-12-16.html">この日の話題をすべて見る（ほか9件） ›</a>
   </div>
 
   <div class="day">
@@ -305,6 +316,10 @@
       <li>イベントカレンダーには、元の記事と照らし合わせて確認した予定だけを載せています。</li>
       <li>どの記事の元の記事がよく開かれたかを、月まとめで紹介するために数えています（記事と日付だけで、閲覧した人の情報は保存しません）。</li>
     </ul>
+    <ul class="xacc">
+      <li><a href="https://x.com/fuchuone22155" rel="noopener" target="_blank">🐕 ふちゅワン（@fuchuone22155）</a> ─ 府中市の話題を毎日お届け</li>
+      <li><a href="https://x.com/keyakitaro53774" rel="noopener" target="_blank">👤 けやきじろう（@keyakitaro53774）</a> ─ ふちゅワンのお世話係です。ご意見ご要望はこちらへ</li>
+    </ul>
   </section>
   
 
@@ -339,7 +354,7 @@
   var q = document.getElementById("q"), results = document.getElementById("results"),
       hits = document.getElementById("hits"), list = document.getElementById("list"), days = document.getElementById("days");
   var data = null, loading = null, timer = null, MAX = 100;
-  var version = "2026-12-16 18:31";
+  var version = "2026-12-16 18:49";
   function norm(s) { return (s || "").normalize("NFKC").toLowerCase(); }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : "#"; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
