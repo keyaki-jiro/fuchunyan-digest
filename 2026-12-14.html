@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-16 22:13">
+<meta name="generated-at" content="2026-12-17 00:55">
 
 <title>府中市の話題（2026年12月14日）─ fuchu-one</title>
 <meta property="og:title" content="府中市の話題（2026年12月14日・9件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://keyaki-jiro.github.io/fuchunyan-digest/2026-12-14.png?v=202612162213">
+<meta property="og:image" content="https://keyaki-jiro.github.io/fuchunyan-digest/2026-12-14.png?v=202612170055">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -109,6 +109,14 @@
   .cals { margin-top: .3rem; display: flex; flex-wrap: wrap; gap: .3rem; }
   .entry li:target { background: #fff8c5; border-color: #e3c75a; }
   .racelink { display: block; margin: 0 0 1rem; padding: .6rem .9rem; background: #dcfce7; color: #14532d; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: .9rem; }
+  .dayfilter { display: flex; flex-wrap: wrap; gap: .35rem; margin: -.3rem 0 1rem; }
+  .dchip { font: inherit; font-size: .8rem; color: var(--ink); background: var(--card); border: 1px solid var(--line);
+           border-radius: 999px; padding: .2rem .65rem; cursor: pointer; }
+  .dchip small { color: var(--mute); font-size: .72rem; }
+  .dchip .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; }
+  .dchip.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  .dchip.on small { color: #d1fae5; }
+  .entry li[hidden] { display: none; }
   .back { display: inline-block; font-size: .85rem; margin: .4rem 0 0; text-decoration: none; }
 </style>
 </head>
@@ -142,12 +150,45 @@
 </section>
 
 
+<div class="dayfilter" id="dayfilter">
+  <button type="button" class="dchip on" data-tag="">すべて <small>9</small></button>
+  <button type="button" class="dchip" data-tag="閉店"><span class="dot" style="background:#9f1239"></span>閉店 <small>1</small></button><button type="button" class="dchip" data-tag="食レポ"><span class="dot" style="background:#d97706"></span>食レポ <small>2</small></button><button type="button" class="dchip" data-tag="イベント"><span class="dot" style="background:#dc2626"></span>イベント <small>3</small></button><button type="button" class="dchip" data-tag="暮らし"><span class="dot" style="background:#a16207"></span>暮らし <small>2</small></button><button type="button" class="dchip" data-tag="行政・まちづくり"><span class="dot" style="background:#475569"></span>行政・まちづくり <small>3</small></button><button type="button" class="dchip" data-tag="子育て・教育"><span class="dot" style="background:#2563eb"></span>子育て・教育 <small>1</small></button><button type="button" class="dchip" data-tag="歴史"><span class="dot" style="background:#7c3aed"></span>歴史 <small>1</small></button>
+</div>
+<script>
+// その日の記事をタグで絞り込む（2026-12-17 ユーザー指定）。もう一度押す・「すべて」で解除。?t=タグ で開ける
+(function () {
+  var box = document.getElementById("dayfilter");
+  function apply(tag) {
+    box.querySelectorAll(".dchip").forEach(function (b) { b.classList.toggle("on", b.dataset.tag === tag); });
+    document.querySelectorAll(".entry li[data-tags]").forEach(function (li) {
+      li.hidden = !!tag && li.dataset.tags.split("|").indexOf(tag) < 0;
+    });
+    var u = new URL(location.href);
+    if (tag) u.searchParams.set("t", tag); else u.searchParams.delete("t");
+    history.replaceState(null, "", u);
+  }
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest(".dchip"); if (!b) return;
+    apply(b.classList.contains("on") && b.dataset.tag ? "" : b.dataset.tag);
+  });
+  // 主なトピックのリンクで、絞り込みで隠れた記事へ飛ぶときは解除
+  document.querySelectorAll('.topics a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () { var li = document.getElementById(a.getAttribute("href").slice(1)); if (li && li.hidden) apply(""); });
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    var t = new URL(location.href).searchParams.get("t");
+    if (t && box.querySelector('.dchip[data-tag="' + CSS.escape(t) + '"]')) apply(t);
+  });
+})();
+</script>
+
+
 
 
 <div class="entry">
   <ul>
   
-    <li id="a-3f468b2c">
+    <li id="a-3f468b2c" data-tags="行政・まちづくり">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
       <a href="https://cdp-japan.jp/election/unified_local_elections/2027" rel="noopener">立憲民主党 | 統一自治体議員選挙2027 〜生活どまんなか もっと良い未来へ〜</a>
       
@@ -159,7 +200,7 @@
       <div class="src"><span>掲載 22:09</span><span class="fn"><a href="https://x.com/Class_Alias/status/2132442226273734894" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 20:47</span></div>
     </li>
   
-    <li id="a-bffddec0">
+    <li id="a-bffddec0" data-tags="行政・まちづくり">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
       <a href="https://www.fuchu-platz.jp/topics/report/1008252.html" rel="noopener">【2026年10月開催】第2回プラッツ運営協議会報告</a>
       
@@ -171,7 +212,7 @@
       <div class="src"><span>掲載 22:09</span><span class="fn"><a href="https://x.com/Class_Alias/status/2132412027150979172" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 18:47</span></div>
     </li>
   
-    <li id="a-a8ad5b81">
+    <li id="a-a8ad5b81" data-tags="暮らし|食レポ">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a><a class="tagchip" href="digest.html?tag=%E9%A3%9F%E3%83%AC%E3%83%9D"><span class="dot" style="background:#d97706"></span>食レポ</a></div>
       <a href="https://yata-fantasy.com/fuchu-sengenyama2026" rel="noopener">【やた散歩2026】都立浅間山公園で低山ハイキング｜ル・シーニュ、府中基地にも寄り道 | 日常の中のファンタジーへと</a>
       <span class="tag"><a href="https://x.com/yata_fantasy/status/2132052915783348617" rel="noopener">発信元のXポスト</a></span>
@@ -183,7 +224,7 @@
       <div class="src"><span>掲載 17:47</span><span class="fn"><a href="https://x.com/Class_Alias/status/2132391894407614631" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 17:27</span></div>
     </li>
   
-    <li id="a-df7130e4">
+    <li id="a-df7130e4" data-tags="食レポ">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%A3%9F%E3%83%AC%E3%83%9D"><span class="dot" style="background:#d97706"></span>食レポ</a></div>
       <a href="https://note.com/crisp_seal5011/n/nf84f4827ca92" rel="noopener">分倍河原駅徒歩6分、935に行ってきた｜カウチポ</a>
       
@@ -195,7 +236,7 @@
       <div class="src"><span>掲載 17:47</span><span class="fn"><a href="https://x.com/Class_Alias/status/2132382331356758135" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 16:49</span></div>
     </li>
   
-    <li id="a-1a2e1780">
+    <li id="a-1a2e1780" data-tags="イベント|子育て・教育">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a></div>
       <a href="https://www.tokyo-park.or.jp/park/fuchunomori/news/2026/2026_12_27.html" rel="noopener">【毎月27日は「にじーなの日」】12月27日（日）「遊具で運動神経を育てよう」｜公園へ行こう！</a>
       
@@ -207,7 +248,7 @@
       <div class="src"><span>掲載 14:58</span><span>都立府中の森公園</span></div>
     </li>
   
-    <li id="a-a42d1589">
+    <li id="a-a42d1589" data-tags="イベント">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a></div>
       <a href="https://live.yoshimoto.co.jp/live/live-33947" rel="noopener">【東京】よしもとお笑いライブin府中2027～真冬の寒さも吹き飛ぶ大笑い！～ | よしもとライブ - 全国お笑いライブ</a>
       <span class="tag"><a href="https://x.com/shumatsu_y/status/2130059791632334900" rel="noopener">発信元のXポスト</a></span>
@@ -219,7 +260,7 @@
       <div class="src"><span>掲載 14:05</span><span class="fn"><a href="https://x.com/Class_Alias/status/2132338291186000340" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 13:54</span></div>
     </li>
   
-    <li id="a-764e1d3f">
+    <li id="a-764e1d3f" data-tags="イベント">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a></div>
       <a href="https://ameblo.jp/forestbeatclass/entry-12987195503.html" rel="noopener">『コーヒーレイブ第4回｜府中けやきテラスに55人が集まった日』</a>
       
@@ -231,7 +272,7 @@
       <div class="src"><span>掲載 14:05</span><span class="fn"><a href="https://x.com/Class_Alias/status/2132317655700750820" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 12:32</span></div>
     </li>
   
-    <li id="a-664de319">
+    <li id="a-664de319" data-tags="暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://www.youtube.com/watch?v=yC156KtPwC0&amp;feature=youtu.be" rel="noopener">【架空鉄道】もしも多摩に山手線のような環状線が誕生したら？乗り換え・車両数・建設費を徹底検証（西東京ラボ）の YouTube 動画</a>
       
@@ -243,7 +284,7 @@
       <div class="src"><span>掲載 14:05</span><span class="fn"><a href="https://x.com/Class_Alias/status/2132308092130087421" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 11:54</span></div>
     </li>
   
-    <li id="a-617b68a6">
+    <li id="a-617b68a6" data-tags="行政・まちづくり|歴史|閉店">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E6%AD%B4%E5%8F%B2"><span class="dot" style="background:#7c3aed"></span>歴史</a><a class="tagchip" href="digest.html?tag=%E9%96%89%E5%BA%97"><span class="dot" style="background:#9f1239"></span>閉店</a></div>
       <a href="https://www.city.fuchu.tokyo.jp/shisetu/komyunite/gekijo/fuchurekishikann/hurusatorekisikann.html" rel="noopener">ふるさと府中歴史館</a>
       

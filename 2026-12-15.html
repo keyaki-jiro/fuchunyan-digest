@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-16 22:13">
+<meta name="generated-at" content="2026-12-17 00:55">
 
 <title>府中市の話題（2026年12月15日）─ fuchu-one</title>
 <meta property="og:title" content="府中市の話題（2026年12月15日・9件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://keyaki-jiro.github.io/fuchunyan-digest/2026-12-15.png?v=202612162213">
+<meta property="og:image" content="https://keyaki-jiro.github.io/fuchunyan-digest/2026-12-15.png?v=202612170055">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -109,6 +109,14 @@
   .cals { margin-top: .3rem; display: flex; flex-wrap: wrap; gap: .3rem; }
   .entry li:target { background: #fff8c5; border-color: #e3c75a; }
   .racelink { display: block; margin: 0 0 1rem; padding: .6rem .9rem; background: #dcfce7; color: #14532d; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: .9rem; }
+  .dayfilter { display: flex; flex-wrap: wrap; gap: .35rem; margin: -.3rem 0 1rem; }
+  .dchip { font: inherit; font-size: .8rem; color: var(--ink); background: var(--card); border: 1px solid var(--line);
+           border-radius: 999px; padding: .2rem .65rem; cursor: pointer; }
+  .dchip small { color: var(--mute); font-size: .72rem; }
+  .dchip .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; }
+  .dchip.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  .dchip.on small { color: #d1fae5; }
+  .entry li[hidden] { display: none; }
   .back { display: inline-block; font-size: .85rem; margin: .4rem 0 0; text-decoration: none; }
 </style>
 </head>
@@ -142,12 +150,45 @@
 </section>
 
 
+<div class="dayfilter" id="dayfilter">
+  <button type="button" class="dchip on" data-tag="">すべて <small>9</small></button>
+  <button type="button" class="dchip" data-tag="開店"><span class="dot" style="background:#db2777"></span>開店 <small>2</small></button><button type="button" class="dchip" data-tag="閉店"><span class="dot" style="background:#9f1239"></span>閉店 <small>2</small></button><button type="button" class="dchip" data-tag="食レポ"><span class="dot" style="background:#d97706"></span>食レポ <small>1</small></button><button type="button" class="dchip" data-tag="イベント"><span class="dot" style="background:#dc2626"></span>イベント <small>2</small></button><button type="button" class="dchip" data-tag="暮らし"><span class="dot" style="background:#a16207"></span>暮らし <small>4</small></button><button type="button" class="dchip" data-tag="マネー"><span class="dot" style="background:#059669"></span>マネー <small>2</small></button><button type="button" class="dchip" data-tag="行政・まちづくり"><span class="dot" style="background:#475569"></span>行政・まちづくり <small>2</small></button><button type="button" class="dchip" data-tag="医療・福祉"><span class="dot" style="background:#0d9488"></span>医療・福祉 <small>1</small></button><button type="button" class="dchip" data-tag="防災・安全"><span class="dot" style="background:#ea580c"></span>防災・安全 <small>1</small></button><button type="button" class="dchip" data-tag="歴史"><span class="dot" style="background:#7c3aed"></span>歴史 <small>1</small></button>
+</div>
+<script>
+// その日の記事をタグで絞り込む（2026-12-17 ユーザー指定）。もう一度押す・「すべて」で解除。?t=タグ で開ける
+(function () {
+  var box = document.getElementById("dayfilter");
+  function apply(tag) {
+    box.querySelectorAll(".dchip").forEach(function (b) { b.classList.toggle("on", b.dataset.tag === tag); });
+    document.querySelectorAll(".entry li[data-tags]").forEach(function (li) {
+      li.hidden = !!tag && li.dataset.tags.split("|").indexOf(tag) < 0;
+    });
+    var u = new URL(location.href);
+    if (tag) u.searchParams.set("t", tag); else u.searchParams.delete("t");
+    history.replaceState(null, "", u);
+  }
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest(".dchip"); if (!b) return;
+    apply(b.classList.contains("on") && b.dataset.tag ? "" : b.dataset.tag);
+  });
+  // 主なトピックのリンクで、絞り込みで隠れた記事へ飛ぶときは解除
+  document.querySelectorAll('.topics a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () { var li = document.getElementById(a.getAttribute("href").slice(1)); if (li && li.hidden) apply(""); });
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    var t = new URL(location.href).searchParams.get("t");
+    if (t && box.querySelector('.dchip[data-tag="' + CSS.escape(t) + '"]')) apply(t);
+  });
+})();
+</script>
+
+
 
 
 <div class="entry">
   <ul>
   
-    <li id="a-6c3a3508">
+    <li id="a-6c3a3508" data-tags="マネー|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%83%9E%E3%83%8D%E3%83%BC"><span class="dot" style="background:#059669"></span>マネー</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://www.keio.co.jp/train/other/off_peak/offpeak-point" rel="noopener">オフピークポイント還元 | 電車に乗る | 京王電鉄</a>
       
@@ -159,7 +200,7 @@
       <div class="src"><span>掲載 18:57</span><span class="fn"><a href="https://x.com/Class_Alias/status/2132755289086533819" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 17:31</span></div>
     </li>
   
-    <li id="a-547c73d8">
+    <li id="a-547c73d8" data-tags="食レポ">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%A3%9F%E3%83%AC%E3%83%9D"><span class="dot" style="background:#d97706"></span>食レポ</a></div>
       <a href="https://note.com/crisp_seal5011/n/nf1bdb67ee4f8" rel="noopener">府中駅徒歩1分、レインボウスパイスに行ってきた｜カウチポ</a>
       <span class="tag"><a href="https://x.com/ikuji_otousan/status/2132666529477173367" rel="noopener">発信元のXポスト</a></span>
@@ -171,7 +212,7 @@
       <div class="src"><span>掲載 13:55</span><span>カウチポ</span></div>
     </li>
   
-    <li id="a-3247c271">
+    <li id="a-3247c271" data-tags="イベント|歴史">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E6%AD%B4%E5%8F%B2"><span class="dot" style="background:#7c3aed"></span>歴史</a></div>
       <a href="https://www.ookunitamajinja.or.jp/wp/info/112.html" rel="noopener">12月31日 「年越の大祓」について ｜厄除け・厄払いは大國魂神社（東京・府中）</a>
       
@@ -183,7 +224,7 @@
       <div class="src"><span>掲載 13:55</span><span>大國魂神社</span></div>
     </li>
   
-    <li id="a-84d50dfb">
+    <li id="a-84d50dfb" data-tags="医療・福祉|行政・まちづくり|マネー">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E5%8C%BB%E7%99%82%E3%83%BB%E7%A6%8F%E7%A5%89"><span class="dot" style="background:#0d9488"></span>医療・福祉</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E3%83%9E%E3%83%8D%E3%83%BC"><span class="dot" style="background:#059669"></span>マネー</a></div>
       <a href="https://go2senkyo.com/seijika/176740/posts/1611203" rel="noopener">【府中市】介護保険の給付費が約183億円に 高齢者の約5人に1人が要介護認定 - 渡辺しょう（ワタナベショウ） ｜ 選挙ドットコム</a>
       
@@ -195,7 +236,7 @@
       <div class="src"><span>掲載 13:55</span></div>
     </li>
   
-    <li id="a-42e94601">
+    <li id="a-42e94601" data-tags="防災・安全|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%98%B2%E7%81%BD%E3%83%BB%E5%AE%89%E5%85%A8"><span class="dot" style="background:#ea580c"></span>防災・安全</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://www.tokyo-zoo.net/tama/news/14645/index.html" rel="noopener">タイリクオオカミの管理エリアへの脱出について（第1報）※放飼場に戻りました | 多摩動物公園</a>
       
@@ -207,7 +248,7 @@
       <div class="src"><span>掲載 13:55</span><span class="fn"><a href="https://x.com/Class_Alias/status/2132698546797486235" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 13:45</span></div>
     </li>
   
-    <li id="a-0a4ca1a5">
+    <li id="a-0a4ca1a5" data-tags="イベント|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://www.ookunitamajinja.or.jp/wp/info/5691.html" rel="noopener">一陽来復神璽 頒布のお知らせ｜厄除け・厄払いは大國魂神社（東京・府中）</a>
       
@@ -219,7 +260,7 @@
       <div class="src"><span>掲載 13:39</span><span class="fn"><a href="https://x.com/Class_Alias/status/2132672997731287340" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 12:04</span></div>
     </li>
   
-    <li id="a-4eb26a6e">
+    <li id="a-4eb26a6e" data-tags="開店|閉店">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%8B%E5%BA%97"><span class="dot" style="background:#db2777"></span>開店</a><a class="tagchip" href="digest.html?tag=%E9%96%89%E5%BA%97"><span class="dot" style="background:#9f1239"></span>閉店</a></div>
       <a href="https://www.instagram.com/p/Dg5bPx9BSv9" rel="noopener">府中 肉流通センター の Instagram 投稿</a>
       
@@ -231,7 +272,7 @@
       <div class="src"><span>掲載 11:31</span><span class="fn"><a href="https://x.com/Class_Alias/status/2132657645853241822" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 11:03</span></div>
     </li>
   
-    <li id="a-f3584c9b">
+    <li id="a-f3584c9b" data-tags="開店">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%8B%E5%BA%97"><span class="dot" style="background:#db2777"></span>開店</a></div>
       <a href="https://townwork.net/viewjob/jobid_8685ce121680dd37" rel="noopener">中華蕎麦ひら井 ぷらりと京王府中店のアルバイト・バイト求人情報｜【タウンワーク】でバイトやパートのお仕事探し</a>
       
@@ -243,7 +284,7 @@
       <div class="src"><span>掲載 11:31</span><span class="fn"><a href="https://x.com/Class_Alias/status/2132651582080889072" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 10:38</span></div>
     </li>
   
-    <li id="a-b6b857f6">
+    <li id="a-b6b857f6" data-tags="行政・まちづくり|暮らし|閉店">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a><a class="tagchip" href="digest.html?tag=%E9%96%89%E5%BA%97"><span class="dot" style="background:#9f1239"></span>閉店</a></div>
       <a href="https://library.city.fuchu.tokyo.jp/other/20261214miyamachikyukan-yoyakuuketori.html" rel="noopener">【重要】宮町図書館休館中の予約資料の受取館選択について - 府中市立図書館 - 東京都</a>
       

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-16 22:13">
+<meta name="generated-at" content="2026-12-17 00:55">
 
 <title>府中市の話題（2026年12月13日）─ fuchu-one</title>
 <meta property="og:title" content="府中市の話題（2026年12月13日・11件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://keyaki-jiro.github.io/fuchunyan-digest/2026-12-13.png?v=202612162213">
+<meta property="og:image" content="https://keyaki-jiro.github.io/fuchunyan-digest/2026-12-13.png?v=202612170055">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -109,6 +109,14 @@
   .cals { margin-top: .3rem; display: flex; flex-wrap: wrap; gap: .3rem; }
   .entry li:target { background: #fff8c5; border-color: #e3c75a; }
   .racelink { display: block; margin: 0 0 1rem; padding: .6rem .9rem; background: #dcfce7; color: #14532d; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: .9rem; }
+  .dayfilter { display: flex; flex-wrap: wrap; gap: .35rem; margin: -.3rem 0 1rem; }
+  .dchip { font: inherit; font-size: .8rem; color: var(--ink); background: var(--card); border: 1px solid var(--line);
+           border-radius: 999px; padding: .2rem .65rem; cursor: pointer; }
+  .dchip small { color: var(--mute); font-size: .72rem; }
+  .dchip .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; }
+  .dchip.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  .dchip.on small { color: #d1fae5; }
+  .entry li[hidden] { display: none; }
   .back { display: inline-block; font-size: .85rem; margin: .4rem 0 0; text-decoration: none; }
 </style>
 </head>
@@ -142,12 +150,45 @@
 </section>
 
 
+<div class="dayfilter" id="dayfilter">
+  <button type="button" class="dchip on" data-tag="">すべて <small>11</small></button>
+  <button type="button" class="dchip" data-tag="開店"><span class="dot" style="background:#db2777"></span>開店 <small>2</small></button><button type="button" class="dchip" data-tag="閉店"><span class="dot" style="background:#9f1239"></span>閉店 <small>2</small></button><button type="button" class="dchip" data-tag="食レポ"><span class="dot" style="background:#d97706"></span>食レポ <small>2</small></button><button type="button" class="dchip" data-tag="イベント"><span class="dot" style="background:#dc2626"></span>イベント <small>5</small></button><button type="button" class="dchip" data-tag="暮らし"><span class="dot" style="background:#a16207"></span>暮らし <small>5</small></button><button type="button" class="dchip" data-tag="マネー"><span class="dot" style="background:#059669"></span>マネー <small>1</small></button><button type="button" class="dchip" data-tag="行政・まちづくり"><span class="dot" style="background:#475569"></span>行政・まちづくり <small>2</small></button><button type="button" class="dchip" data-tag="防災・安全"><span class="dot" style="background:#ea580c"></span>防災・安全 <small>1</small></button><button type="button" class="dchip" data-tag="歴史"><span class="dot" style="background:#7c3aed"></span>歴史 <small>1</small></button>
+</div>
+<script>
+// その日の記事をタグで絞り込む（2026-12-17 ユーザー指定）。もう一度押す・「すべて」で解除。?t=タグ で開ける
+(function () {
+  var box = document.getElementById("dayfilter");
+  function apply(tag) {
+    box.querySelectorAll(".dchip").forEach(function (b) { b.classList.toggle("on", b.dataset.tag === tag); });
+    document.querySelectorAll(".entry li[data-tags]").forEach(function (li) {
+      li.hidden = !!tag && li.dataset.tags.split("|").indexOf(tag) < 0;
+    });
+    var u = new URL(location.href);
+    if (tag) u.searchParams.set("t", tag); else u.searchParams.delete("t");
+    history.replaceState(null, "", u);
+  }
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest(".dchip"); if (!b) return;
+    apply(b.classList.contains("on") && b.dataset.tag ? "" : b.dataset.tag);
+  });
+  // 主なトピックのリンクで、絞り込みで隠れた記事へ飛ぶときは解除
+  document.querySelectorAll('.topics a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () { var li = document.getElementById(a.getAttribute("href").slice(1)); if (li && li.hidden) apply(""); });
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    var t = new URL(location.href).searchParams.get("t");
+    if (t && box.querySelector('.dchip[data-tag="' + CSS.escape(t) + '"]')) apply(t);
+  });
+})();
+</script>
+
+
 
 
 <div class="entry">
   <ul>
   
-    <li id="a-145199c3">
+    <li id="a-145199c3" data-tags="閉店|食レポ">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%89%E5%BA%97"><span class="dot" style="background:#9f1239"></span>閉店</a><a class="tagchip" href="digest.html?tag=%E9%A3%9F%E3%83%AC%E3%83%9D"><span class="dot" style="background:#d97706"></span>食レポ</a></div>
       <a href="https://mikke-fuchu.com/kokoro" rel="noopener">【閉店】多磨霊園駅前の『中華そば 心』が移転のため1月末で閉店へ。府中で約7年2か月の営業に幕 - 府中でみいつけた！｜府中市の開店・閉店ニュース＆地域情報</a>
       <span class="tag"><a href="https://x.com/mikke_fuchu/status/2132054040729256312" rel="noopener">発信元のXポスト</a></span>
@@ -159,7 +200,7 @@
       <div class="src"><span>掲載 19:25</span><span>府中でみいつけた！</span></div>
     </li>
   
-    <li id="a-06267a39">
+    <li id="a-06267a39" data-tags="暮らし|防災・安全">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a><a class="tagchip" href="digest.html?tag=%E9%98%B2%E7%81%BD%E3%83%BB%E5%AE%89%E5%85%A8"><span class="dot" style="background:#ea580c"></span>防災・安全</a></div>
       <a href="https://diamond.jp/articles/-/405717" rel="noopener">【ホームドア整備率】「JRは整備が遅い」は本当か？1位に並んだ8路線の意外な顔ぶれ</a>
       <span class="tag"><a href="https://x.com/dol_editors/status/2131506920544723352" rel="noopener">発信元のXポスト</a></span>
@@ -171,7 +212,7 @@
       <div class="src"><span>掲載 19:14</span><span class="fn"><a href="https://x.com/Class_Alias/status/2132054672462553559" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 19:07</span></div>
     </li>
   
-    <li id="a-ae700ed9">
+    <li id="a-ae700ed9" data-tags="暮らし|マネー|行政・まちづくり">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a><a class="tagchip" href="digest.html?tag=%E3%83%9E%E3%83%8D%E3%83%BC"><span class="dot" style="background:#059669"></span>マネー</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
       <a href="https://www.youtube.com/watch?v=CQwaPQs9sKQ&amp;feature=youtu.be" rel="noopener">なぜ？多摩モノレール来年3月から隣駅まで“運賃2倍”に 住民「しんどい」…背景に交通インフラの“老朽化” 信号機や橋も危機【Nスタ解説】｜TBS NEWS DIG（TBS NEWS DIG Power…</a>
       
@@ -183,7 +224,7 @@
       <div class="src"><span>掲載 18:10</span><span class="fn"><a href="https://x.com/Class_Alias/status/2132024221811474624" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 17:06</span></div>
     </li>
   
-    <li id="a-e08cbb5c">
+    <li id="a-e08cbb5c" data-tags="イベント|食レポ">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E9%A3%9F%E3%83%AC%E3%83%9D"><span class="dot" style="background:#d97706"></span>食レポ</a></div>
       <a href="https://note.com/itotamaphoto/n/n68f52fb3954f" rel="noopener">朝の自転車と「郵便と／の美術」｜いとたま</a>
       
@@ -195,7 +236,7 @@
       <div class="src"><span>掲載 15:27</span><span>note #府中市</span></div>
     </li>
   
-    <li id="a-098b429e">
+    <li id="a-098b429e" data-tags="イベント">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a></div>
       <a href="https://x.com/i/status/2131554633621422525" rel="nofollow noopener">府中市美術館 Fuchu Art Mu…（@FuchuArtMuseum）のXポスト</a>
       
@@ -207,7 +248,7 @@
       <div class="src"><span>掲載 15:17</span><span class="fn"><a href="https://x.com/Class_Alias/status/2131994022889865533" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 15:06</span></div>
     </li>
   
-    <li id="a-ca925eee">
+    <li id="a-ca925eee" data-tags="行政・まちづくり|イベント|開店">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E9%96%8B%E5%BA%97"><span class="dot" style="background:#db2777"></span>開店</a></div>
       <a href="https://www.city.fuchu.tokyo.jp/gyosei/shincyosha/shincyoshakoji/shintyousyanairannkai.html" rel="noopener">新庁舎内覧会等に関するお知らせ</a>
       
@@ -219,7 +260,7 @@
       <div class="src"><span>掲載 15:17</span><span class="fn"><a href="https://x.com/Class_Alias/status/2131994022818218399" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 15:06</span></div>
     </li>
   
-    <li id="a-e2ed2e9e">
+    <li id="a-e2ed2e9e" data-tags="イベント|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://x.com/i/status/2131563918997004553" rel="nofollow noopener">アール・ヌーヴォー（@ArtNouveau2021）のXポスト</a>
       
@@ -231,7 +272,7 @@
       <div class="src"><span>掲載 13:35</span><span class="fn"><a href="https://x.com/Class_Alias/status/2131948473457250748" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 12:05</span></div>
     </li>
   
-    <li id="a-7fd010c2">
+    <li id="a-7fd010c2" data-tags="暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://mitten-foris.jp/shop/item_news.jsp?id=8631&amp;shopid=1202&amp;inc=1" rel="noopener">リファ新規取り扱い開始‼️｜ナルシスのショップニュース｜ミッテン府中・専門店街フォーリス（MitteN・Foris） | 京王線府中駅南口すぐのショッピングセンター</a>
       
@@ -243,7 +284,7 @@
       <div class="src"><span>掲載 11:59</span><span class="fn"><a href="https://x.com/Class_Alias/status/2131933624757018885" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 11:06</span></div>
     </li>
   
-    <li id="a-778eb4ed">
+    <li id="a-778eb4ed" data-tags="開店|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%8B%E5%BA%97"><span class="dot" style="background:#db2777"></span>開店</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://www.tokyohakuzen.co.jp/sougi/hall/fuchu" rel="noopener">【公式】府中ホール｜府中市の葬儀場</a>
       
@@ -255,7 +296,7 @@
       <div class="src"><span>掲載 09:44</span><span class="fn"><a href="https://x.com/Class_Alias/status/2131908660398018592" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 09:26</span></div>
     </li>
   
-    <li id="a-11ee6539">
+    <li id="a-11ee6539" data-tags="歴史|閉店">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%AD%B4%E5%8F%B2"><span class="dot" style="background:#7c3aed"></span>歴史</a><a class="tagchip" href="digest.html?tag=%E9%96%89%E5%BA%97"><span class="dot" style="background:#9f1239"></span>閉店</a></div>
       <a href="https://www.youtube.com/watch?v=m2s5SU0A8Bw" rel="noopener">【第3回】多摩の消えたレジャー施設・デパート・映画館(立川、八王子、府中、町田など)（地図裏譚）の YouTube 動画</a>
       
@@ -267,7 +308,7 @@
       <div class="src"><span>掲載 08:51</span><span>Youtube「府中市」</span></div>
     </li>
   
-    <li id="a-d910169c">
+    <li id="a-d910169c" data-tags="イベント">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a></div>
       <a href="https://bijutsutecho.com/magazine/news/report/33450" rel="noopener">「郵便と／の美術」（府中市美術館）開幕レポート。小さな切手から大きな時代の流れを読み解く</a>
       <span class="tag"><a href="https://x.com/bijutsutecho_/status/2131860392246726870" rel="noopener">発信元のXポスト</a></span>

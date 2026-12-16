@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-16 22:13">
+<meta name="generated-at" content="2026-12-17 00:55">
 
 <title>府中市の話題（2026年11月28日）─ fuchu-one</title>
 <meta property="og:title" content="府中市の話題（2026年11月28日・7件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://keyaki-jiro.github.io/fuchunyan-digest/2026-11-28.png?v=202612162213">
+<meta property="og:image" content="https://keyaki-jiro.github.io/fuchunyan-digest/2026-11-28.png?v=202612170055">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -109,6 +109,14 @@
   .cals { margin-top: .3rem; display: flex; flex-wrap: wrap; gap: .3rem; }
   .entry li:target { background: #fff8c5; border-color: #e3c75a; }
   .racelink { display: block; margin: 0 0 1rem; padding: .6rem .9rem; background: #dcfce7; color: #14532d; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: .9rem; }
+  .dayfilter { display: flex; flex-wrap: wrap; gap: .35rem; margin: -.3rem 0 1rem; }
+  .dchip { font: inherit; font-size: .8rem; color: var(--ink); background: var(--card); border: 1px solid var(--line);
+           border-radius: 999px; padding: .2rem .65rem; cursor: pointer; }
+  .dchip small { color: var(--mute); font-size: .72rem; }
+  .dchip .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; }
+  .dchip.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  .dchip.on small { color: #d1fae5; }
+  .entry li[hidden] { display: none; }
   .back { display: inline-block; font-size: .85rem; margin: .4rem 0 0; text-decoration: none; }
 </style>
 </head>
@@ -142,12 +150,45 @@
 </section>
 
 
+<div class="dayfilter" id="dayfilter">
+  <button type="button" class="dchip on" data-tag="">すべて <small>7</small></button>
+  <button type="button" class="dchip" data-tag="開店"><span class="dot" style="background:#db2777"></span>開店 <small>3</small></button><button type="button" class="dchip" data-tag="食レポ"><span class="dot" style="background:#d97706"></span>食レポ <small>1</small></button><button type="button" class="dchip" data-tag="イベント"><span class="dot" style="background:#dc2626"></span>イベント <small>1</small></button><button type="button" class="dchip" data-tag="暮らし"><span class="dot" style="background:#a16207"></span>暮らし <small>2</small></button><button type="button" class="dchip" data-tag="子育て・教育"><span class="dot" style="background:#2563eb"></span>子育て・教育 <small>1</small></button><button type="button" class="dchip" data-tag="医療・福祉"><span class="dot" style="background:#0d9488"></span>医療・福祉 <small>2</small></button><button type="button" class="dchip" data-tag="東京競馬場"><span class="dot" style="background:#15803d"></span>東京競馬場 <small>1</small></button>
+</div>
+<script>
+// その日の記事をタグで絞り込む（2026-12-17 ユーザー指定）。もう一度押す・「すべて」で解除。?t=タグ で開ける
+(function () {
+  var box = document.getElementById("dayfilter");
+  function apply(tag) {
+    box.querySelectorAll(".dchip").forEach(function (b) { b.classList.toggle("on", b.dataset.tag === tag); });
+    document.querySelectorAll(".entry li[data-tags]").forEach(function (li) {
+      li.hidden = !!tag && li.dataset.tags.split("|").indexOf(tag) < 0;
+    });
+    var u = new URL(location.href);
+    if (tag) u.searchParams.set("t", tag); else u.searchParams.delete("t");
+    history.replaceState(null, "", u);
+  }
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest(".dchip"); if (!b) return;
+    apply(b.classList.contains("on") && b.dataset.tag ? "" : b.dataset.tag);
+  });
+  // 主なトピックのリンクで、絞り込みで隠れた記事へ飛ぶときは解除
+  document.querySelectorAll('.topics a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () { var li = document.getElementById(a.getAttribute("href").slice(1)); if (li && li.hidden) apply(""); });
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    var t = new URL(location.href).searchParams.get("t");
+    if (t && box.querySelector('.dchip[data-tag="' + CSS.escape(t) + '"]')) apply(t);
+  });
+})();
+</script>
+
+
 
 
 <div class="entry">
   <ul>
   
-    <li id="a-cb9d6cee">
+    <li id="a-cb9d6cee" data-tags="医療・福祉|開店">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E5%8C%BB%E7%99%82%E3%83%BB%E7%A6%8F%E7%A5%89"><span class="dot" style="background:#0d9488"></span>医療・福祉</a><a class="tagchip" href="digest.html?tag=%E9%96%8B%E5%BA%97"><span class="dot" style="background:#db2777"></span>開店</a></div>
       <a href="https://www.musashino-clinic.com/recruit_top/clinic-fuchu" rel="noopener">医院紹介（府中院） -むさしの内視鏡・胃腸内科クリニック-求人サイト</a>
       
@@ -159,7 +200,7 @@
       <div class="src"><span>掲載 19:49</span><span class="fn"><a href="https://x.com/Class_Alias/status/2126590417034502193" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 17:14</span></div>
     </li>
   
-    <li id="a-6128f117">
+    <li id="a-6128f117" data-tags="イベント">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a></div>
       <a href="https://mitten-foris.jp/event/item_eventnews.jsp?id=1674" rel="noopener">井上直久・谷口愛絵画展｜イベント＆ニュース｜ミッテン府中・専門店街フォーリス（MitteN・Foris） | 京王線府中駅南口すぐのショッピングセンター</a>
       
@@ -171,7 +212,7 @@
       <div class="src"><span>掲載 19:49</span><span class="fn"><a href="https://x.com/Class_Alias/status/2126560218070794310" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 15:14</span></div>
     </li>
   
-    <li id="a-bc8d651b">
+    <li id="a-bc8d651b" data-tags="開店|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%8B%E5%BA%97"><span class="dot" style="background:#db2777"></span>開店</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://www.instagram.com/p/DgMxNy7iOEW" rel="noopener">パーソナルマシンピラティス｜𝗦𝗧𝗨𝗗𝗜𝗢 𝗜𝗩𝗬 の Instagram 投稿</a>
       
@@ -183,7 +224,7 @@
       <div class="src"><span>掲載 14:29</span><span class="fn"><a href="https://x.com/Class_Alias/status/2126543204736704544" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 14:06</span></div>
     </li>
   
-    <li id="a-70fa1702">
+    <li id="a-70fa1702" data-tags="医療・福祉|子育て・教育">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E5%8C%BB%E7%99%82%E3%83%BB%E7%A6%8F%E7%A5%89"><span class="dot" style="background:#0d9488"></span>医療・福祉</a><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a></div>
       <a href="https://www.tmhp.jp/shouni/news/event_news/announce20261117.html" rel="noopener">女子美術大学の学生によるヒーリング・アート作品が完成しました！ | 小児総合医療センター | 東京都立病院機構</a>
       
@@ -195,7 +236,7 @@
       <div class="src"><span>掲載 14:29</span><span class="fn"><a href="https://x.com/Class_Alias/status/2126510437206561068" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 11:56</span></div>
     </li>
   
-    <li id="a-0de2f48c">
+    <li id="a-0de2f48c" data-tags="暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://emotazu.com/taito-station-fuchu-kururu" rel="noopener">タイトーステーション府中くるる店のアームを全部数えたら898本！クレーンゲーム413台｜10円台・フロアマップ</a>
       
@@ -207,7 +248,7 @@
       <div class="src"><span>掲載 14:29</span><span class="fn"><a href="https://x.com/Class_Alias/status/2126500692315849069" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 11:17</span></div>
     </li>
   
-    <li id="a-2718bccd">
+    <li id="a-2718bccd" data-tags="開店">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%8B%E5%BA%97"><span class="dot" style="background:#db2777"></span>開店</a></div>
       <a href="https://byd-pr.jp/press/%E3%80%8Cbyd-auto-%E8%AA%BF%E5%B8%83%E3%80%8D%E3%81%8C2026%E5%B9%B412%E6%9C%8812%E6%97%A5%EF%BC%88%E5%9C%9F%EF%BC%89%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%89%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%80%80" rel="noopener">「BYD AUTO 調布」が2026年12月12日（土）グランドオープン 多摩エリアのEVライフを支える新拠点、甲州街道沿い・駅徒歩4分の好立地に誕生｜BYDプレスリリースサイト</a>
       
@@ -219,7 +260,7 @@
       <div class="src"><span>掲載 14:29</span><span class="fn"><a href="https://x.com/Class_Alias/status/2126487083523211735" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 10:23</span></div>
     </li>
   
-    <li id="a-da2cf154">
+    <li id="a-da2cf154" data-tags="東京競馬場|食レポ">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9D%B1%E4%BA%AC%E7%AB%B6%E9%A6%AC%E5%A0%B4"><span class="dot" style="background:#15803d"></span>東京競馬場</a><a class="tagchip" href="digest.html?tag=%E9%A3%9F%E3%83%AC%E3%83%9D"><span class="dot" style="background:#d97706"></span>食レポ</a></div>
       <a href="https://nzwmek2025.hatenablog.com/entry/2026/11/24/105416" rel="noopener">東京競馬場🏇府中でランチ🍴と常備菜三昧の晩ご飯 - 旅日々思い出し笑い</a>
       

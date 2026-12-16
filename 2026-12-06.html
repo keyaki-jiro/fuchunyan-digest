@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-16 22:13">
+<meta name="generated-at" content="2026-12-17 00:55">
 
 <title>府中市の話題（2026年12月6日）─ fuchu-one</title>
 <meta property="og:title" content="府中市の話題（2026年12月6日・7件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://keyaki-jiro.github.io/fuchunyan-digest/2026-12-06.png?v=202612162213">
+<meta property="og:image" content="https://keyaki-jiro.github.io/fuchunyan-digest/2026-12-06.png?v=202612170055">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -109,6 +109,14 @@
   .cals { margin-top: .3rem; display: flex; flex-wrap: wrap; gap: .3rem; }
   .entry li:target { background: #fff8c5; border-color: #e3c75a; }
   .racelink { display: block; margin: 0 0 1rem; padding: .6rem .9rem; background: #dcfce7; color: #14532d; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: .9rem; }
+  .dayfilter { display: flex; flex-wrap: wrap; gap: .35rem; margin: -.3rem 0 1rem; }
+  .dchip { font: inherit; font-size: .8rem; color: var(--ink); background: var(--card); border: 1px solid var(--line);
+           border-radius: 999px; padding: .2rem .65rem; cursor: pointer; }
+  .dchip small { color: var(--mute); font-size: .72rem; }
+  .dchip .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; }
+  .dchip.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  .dchip.on small { color: #d1fae5; }
+  .entry li[hidden] { display: none; }
   .back { display: inline-block; font-size: .85rem; margin: .4rem 0 0; text-decoration: none; }
 </style>
 </head>
@@ -142,12 +150,45 @@
 </section>
 
 
+<div class="dayfilter" id="dayfilter">
+  <button type="button" class="dchip on" data-tag="">すべて <small>7</small></button>
+  <button type="button" class="dchip" data-tag="閉店"><span class="dot" style="background:#9f1239"></span>閉店 <small>1</small></button><button type="button" class="dchip" data-tag="食レポ"><span class="dot" style="background:#d97706"></span>食レポ <small>1</small></button><button type="button" class="dchip" data-tag="イベント"><span class="dot" style="background:#dc2626"></span>イベント <small>2</small></button><button type="button" class="dchip" data-tag="暮らし"><span class="dot" style="background:#a16207"></span>暮らし <small>3</small></button><button type="button" class="dchip" data-tag="行政・まちづくり"><span class="dot" style="background:#475569"></span>行政・まちづくり <small>1</small></button><button type="button" class="dchip" data-tag="子育て・教育"><span class="dot" style="background:#2563eb"></span>子育て・教育 <small>1</small></button><button type="button" class="dchip" data-tag="防災・安全"><span class="dot" style="background:#ea580c"></span>防災・安全 <small>1</small></button>
+</div>
+<script>
+// その日の記事をタグで絞り込む（2026-12-17 ユーザー指定）。もう一度押す・「すべて」で解除。?t=タグ で開ける
+(function () {
+  var box = document.getElementById("dayfilter");
+  function apply(tag) {
+    box.querySelectorAll(".dchip").forEach(function (b) { b.classList.toggle("on", b.dataset.tag === tag); });
+    document.querySelectorAll(".entry li[data-tags]").forEach(function (li) {
+      li.hidden = !!tag && li.dataset.tags.split("|").indexOf(tag) < 0;
+    });
+    var u = new URL(location.href);
+    if (tag) u.searchParams.set("t", tag); else u.searchParams.delete("t");
+    history.replaceState(null, "", u);
+  }
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest(".dchip"); if (!b) return;
+    apply(b.classList.contains("on") && b.dataset.tag ? "" : b.dataset.tag);
+  });
+  // 主なトピックのリンクで、絞り込みで隠れた記事へ飛ぶときは解除
+  document.querySelectorAll('.topics a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () { var li = document.getElementById(a.getAttribute("href").slice(1)); if (li && li.hidden) apply(""); });
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    var t = new URL(location.href).searchParams.get("t");
+    if (t && box.querySelector('.dchip[data-tag="' + CSS.escape(t) + '"]')) apply(t);
+  });
+})();
+</script>
+
+
 
 
 <div class="entry">
   <ul>
   
-    <li id="a-4f2e446e">
+    <li id="a-4f2e446e" data-tags="閉店">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%89%E5%BA%97"><span class="dot" style="background:#9f1239"></span>閉店</a></div>
       <a href="https://www.instagram.com/p/DfDx1oAtshW" rel="noopener">直会スタンド宮 の Instagram 投稿</a>
       
@@ -159,7 +200,7 @@
       <div class="src"><span>掲載 18:07</span><span class="fn"><a href="https://x.com/Class_Alias/status/2129493043170406542" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 17:28</span></div>
     </li>
   
-    <li id="a-3a1b9404">
+    <li id="a-3a1b9404" data-tags="食レポ">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%A3%9F%E3%83%AC%E3%83%9D"><span class="dot" style="background:#d97706"></span>食レポ</a></div>
       <a href="https://www.youtube.com/watch?v=jsLp-3iP3oQ" rel="noopener">【多摩のラーメン最強都市TOP20】多摩の有名ラーメン店完全解説(八王子、府中、立川など)（多摩地区って天国(旧アノ街って天国)）の YouTube 動画</a>
       
@@ -171,7 +212,7 @@
       <div class="src"><span>掲載 16:59</span><span class="fn"><a href="https://x.com/Class_Alias/status/2129474672744100331" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 16:15</span></div>
     </li>
   
-    <li id="a-1daa45f8">
+    <li id="a-1daa45f8" data-tags="暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://note.com/famous_liger8055/n/ncb3783499016" rel="noopener">まさに東京の「滝」｜instama042</a>
       
@@ -183,7 +224,7 @@
       <div class="src"><span>掲載 16:59</span><span class="fn"><a href="https://x.com/Class_Alias/status/2129463095768846822" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 15:29</span></div>
     </li>
   
-    <li id="a-a408a0c5">
+    <li id="a-a408a0c5" data-tags="イベント|子育て・教育|行政・まちづくり">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
       <a href="https://www.city.fuchu.tokyo.jp/kurashi/nogyonituite/nogyokoen/nougyoukouenoyakosatoimo.html" rel="noopener">西府町農業公園「親子里芋煮会」参加者を募集</a>
       
@@ -195,7 +236,7 @@
       <div class="src"><span>掲載 13:46</span><span class="fn"><a href="https://x.com/Class_Alias/status/2129429248293445771" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 13:14</span></div>
     </li>
   
-    <li id="a-77ed0803">
+    <li id="a-77ed0803" data-tags="暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://www.kururu.co.jp/news/news-80581" rel="noopener">年末年始の休業店舗及び時短営業店舗のお知らせ（12/5更新） | くるる</a>
       
@@ -207,7 +248,7 @@
       <div class="src"><span>掲載 13:46</span><span class="fn"><a href="https://x.com/Class_Alias/status/2129408737655796066" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 11:53</span></div>
     </li>
   
-    <li id="a-c2ebaadd">
+    <li id="a-c2ebaadd" data-tags="暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://x.com/i/status/2129384367898460394" rel="nofollow noopener">大東京綜合卸売センター広報（@doc_kouhou）のXポスト</a>
       
@@ -219,7 +260,7 @@
       <div class="src"><span>掲載 10:28</span></div>
     </li>
   
-    <li id="a-476fd033">
+    <li id="a-476fd033" data-tags="イベント|防災・安全">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E9%98%B2%E7%81%BD%E3%83%BB%E5%AE%89%E5%85%A8"><span class="dot" style="background:#ea580c"></span>防災・安全</a></div>
       <a href="https://library.city.fuchu.tokyo.jp/event/20270117kumahafuchuniarawarerunoka.html" rel="noopener">図書館講演会「クマは府中に現れるのか～クマを知り、クマとの共存を考える～」 - 府中市立図書館 - 東京都</a>
       

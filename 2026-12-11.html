@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-16 22:13">
+<meta name="generated-at" content="2026-12-17 00:55">
 
 <title>府中市の話題（2026年12月11日）─ fuchu-one</title>
 <meta property="og:title" content="府中市の話題（2026年12月11日・7件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://keyaki-jiro.github.io/fuchunyan-digest/2026-12-11.png?v=202612162213">
+<meta property="og:image" content="https://keyaki-jiro.github.io/fuchunyan-digest/2026-12-11.png?v=202612170055">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -109,6 +109,14 @@
   .cals { margin-top: .3rem; display: flex; flex-wrap: wrap; gap: .3rem; }
   .entry li:target { background: #fff8c5; border-color: #e3c75a; }
   .racelink { display: block; margin: 0 0 1rem; padding: .6rem .9rem; background: #dcfce7; color: #14532d; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: .9rem; }
+  .dayfilter { display: flex; flex-wrap: wrap; gap: .35rem; margin: -.3rem 0 1rem; }
+  .dchip { font: inherit; font-size: .8rem; color: var(--ink); background: var(--card); border: 1px solid var(--line);
+           border-radius: 999px; padding: .2rem .65rem; cursor: pointer; }
+  .dchip small { color: var(--mute); font-size: .72rem; }
+  .dchip .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; }
+  .dchip.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  .dchip.on small { color: #d1fae5; }
+  .entry li[hidden] { display: none; }
   .back { display: inline-block; font-size: .85rem; margin: .4rem 0 0; text-decoration: none; }
 </style>
 </head>
@@ -142,12 +150,45 @@
 </section>
 
 
+<div class="dayfilter" id="dayfilter">
+  <button type="button" class="dchip on" data-tag="">すべて <small>7</small></button>
+  <button type="button" class="dchip" data-tag="開店"><span class="dot" style="background:#db2777"></span>開店 <small>2</small></button><button type="button" class="dchip" data-tag="食レポ"><span class="dot" style="background:#d97706"></span>食レポ <small>1</small></button><button type="button" class="dchip" data-tag="イベント"><span class="dot" style="background:#dc2626"></span>イベント <small>1</small></button><button type="button" class="dchip" data-tag="暮らし"><span class="dot" style="background:#a16207"></span>暮らし <small>4</small></button><button type="button" class="dchip" data-tag="マネー"><span class="dot" style="background:#059669"></span>マネー <small>1</small></button><button type="button" class="dchip" data-tag="行政・まちづくり"><span class="dot" style="background:#475569"></span>行政・まちづくり <small>2</small></button><button type="button" class="dchip" data-tag="子育て・教育"><span class="dot" style="background:#2563eb"></span>子育て・教育 <small>1</small></button><button type="button" class="dchip" data-tag="防災・安全"><span class="dot" style="background:#ea580c"></span>防災・安全 <small>1</small></button><button type="button" class="dchip" data-tag="歴史"><span class="dot" style="background:#7c3aed"></span>歴史 <small>1</small></button><button type="button" class="dchip" data-tag="東京競馬場"><span class="dot" style="background:#15803d"></span>東京競馬場 <small>1</small></button>
+</div>
+<script>
+// その日の記事をタグで絞り込む（2026-12-17 ユーザー指定）。もう一度押す・「すべて」で解除。?t=タグ で開ける
+(function () {
+  var box = document.getElementById("dayfilter");
+  function apply(tag) {
+    box.querySelectorAll(".dchip").forEach(function (b) { b.classList.toggle("on", b.dataset.tag === tag); });
+    document.querySelectorAll(".entry li[data-tags]").forEach(function (li) {
+      li.hidden = !!tag && li.dataset.tags.split("|").indexOf(tag) < 0;
+    });
+    var u = new URL(location.href);
+    if (tag) u.searchParams.set("t", tag); else u.searchParams.delete("t");
+    history.replaceState(null, "", u);
+  }
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest(".dchip"); if (!b) return;
+    apply(b.classList.contains("on") && b.dataset.tag ? "" : b.dataset.tag);
+  });
+  // 主なトピックのリンクで、絞り込みで隠れた記事へ飛ぶときは解除
+  document.querySelectorAll('.topics a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () { var li = document.getElementById(a.getAttribute("href").slice(1)); if (li && li.hidden) apply(""); });
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    var t = new URL(location.href).searchParams.get("t");
+    if (t && box.querySelector('.dchip[data-tag="' + CSS.escape(t) + '"]')) apply(t);
+  });
+})();
+</script>
+
+
 
 
 <div class="entry">
   <ul>
   
-    <li id="a-7cb7e770">
+    <li id="a-7cb7e770" data-tags="開店|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%8B%E5%BA%97"><span class="dot" style="background:#db2777"></span>開店</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://mikke-fuchu.com/toy-proud" rel="noopener">【開店】府中にホビーショップが誕生！ル・シーニュ2階に『TOY PROUD 府中店』が12月18日にオープン予定 - 府中でみいつけた！｜府中市の開店・閉店ニュース＆地域情報</a>
       <span class="tag"><a href="https://x.com/mikke_fuchu/status/2131338715951952109" rel="noopener">発信元のXポスト</a></span>
@@ -159,7 +200,7 @@
       <div class="src"><span>掲載 22:46</span></div>
     </li>
   
-    <li id="a-b152df62">
+    <li id="a-b152df62" data-tags="暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://prtimes.jp/main/html/rd/p/000000009.000129091.html" rel="noopener">東京都産農薬不使用エキストラバージンオリーブオイル登場 合同会社オリビアスが新商品「OLIVEIOUS」をピカソル代官山本店で販売開始します</a>
       
@@ -171,7 +212,7 @@
       <div class="src"><span>掲載 18:10</span><span class="fn"><a href="https://x.com/Class_Alias/status/2131314295099007105" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 18:05</span></div>
     </li>
   
-    <li id="a-d477929e">
+    <li id="a-d477929e" data-tags="開店|行政・まちづくり|食レポ">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%8B%E5%BA%97"><span class="dot" style="background:#db2777"></span>開店</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E9%A3%9F%E3%83%AC%E3%83%9D"><span class="dot" style="background:#d97706"></span>食レポ</a></div>
       <a href="https://community.tullys.co.jp/announcements/dkf0drpz8vpzm4ir" rel="noopener">🥳府中市役所店 グランドオープン🎉 | TULLY&#39;S community Hello！</a>
       
@@ -183,7 +224,7 @@
       <div class="src"><span>掲載 18:10</span><span class="fn"><a href="https://x.com/Class_Alias/status/2131305490416292102" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 17:30</span></div>
     </li>
   
-    <li id="a-39206bea">
+    <li id="a-39206bea" data-tags="イベント|子育て・教育">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a></div>
       <a href="https://mitten-foris.jp/event/item_eventnews.jsp?id=1696" rel="noopener">かわいい動物フォトランド｜イベント＆ニュース｜ミッテン府中・専門店街フォーリス（MitteN・Foris） | 京王線府中駅南口すぐのショッピングセンター</a>
       
@@ -195,7 +236,7 @@
       <div class="src"><span>掲載 16:07</span><span class="fn"><a href="https://x.com/Class_Alias/status/2131279313450287610" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 15:46</span></div>
     </li>
   
-    <li id="a-03d6a618">
+    <li id="a-03d6a618" data-tags="東京競馬場|マネー">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9D%B1%E4%BA%AC%E7%AB%B6%E9%A6%AC%E5%A0%B4"><span class="dot" style="background:#15803d"></span>東京競馬場</a><a class="tagchip" href="digest.html?tag=%E3%83%9E%E3%83%8D%E3%83%BC"><span class="dot" style="background:#059669"></span>マネー</a></div>
       <a href="https://www.jra.go.jp/news/202612/121003.html" rel="noopener">2027年開催競馬場入場料金 JRA</a>
       
@@ -207,7 +248,7 @@
       <div class="src"><span>掲載 14:46</span><span class="fn"><a href="https://x.com/Class_Alias/status/2131223698032246817" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 12:05</span></div>
     </li>
   
-    <li id="a-4943f0ac">
+    <li id="a-4943f0ac" data-tags="防災・安全|行政・まちづくり|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%98%B2%E7%81%BD%E3%83%BB%E5%AE%89%E5%85%A8"><span class="dot" style="background:#ea580c"></span>防災・安全</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://go2senkyo.com/seijika/176740/posts/1605491" rel="noopener">【府中市】特殊詐欺の市内被害が7億円超 知らない電話に出ない対策を - 渡辺しょう（ワタナベショウ） ｜ 選挙ドットコム</a>
       
@@ -219,7 +260,7 @@
       <div class="src"><span>掲載 11:36</span></div>
     </li>
   
-    <li id="a-73ccdf4c">
+    <li id="a-73ccdf4c" data-tags="歴史|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%AD%B4%E5%8F%B2"><span class="dot" style="background:#7c3aed"></span>歴史</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://ayc.hatenablog.com/entry/2022/05/14/161617" rel="noopener">東京都府中市の映画館 - 振り返ればロバがいる</a>
       

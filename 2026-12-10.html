@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-16 22:13">
+<meta name="generated-at" content="2026-12-17 00:55">
 
 <title>府中市の話題（2026年12月10日）─ fuchu-one</title>
 <meta property="og:title" content="府中市の話題（2026年12月10日・11件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://keyaki-jiro.github.io/fuchunyan-digest/2026-12-10.png?v=202612162213">
+<meta property="og:image" content="https://keyaki-jiro.github.io/fuchunyan-digest/2026-12-10.png?v=202612170055">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -109,6 +109,14 @@
   .cals { margin-top: .3rem; display: flex; flex-wrap: wrap; gap: .3rem; }
   .entry li:target { background: #fff8c5; border-color: #e3c75a; }
   .racelink { display: block; margin: 0 0 1rem; padding: .6rem .9rem; background: #dcfce7; color: #14532d; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: .9rem; }
+  .dayfilter { display: flex; flex-wrap: wrap; gap: .35rem; margin: -.3rem 0 1rem; }
+  .dchip { font: inherit; font-size: .8rem; color: var(--ink); background: var(--card); border: 1px solid var(--line);
+           border-radius: 999px; padding: .2rem .65rem; cursor: pointer; }
+  .dchip small { color: var(--mute); font-size: .72rem; }
+  .dchip .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; }
+  .dchip.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  .dchip.on small { color: #d1fae5; }
+  .entry li[hidden] { display: none; }
   .back { display: inline-block; font-size: .85rem; margin: .4rem 0 0; text-decoration: none; }
 </style>
 </head>
@@ -142,12 +150,45 @@
 </section>
 
 
+<div class="dayfilter" id="dayfilter">
+  <button type="button" class="dchip on" data-tag="">すべて <small>11</small></button>
+  <button type="button" class="dchip" data-tag="開店"><span class="dot" style="background:#db2777"></span>開店 <small>1</small></button><button type="button" class="dchip" data-tag="閉店"><span class="dot" style="background:#9f1239"></span>閉店 <small>1</small></button><button type="button" class="dchip" data-tag="イベント"><span class="dot" style="background:#dc2626"></span>イベント <small>1</small></button><button type="button" class="dchip" data-tag="暮らし"><span class="dot" style="background:#a16207"></span>暮らし <small>6</small></button><button type="button" class="dchip" data-tag="マネー"><span class="dot" style="background:#059669"></span>マネー <small>2</small></button><button type="button" class="dchip" data-tag="行政・まちづくり"><span class="dot" style="background:#475569"></span>行政・まちづくり <small>5</small></button><button type="button" class="dchip" data-tag="子育て・教育"><span class="dot" style="background:#2563eb"></span>子育て・教育 <small>2</small></button><button type="button" class="dchip" data-tag="防災・安全"><span class="dot" style="background:#ea580c"></span>防災・安全 <small>2</small></button><button type="button" class="dchip" data-tag="歴史"><span class="dot" style="background:#7c3aed"></span>歴史 <small>2</small></button>
+</div>
+<script>
+// その日の記事をタグで絞り込む（2026-12-17 ユーザー指定）。もう一度押す・「すべて」で解除。?t=タグ で開ける
+(function () {
+  var box = document.getElementById("dayfilter");
+  function apply(tag) {
+    box.querySelectorAll(".dchip").forEach(function (b) { b.classList.toggle("on", b.dataset.tag === tag); });
+    document.querySelectorAll(".entry li[data-tags]").forEach(function (li) {
+      li.hidden = !!tag && li.dataset.tags.split("|").indexOf(tag) < 0;
+    });
+    var u = new URL(location.href);
+    if (tag) u.searchParams.set("t", tag); else u.searchParams.delete("t");
+    history.replaceState(null, "", u);
+  }
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest(".dchip"); if (!b) return;
+    apply(b.classList.contains("on") && b.dataset.tag ? "" : b.dataset.tag);
+  });
+  // 主なトピックのリンクで、絞り込みで隠れた記事へ飛ぶときは解除
+  document.querySelectorAll('.topics a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () { var li = document.getElementById(a.getAttribute("href").slice(1)); if (li && li.hidden) apply(""); });
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    var t = new URL(location.href).searchParams.get("t");
+    if (t && box.querySelector('.dchip[data-tag="' + CSS.escape(t) + '"]')) apply(t);
+  });
+})();
+</script>
+
+
 
 
 <div class="entry">
   <ul>
   
-    <li id="a-9012e24d">
+    <li id="a-9012e24d" data-tags="閉店|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%89%E5%BA%97"><span class="dot" style="background:#9f1239"></span>閉店</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://mikke-fuchu.com/super-yamazaki" rel="noopener">【閉店】けやき並木通り沿いで長年親しまれた『シェトスヤマザキ 府中店』が1月31日に閉店するみたい - 府中でみいつけた！｜府中市の開店・閉店ニュース＆地域情報</a>
       <span class="tag"><a href="https://x.com/mikke_fuchu/status/2130971052683796617" rel="noopener">発信元のXポスト</a></span>
@@ -159,7 +200,7 @@
       <div class="src"><span>掲載 20:46</span><span>府中でみいつけた！</span></div>
     </li>
   
-    <li id="a-cd1bf257">
+    <li id="a-cd1bf257" data-tags="子育て・教育|行政・まちづくり">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
       <a href="https://www.city.fuchu.tokyo.jp/kyoiku/mokuhyou/shisaku/bukatsuchiikitenkai/R8bukatsutiikitenkai1.html" rel="noopener">地域で広がる、スポーツと文化の新しい場 府中市立学校部活動の地域展開・地域連携を進めます</a>
       
@@ -171,7 +212,7 @@
       <div class="src"><span>掲載 18:34</span><span class="fn"><a href="https://x.com/Class_Alias/status/2130957945756131504" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 18:29</span></div>
     </li>
   
-    <li id="a-2fc6daa2">
+    <li id="a-2fc6daa2" data-tags="暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://www.keio-bus.com/news.php?id=6376" rel="noopener">お知らせ｜京王バス｜京王バスグループ</a>
       
@@ -183,7 +224,7 @@
       <div class="src"><span>掲載 18:34</span><span class="fn"><a href="https://x.com/Class_Alias/status/2130941336434123109" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 17:23</span></div>
     </li>
   
-    <li id="a-dd5d5db6">
+    <li id="a-dd5d5db6" data-tags="行政・まちづくり|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://library.city.fuchu.tokyo.jp/other/20261209nenmatunenshibp.html" rel="noopener">年末年始期間中の休館及びブックポスト閉鎖について - 府中市立図書館 - 東京都</a>
       
@@ -195,7 +236,7 @@
       <div class="src"><span>掲載 18:34</span><span class="fn"><a href="https://x.com/Class_Alias/status/2130909124019822679" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 15:15</span></div>
     </li>
   
-    <li id="a-21e43229">
+    <li id="a-21e43229" data-tags="子育て・教育|マネー|行政・まちづくり">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a><a class="tagchip" href="digest.html?tag=%E3%83%9E%E3%83%8D%E3%83%BC"><span class="dot" style="background:#059669"></span>マネー</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
       <a href="https://dxmagazine.jp/news/2667ko68" rel="noopener">府中市が子ども1人あたり最大1万1000円分のギフトを案内、ふちゅPayなら1000円お得で1万1000円分に | DXマガジン</a>
       
@@ -207,7 +248,7 @@
       <div class="src"><span>掲載 13:58</span></div>
     </li>
   
-    <li id="a-54cb1da7">
+    <li id="a-54cb1da7" data-tags="イベント|歴史">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E6%AD%B4%E5%8F%B2"><span class="dot" style="background:#7c3aed"></span>歴史</a></div>
       <a href="https://www.axismag.jp/posts/2026/12/732709.html" rel="noopener">府中市美術館で企画展「郵便と／の美術」開催。切手やポスター、ポストからひもとく郵便と美術の関係 | AXIS Web | デザインの視点で、人間の可能性や創造性を伝えるメディア</a>
       
@@ -219,7 +260,7 @@
       <div class="src"><span>掲載 13:58</span></div>
     </li>
   
-    <li id="a-085d79cb">
+    <li id="a-085d79cb" data-tags="防災・安全|暮らし|行政・まちづくり">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%98%B2%E7%81%BD%E3%83%BB%E5%AE%89%E5%85%A8"><span class="dot" style="background:#ea580c"></span>防災・安全</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
       <a href="https://go2senkyo.com/seijika/176740/posts/1605462" rel="noopener">【府中市】府中警察署管内の交通事故が約3割増 自転車事故に注意を</a>
       
@@ -231,7 +272,7 @@
       <div class="src"><span>掲載 13:58</span></div>
     </li>
   
-    <li id="a-f4d88c9d">
+    <li id="a-f4d88c9d" data-tags="歴史|防災・安全">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%AD%B4%E5%8F%B2"><span class="dot" style="background:#7c3aed"></span>歴史</a><a class="tagchip" href="digest.html?tag=%E9%98%B2%E7%81%BD%E3%83%BB%E5%AE%89%E5%85%A8"><span class="dot" style="background:#ea580c"></span>防災・安全</a></div>
       <a href="https://media.rakuten-sec.net/articles/-/54220" rel="noopener">【1968（昭和43）年12月10日】3億円事件発生 | トウシル 楽天証券の投資情報メディア</a>
       
@@ -243,7 +284,7 @@
       <div class="src"><span>掲載 13:58</span><span class="fn"><a href="https://x.com/Class_Alias/status/2130889223142253024" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 13:55</span></div>
     </li>
   
-    <li id="a-2e3547d3">
+    <li id="a-2e3547d3" data-tags="暮らし|行政・まちづくり">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
       <a href="https://library.city.fuchu.tokyo.jp/other/2026oshibon.html" rel="noopener">みんなの推し本～バスケットボール選手編～ - 府中市立図書館 - 東京都</a>
       
@@ -255,7 +296,7 @@
       <div class="src"><span>掲載 13:38</span><span class="fn"><a href="https://x.com/Class_Alias/status/2130859547439030560" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 11:58</span></div>
     </li>
   
-    <li id="a-dcc3e526">
+    <li id="a-dcc3e526" data-tags="暮らし|マネー">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a><a class="tagchip" href="digest.html?tag=%E3%83%9E%E3%83%8D%E3%83%BC"><span class="dot" style="background:#059669"></span>マネー</a></div>
       <a href="https://www.tokyo-np.co.jp/article/533943?rct=t_news" rel="noopener">1駅割引、来年3月12日終了 多摩都市モノレール、普通回数券も：東京新聞デジタル</a>
       
@@ -267,7 +308,7 @@
       <div class="src"><span>掲載 13:38</span><span class="fn"><a href="https://x.com/Class_Alias/status/2130852835034374272" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 11:31</span></div>
     </li>
   
-    <li id="a-4fbae904">
+    <li id="a-4fbae904" data-tags="開店">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%8B%E5%BA%97"><span class="dot" style="background:#db2777"></span>開店</a></div>
       <a href="https://www.instagram.com/reel/DgsGpqgzMRk" rel="noopener">哪吒麻辣湯 府中店 の Instagram 投稿</a>
       

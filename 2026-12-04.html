@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-16 22:13">
+<meta name="generated-at" content="2026-12-17 00:55">
 
 <title>府中市の話題（2026年12月4日）─ fuchu-one</title>
 <meta property="og:title" content="府中市の話題（2026年12月4日・7件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://keyaki-jiro.github.io/fuchunyan-digest/2026-12-04.png?v=202612162213">
+<meta property="og:image" content="https://keyaki-jiro.github.io/fuchunyan-digest/2026-12-04.png?v=202612170055">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -109,6 +109,14 @@
   .cals { margin-top: .3rem; display: flex; flex-wrap: wrap; gap: .3rem; }
   .entry li:target { background: #fff8c5; border-color: #e3c75a; }
   .racelink { display: block; margin: 0 0 1rem; padding: .6rem .9rem; background: #dcfce7; color: #14532d; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: .9rem; }
+  .dayfilter { display: flex; flex-wrap: wrap; gap: .35rem; margin: -.3rem 0 1rem; }
+  .dchip { font: inherit; font-size: .8rem; color: var(--ink); background: var(--card); border: 1px solid var(--line);
+           border-radius: 999px; padding: .2rem .65rem; cursor: pointer; }
+  .dchip small { color: var(--mute); font-size: .72rem; }
+  .dchip .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; }
+  .dchip.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  .dchip.on small { color: #d1fae5; }
+  .entry li[hidden] { display: none; }
   .back { display: inline-block; font-size: .85rem; margin: .4rem 0 0; text-decoration: none; }
 </style>
 </head>
@@ -142,12 +150,45 @@
 </section>
 
 
+<div class="dayfilter" id="dayfilter">
+  <button type="button" class="dchip on" data-tag="">すべて <small>7</small></button>
+  <button type="button" class="dchip" data-tag="開店"><span class="dot" style="background:#db2777"></span>開店 <small>1</small></button><button type="button" class="dchip" data-tag="食レポ"><span class="dot" style="background:#d97706"></span>食レポ <small>1</small></button><button type="button" class="dchip" data-tag="イベント"><span class="dot" style="background:#dc2626"></span>イベント <small>1</small></button><button type="button" class="dchip" data-tag="暮らし"><span class="dot" style="background:#a16207"></span>暮らし <small>4</small></button><button type="button" class="dchip" data-tag="マネー"><span class="dot" style="background:#059669"></span>マネー <small>1</small></button><button type="button" class="dchip" data-tag="行政・まちづくり"><span class="dot" style="background:#475569"></span>行政・まちづくり <small>4</small></button><button type="button" class="dchip" data-tag="防災・安全"><span class="dot" style="background:#ea580c"></span>防災・安全 <small>1</small></button>
+</div>
+<script>
+// その日の記事をタグで絞り込む（2026-12-17 ユーザー指定）。もう一度押す・「すべて」で解除。?t=タグ で開ける
+(function () {
+  var box = document.getElementById("dayfilter");
+  function apply(tag) {
+    box.querySelectorAll(".dchip").forEach(function (b) { b.classList.toggle("on", b.dataset.tag === tag); });
+    document.querySelectorAll(".entry li[data-tags]").forEach(function (li) {
+      li.hidden = !!tag && li.dataset.tags.split("|").indexOf(tag) < 0;
+    });
+    var u = new URL(location.href);
+    if (tag) u.searchParams.set("t", tag); else u.searchParams.delete("t");
+    history.replaceState(null, "", u);
+  }
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest(".dchip"); if (!b) return;
+    apply(b.classList.contains("on") && b.dataset.tag ? "" : b.dataset.tag);
+  });
+  // 主なトピックのリンクで、絞り込みで隠れた記事へ飛ぶときは解除
+  document.querySelectorAll('.topics a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () { var li = document.getElementById(a.getAttribute("href").slice(1)); if (li && li.hidden) apply(""); });
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    var t = new URL(location.href).searchParams.get("t");
+    if (t && box.querySelector('.dchip[data-tag="' + CSS.escape(t) + '"]')) apply(t);
+  });
+})();
+</script>
+
+
 
 
 <div class="entry">
   <ul>
   
-    <li id="a-d53747d9">
+    <li id="a-d53747d9" data-tags="イベント">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a></div>
       <a href="https://www.hotel-keyakigate.jp/information" rel="noopener">インフォメーション｜東京都府中市のビジネスホテル</a>
       
@@ -159,7 +200,7 @@
       <div class="src"><span>掲載 19:41</span><span class="fn"><a href="https://x.com/Class_Alias/status/2128791951407477127" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 19:02</span></div>
     </li>
   
-    <li id="a-f83eb1d6">
+    <li id="a-f83eb1d6" data-tags="行政・まちづくり|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://www.youtube.com/watch?v=NYKMU2DbaP4&amp;feature=youtu.be" rel="noopener">多摩都市モノレール（上北台～箱根ケ崎）区間 完成イメージ動画【モノレール車両からの目線】（東京都建設局公式チャンネル）の YouTube 動画</a>
       
@@ -171,7 +212,7 @@
       <div class="src"><span>掲載 18:41</span><span class="fn"><a href="https://x.com/Class_Alias/status/2128779260831858932" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 18:11</span></div>
     </li>
   
-    <li id="a-31400b98">
+    <li id="a-31400b98" data-tags="食レポ">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%A3%9F%E3%83%AC%E3%83%9D"><span class="dot" style="background:#d97706"></span>食レポ</a></div>
       <a href="https://award.tabelog.com/sp/hyakumeiten/ramen_tokyo" rel="noopener">食べログ ラーメン TOKYO 百名店 2026</a>
       
@@ -183,7 +224,7 @@
       <div class="src"><span>掲載 18:05</span><span class="fn"><a href="https://x.com/Class_Alias/status/2128776572849308082" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 18:01</span></div>
     </li>
   
-    <li id="a-e852c4d0">
+    <li id="a-e852c4d0" data-tags="行政・まちづくり|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://library.city.fuchu.tokyo.jp/other/20261202nenmatunensi.html" rel="noopener">府中市立図書館の年末年始の対応について - 府中市立図書館 - 東京都</a>
       
@@ -195,7 +236,7 @@
       <div class="src"><span>掲載 15:49</span><span class="fn"><a href="https://x.com/Class_Alias/status/2128732029063970924" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 15:04</span></div>
     </li>
   
-    <li id="a-9637e31c">
+    <li id="a-9637e31c" data-tags="開店|行政・まちづくり">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%8B%E5%BA%97"><span class="dot" style="background:#db2777"></span>開店</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
       <a href="https://www.res-keio.co.jp/" rel="noopener">COFFEE SHOP 府中市役所新庁舎「はなれ」内に、「タリーズコーヒー 府中市役所店」がオープンします</a>
       
@@ -207,7 +248,7 @@
       <div class="src"><span>掲載 12:37</span><span class="fn"><a href="https://x.com/Class_Alias/status/2128685975907737778" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 12:01</span></div>
     </li>
   
-    <li id="a-b263033a">
+    <li id="a-b263033a" data-tags="マネー|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%83%9E%E3%83%8D%E3%83%BC"><span class="dot" style="background:#059669"></span>マネー</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://fuchupay.jp/news/news20261203" rel="noopener">ふちゅPay｜お知らせ詳細 ｜news20261203</a>
       
@@ -219,7 +260,7 @@
       <div class="src"><span>掲載 12:37</span><span class="fn"><a href="https://x.com/Class_Alias/status/2128658067529367893" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 10:10</span></div>
     </li>
   
-    <li id="a-d5bb929d">
+    <li id="a-d5bb929d" data-tags="行政・まちづくり|暮らし|防災・安全">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a><a class="tagchip" href="digest.html?tag=%E9%98%B2%E7%81%BD%E3%83%BB%E5%AE%89%E5%85%A8"><span class="dot" style="background:#ea580c"></span>防災・安全</a></div>
       <a href="https://www.city.fuchu.tokyo.jp/kurashi/machi/dourokouen/douroshinsei/douro06.html" rel="noopener">年末年始の道路上工事抑制等について</a>
       

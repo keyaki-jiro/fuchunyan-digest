@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-16 22:13">
+<meta name="generated-at" content="2026-12-17 00:55">
 
 <title>府中市の話題（2026年11月30日）─ fuchu-one</title>
 <meta property="og:title" content="府中市の話題（2026年11月30日・8件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://keyaki-jiro.github.io/fuchunyan-digest/2026-11-30.png?v=202612162213">
+<meta property="og:image" content="https://keyaki-jiro.github.io/fuchunyan-digest/2026-11-30.png?v=202612170055">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -109,6 +109,14 @@
   .cals { margin-top: .3rem; display: flex; flex-wrap: wrap; gap: .3rem; }
   .entry li:target { background: #fff8c5; border-color: #e3c75a; }
   .racelink { display: block; margin: 0 0 1rem; padding: .6rem .9rem; background: #dcfce7; color: #14532d; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: .9rem; }
+  .dayfilter { display: flex; flex-wrap: wrap; gap: .35rem; margin: -.3rem 0 1rem; }
+  .dchip { font: inherit; font-size: .8rem; color: var(--ink); background: var(--card); border: 1px solid var(--line);
+           border-radius: 999px; padding: .2rem .65rem; cursor: pointer; }
+  .dchip small { color: var(--mute); font-size: .72rem; }
+  .dchip .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; }
+  .dchip.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  .dchip.on small { color: #d1fae5; }
+  .entry li[hidden] { display: none; }
   .back { display: inline-block; font-size: .85rem; margin: .4rem 0 0; text-decoration: none; }
 </style>
 </head>
@@ -142,12 +150,45 @@
 </section>
 
 
+<div class="dayfilter" id="dayfilter">
+  <button type="button" class="dchip on" data-tag="">すべて <small>8</small></button>
+  <button type="button" class="dchip" data-tag="閉店"><span class="dot" style="background:#9f1239"></span>閉店 <small>1</small></button><button type="button" class="dchip" data-tag="食レポ"><span class="dot" style="background:#d97706"></span>食レポ <small>2</small></button><button type="button" class="dchip" data-tag="イベント"><span class="dot" style="background:#dc2626"></span>イベント <small>1</small></button><button type="button" class="dchip" data-tag="暮らし"><span class="dot" style="background:#a16207"></span>暮らし <small>2</small></button><button type="button" class="dchip" data-tag="マネー"><span class="dot" style="background:#059669"></span>マネー <small>2</small></button><button type="button" class="dchip" data-tag="行政・まちづくり"><span class="dot" style="background:#475569"></span>行政・まちづくり <small>4</small></button><button type="button" class="dchip" data-tag="子育て・教育"><span class="dot" style="background:#2563eb"></span>子育て・教育 <small>1</small></button><button type="button" class="dchip" data-tag="医療・福祉"><span class="dot" style="background:#0d9488"></span>医療・福祉 <small>2</small></button>
+</div>
+<script>
+// その日の記事をタグで絞り込む（2026-12-17 ユーザー指定）。もう一度押す・「すべて」で解除。?t=タグ で開ける
+(function () {
+  var box = document.getElementById("dayfilter");
+  function apply(tag) {
+    box.querySelectorAll(".dchip").forEach(function (b) { b.classList.toggle("on", b.dataset.tag === tag); });
+    document.querySelectorAll(".entry li[data-tags]").forEach(function (li) {
+      li.hidden = !!tag && li.dataset.tags.split("|").indexOf(tag) < 0;
+    });
+    var u = new URL(location.href);
+    if (tag) u.searchParams.set("t", tag); else u.searchParams.delete("t");
+    history.replaceState(null, "", u);
+  }
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest(".dchip"); if (!b) return;
+    apply(b.classList.contains("on") && b.dataset.tag ? "" : b.dataset.tag);
+  });
+  // 主なトピックのリンクで、絞り込みで隠れた記事へ飛ぶときは解除
+  document.querySelectorAll('.topics a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () { var li = document.getElementById(a.getAttribute("href").slice(1)); if (li && li.hidden) apply(""); });
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    var t = new URL(location.href).searchParams.get("t");
+    if (t && box.querySelector('.dchip[data-tag="' + CSS.escape(t) + '"]')) apply(t);
+  });
+})();
+</script>
+
+
 
 
 <div class="entry">
   <ul>
   
-    <li id="a-fe6a018a">
+    <li id="a-fe6a018a" data-tags="イベント">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a></div>
       <a href="https://tokyofuchu.goguynet.jp/2026/11/30/christmasfuchu" rel="noopener">【府中市】ワークショップ開催！ハーバリウムツリーとクリスマスチャームを作ってみませんか？</a>
       
@@ -159,7 +200,7 @@
       <div class="src"><span>掲載 12/4 00:39</span></div>
     </li>
   
-    <li id="a-911eddfc">
+    <li id="a-911eddfc" data-tags="閉店|食レポ">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%89%E5%BA%97"><span class="dot" style="background:#9f1239"></span>閉店</a><a class="tagchip" href="digest.html?tag=%E9%A3%9F%E3%83%AC%E3%83%9D"><span class="dot" style="background:#d97706"></span>食レポ</a></div>
       <a href="https://mikke-fuchu.com/taruhei" rel="noopener">【閉店】50年以上愛された府中の老舗居酒屋が幕『大衆居酒屋 樽平 府中店』が12月30日に閉店するみたい - 府中でみいつけた！｜府中市の開店・閉店ニュース＆地域情報</a>
       <span class="tag"><a href="https://x.com/mikke_fuchu/status/2127345147625324684" rel="noopener">発信元のXポスト</a></span>
@@ -171,7 +212,7 @@
       <div class="src"><span>掲載 12/3 12:19</span><span>府中でみいつけた！</span></div>
     </li>
   
-    <li id="a-a32f4e76">
+    <li id="a-a32f4e76" data-tags="行政・まちづくり|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://urban-development.jp/road/fuchukokaka2ki-202611" rel="noopener">京王線多磨霊園1号踏切付近の側道が完成 将来の鉄道立体化を見据え</a>
       
@@ -183,7 +224,7 @@
       <div class="src"><span>掲載 18:20</span><span class="fn"><a href="https://x.com/Class_Alias/status/2127318212606083337" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 17:26</span></div>
     </li>
   
-    <li id="a-a79a2f8b">
+    <li id="a-a79a2f8b" data-tags="暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://ykanazawa1999.wordpress.com/2013/08/25/spiral-slope-in-front-of-fuchu-honmachi-station" rel="noopener">府中本町駅前に妙な渦巻きを発見したので見学に行ってみる</a>
       
@@ -195,7 +236,7 @@
       <div class="src"><span>掲載 15:29</span><span class="fn"><a href="https://x.com/Class_Alias/status/2127283987475583198" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 15:10</span></div>
     </li>
   
-    <li id="a-b43caf9c">
+    <li id="a-b43caf9c" data-tags="食レポ">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%A3%9F%E3%83%AC%E3%83%9D"><span class="dot" style="background:#d97706"></span>食レポ</a></div>
       <a href="https://www.youtube.com/watch?v=lAOPNWw0bJk&amp;feature=youtu.be" rel="noopener">【2000円台】アメリカサイズの超ジャンボステーキ！店主「苦しいですよね？大丈夫？」（はいじぃ迷作劇場）の YouTube 動画</a>
       
@@ -207,7 +248,7 @@
       <div class="src"><span>掲載 13:44</span><span class="fn"><a href="https://x.com/Class_Alias/status/2127261416130547949" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 13:40</span></div>
     </li>
   
-    <li id="a-3d1bc7b9">
+    <li id="a-3d1bc7b9" data-tags="医療・福祉|マネー|行政・まちづくり">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E5%8C%BB%E7%99%82%E3%83%BB%E7%A6%8F%E7%A5%89"><span class="dot" style="background:#0d9488"></span>医療・福祉</a><a class="tagchip" href="digest.html?tag=%E3%83%9E%E3%83%8D%E3%83%BC"><span class="dot" style="background:#059669"></span>マネー</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
       <a href="https://nyumon-info.com/nenshu/koritsu-byoin-nenshu/akaji-ranking.html" rel="noopener">公立病院の赤字ランキング【令和6年度】全国846病院の経常損益</a>
       
@@ -219,7 +260,7 @@
       <div class="src"><span>掲載 13:44</span><span class="fn"><a href="https://x.com/Class_Alias/status/2127234913787367567" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 11:55</span></div>
     </li>
   
-    <li id="a-334f1548">
+    <li id="a-334f1548" data-tags="医療・福祉|マネー|行政・まちづくり">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E5%8C%BB%E7%99%82%E3%83%BB%E7%A6%8F%E7%A5%89"><span class="dot" style="background:#0d9488"></span>医療・福祉</a><a class="tagchip" href="digest.html?tag=%E3%83%9E%E3%83%8D%E3%83%BC"><span class="dot" style="background:#059669"></span>マネー</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
       <a href="https://x.com/i/status/2126919092430893475" rel="nofollow noopener">らいおん先生（@drlion1111）のXポスト</a>
       
@@ -231,7 +272,7 @@
       <div class="src"><span>掲載 13:44</span><span class="fn"><a href="https://x.com/Class_Alias/status/2127234913787367567" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 11:55</span></div>
     </li>
   
-    <li id="a-75442412">
+    <li id="a-75442412" data-tags="子育て・教育|行政・まちづくり">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
       <a href="https://www.city.fuchu.tokyo.jp/kyoiku/mokuhyou/shisaku/ICT/digital_learning_tools.html" rel="noopener">デジタルドリルの更改及び協働学習支援ツールの導入について</a>
       
