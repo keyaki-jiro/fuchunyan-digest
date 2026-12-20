@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-21 00:54">
+<meta name="generated-at" content="2026-12-21 01:48">
 <title>天皇賞（秋）の日の府中 ─ 東京競馬場周辺のお店・イベント ─ fuchu-one</title>
 <meta name="description" content="2027年10月31日（日）、天皇賞（秋）の日の東京都府中市。東京競馬場の近くの新しいお店、食レポ、同じ日のイベントを元の記事へのリンクつきでまとめています。">
 <meta property="og:title" content="天皇賞（秋）の日の府中（東京競馬場周辺のお店・イベント）">
@@ -93,6 +93,24 @@
   .follow .fbtn { display: inline-block; background: #0f1419; color: #fff; text-decoration: none; font-weight: 700;
                   font-size: .85rem; padding: .4rem .9rem; border-radius: 999px; }
   .analytics-note { color: var(--mute); font-size: .72rem; }
+  /* 色つきのブロック（競馬場の近くのお店・この日の前後のイベント。_nearshops.html・_nearevents.html） */
+  .nsgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin: .5rem 0 .3rem; align-items: start; }
+  .nscard { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 12px; overflow: hidden; }
+  .nscard h3 { margin: 0; padding: .5rem .8rem; font-size: .92rem; color: var(--c); background: var(--soft); display: flex; align-items: center; justify-content: space-between; }
+  .nscard h3 small { font-size: .75rem; font-weight: 600; color: #fff; background: var(--c); border-radius: 999px; padding: 0 .55rem; }
+  .nscard ul { list-style: none; margin: 0; padding: 0; }
+  .nscard li + li { border-top: 1px solid var(--line); }
+  .nscard li a { display: block; padding: .5rem .8rem; text-decoration: none; color: var(--ink); }
+  .nscard li a:hover { background: var(--soft); }
+  .nscard li b { display: block; font-size: .9rem; line-height: 1.4; }
+  .nscard li span { display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: .75rem; color: var(--mute); margin-top: 1px; }
+  .nscard li em { font-style: normal; font-weight: 600; color: var(--c); }
+  .nsnote { margin: .2rem 0 1.2rem; }
+  .nscard li .badge { display: inline-block; font-size: .7rem; margin: 0 0 2px; }
+  .nsgrid.nsev { margin-bottom: 1.2rem; }
+  .nscard li.dh { font-size: .76rem; font-weight: 700; color: var(--c); background: var(--soft); padding: .2rem .8rem; border-top: 1px solid var(--line); }
+  .nscard li.dh + li { border-top: 0; }
+  .nscard li .kd { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
   [hidden] { display: none !important; }
 </style>
 <style>
@@ -135,9 +153,16 @@
 <p class="lead">レースの前後に立ち寄れる府中市の情報を、このサイトで紹介した記事から集めました。説明・見出しはAIによる要約を含みます。営業時間や内容は、お出かけの前に各リンク先でご確認ください。</p>
 
 <h2 class="sec">この日の前後の府中のイベント <a class="s" href="calendar.html">カレンダーへ →</a></h2>
-<div class="box"><ul>
-<li><span class="badge" style="background:#059669">11/1</span><a href="calendar.html?event=d57bf5a9">東京競馬場 フリーパスの日</a> <span class="s">東京競馬場</span></li>
-</ul></div>
+
+<div class="nsgrid nsev">
+<section class="nscard" style="--c:#2f6b4f;--soft:#ecfdf5">
+  <h3>📅 日付のあるイベント<small>1件</small></h3>
+  <ul><li class="dh">11/1（月）</li>
+  <li><a href="calendar.html?event=d57bf5a9"><b><i class="kd" style="background:#059669" title="お得・キャンペーン"></i>東京競馬場 フリーパスの日</b><span>📍 東京競馬場</span></a></li>
+  </ul>
+</section>
+
+</div>
 
 <h2 class="sec">競馬場の近くのお店 <a class="s" href="shops.html">お店の地図へ →</a></h2>
 <div class="box"><p class="empty">競馬場の近くの開店・閉店の情報はまだありません。</p></div>
@@ -167,7 +192,7 @@
   
 
 <p class="analytics-note">アクセス解析に Cloudflare Web Analytics を使用しています（Cookie は使いません）。</p>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6627e793485f401ebdc89c957cb2bb74"}'></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d3f54a5b7b5142deb9bcf847bb183fa9"}'></script>
 
   
 <div id="a2hs" class="a2hs" hidden role="region" aria-label="ホーム画面に追加">
