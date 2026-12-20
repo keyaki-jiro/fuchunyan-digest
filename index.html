@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="generated-at" content="2026-12-21 01:48">
+<meta name="generated-at" content="2026-12-21 02:27">
 <title>fuchu-one｜府中市のイベント・開店閉店・ふちゅPay・地域ニュース</title>
 <meta name="description" content="東京都府中市のイベントカレンダー、開店・閉店マップ、ふちゅPayが使えるお店の地図、毎日の地域ニュースをひとつにまとめた市民向けの情報サイトです。今週末のおでかけ先探しにも。">
 <link rel="canonical" href="https://fuchu-one.com/">
@@ -66,8 +66,11 @@
     main .strip .long { width: auto; }
   }
   h1 { font-size: 1.3rem; margin: .6rem 0 .3rem; line-height: 1.4; }
-  h2.sec { font-size: 1rem; margin: 1.4rem 0 .5rem; display: flex; align-items: baseline; justify-content: space-between; }
-  h2.sec a { font-size: .8rem; font-weight: normal; text-decoration: none; }
+  /* 区切りの見出し：左に緑の縦線、右のリンクは丸い小さなボタン（2026-12-21 ユーザー指定：見出しが埋もれて見づらい。案A） */
+  h2.sec { font-size: 1.08rem; margin: 1.9rem 0 .65rem; padding-left: .6rem; border-left: 4px solid var(--accent); line-height: 1.35;
+           display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  h2.sec a { font-size: .75rem; font-weight: 600; text-decoration: none; background: var(--accent-soft); border: 1px solid #bfe3d0;
+             border-radius: 999px; padding: .1rem .65rem; white-space: nowrap; }
   .lead { color: var(--mute); font-size: .85rem; margin: .2rem 0 .8rem; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
   .ai { font-size: .68rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; margin-right: .3rem; color: var(--mute); }
@@ -134,6 +137,9 @@
   .shopbadge { flex: none; width: 62px; text-align: center; border-radius: 6px; padding: 2px 0; color: #fff; font-size: 12px; font-weight: 700; line-height: 1.3; }
   .up .t { font-size: .88rem; font-weight: 600; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .up .s { font-size: .72rem; color: var(--mute); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wkh { font-size: .78rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 3px 10px; border-bottom: 1px solid var(--line); }
+  .wkh:not(:first-child) { border-top: 1px solid var(--line); margin-top: -1px; }
+  .kchip { display: inline-block; font-size: .66rem; font-weight: 600; border: 1px solid; border-radius: 4px; padding: 0 .35em; margin-right: .45em; line-height: 1.5; vertical-align: .05em; }
   .empty { padding: 12px; color: var(--mute); font-size: .9rem; }
   .sec .wk { font-size: .8rem; font-weight: 600; color: var(--mute); margin-left: 4px; }
   .strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
@@ -193,9 +199,9 @@
 
   
   <div class="day">
-    <div class="h"><a href="2026-12-20.html"><b data-day="2026-12-20">2026-12-20</b></a><span>8件</span></div>
+    <div class="h"><a href="2026-12-20.html"><b data-day="2026-12-20">2026-12-20</b></a><span>7件</span></div>
     <ul><li><span class="tchip" style="color:#db2777;background:#db27771a;border:1px solid #db277740" title="開店">開店</span><a href="2026-12-20.html#a-8d108374">中華蕎麦ひら井が移転</a></li><li><span class="tchip" style="color:#9f1239;background:#9f12391a;border:1px solid #9f123940" title="閉店">閉店</span><a href="2026-12-20.html#a-d53645f5">唐揚げ専門店ポヨが12月6日に閉店へ</a></li><li><span class="tchip" style="color:#9f1239;background:#9f12391a;border:1px solid #9f123940" title="閉店">閉店</span><a href="2026-12-20.html#a-2a4ec6eb">12月閉店の府中樽平で焼き鳥を食レポ</a></li></ul>
-    <a class="all" href="2026-12-20.html">この日の話題をすべて見る（ほか5件） ›</a>
+    <a class="all" href="2026-12-20.html">この日の話題をすべて見る（ほか4件） ›</a>
   </div>
 
   
@@ -219,40 +225,35 @@
 
 <h2 class="sec" id="weekend"><span>今週末の府中 <small class="wk">12/26（土）・27（日）</small></span> <a href="weekend.html">まとめ →</a></h2>
 <div class="card">
+<div class="wkh">12月26日（土）</div>
 
   <a class="up" href="calendar.html?event=598aa2ed">
-    <div class="datebox" style="background:#7c3aed" data-date="2026-12-26"></div>
-    <div class="b"><div class="t">お菓子のつかみどり</div><div class="s">開門〜16:00・東京競馬場 フジビュースタンド1階 イーストホール</div></div>
+    <div class="b"><div class="t">お菓子のつかみどり</div><div class="s"><span class="kchip" style="color:#7c3aed;background:#7c3aed1a;border-color:#7c3aed55">アート・体験</span>開門〜16:00・東京競馬場 フジビュースタンド1階 イーストホール</div></div>
   </a>
 
   <a class="up" href="calendar.html?event=8338aabf">
-    <div class="datebox" style="background:#d97706" data-date="2026-12-26"></div>
-    <div class="b"><div class="t">それいけ！アンパンマンショー</div><div class="s">①11:40〜、②14:00〜・東京競馬場 馬場内ステージエリア</div></div>
+    <div class="b"><div class="t">それいけ！アンパンマンショー</div><div class="s"><span class="kchip" style="color:#d97706;background:#d977061a;border-color:#d9770655">グルメ・マルシェ</span>①11:40〜、②14:00〜・東京競馬場 馬場内ステージエリア</div></div>
   </a>
 
   <a class="up" href="calendar.html?event=b698f321">
-    <div class="datebox" style="background:#d97706" data-date="2026-12-26"></div>
-    <div class="b"><div class="t">大分名物「だんご汁」のふるまい</div><div class="s">11:00〜14:00・東京競馬場 パドック</div></div>
+    <div class="b"><div class="t">大分名物「だんご汁」のふるまい</div><div class="s"><span class="kchip" style="color:#d97706;background:#d977061a;border-color:#d9770655">グルメ・マルシェ</span>11:00〜14:00・東京競馬場 パドック</div></div>
   </a>
+<div class="wkh">12月27日（日）</div>
 
   <a class="up" href="calendar.html?event=2520a19a">
-    <div class="datebox" style="background:#15803d" data-date="2026-12-27"></div>
-    <div class="b"><div class="t">2026年有馬記念 ライブビューイング</div><div class="s">15:00頃〜・東京競馬場 ウイナーズサークル</div></div>
+    <div class="b"><div class="t">2026年有馬記念 ライブビューイング</div><div class="s"><span class="kchip" style="color:#15803d;background:#15803d1a;border-color:#15803d55">G1レース</span>15:00頃〜・東京競馬場 ウイナーズサークル</div></div>
   </a>
 
   <a class="up" href="calendar.html?event=94a97f04">
-    <div class="datebox" style="background:#7c3aed" data-date="2026-12-27"></div>
-    <div class="b"><div class="t">中澤佑二さん＆岩渕真奈さん 記念撮影</div><div class="s">13:00〜13:30・東京競馬場 馬場内芝生エリア</div></div>
+    <div class="b"><div class="t">中澤佑二さん＆岩渕真奈さん 記念撮影</div><div class="s"><span class="kchip" style="color:#7c3aed;background:#7c3aed1a;border-color:#7c3aed55">アート・体験</span>13:00〜13:30・東京競馬場 馬場内芝生エリア</div></div>
   </a>
 
   <a class="up" href="calendar.html?event=3a5f2605">
-    <div class="datebox" style="background:#7c3aed" data-date="2026-12-27"></div>
-    <div class="b"><div class="t">元サッカー日本代表 サッカー教室</div><div class="s">11:20〜、14:00〜・東京競馬場 馬場内芝生エリア</div></div>
+    <div class="b"><div class="t">元サッカー日本代表 サッカー教室</div><div class="s"><span class="kchip" style="color:#7c3aed;background:#7c3aed1a;border-color:#7c3aed55">アート・体験</span>11:20〜、14:00〜・東京競馬場 馬場内芝生エリア</div></div>
   </a>
 
   <a class="up" href="calendar.html?event=06b3062b">
-    <div class="datebox" style="background:#7c3aed" data-date="2026-12-27"></div>
-    <div class="b"><div class="t">遊具で運動神経を育てよう</div><div class="s">11:00〜15:00・府中の森公園 にじいろ広場</div></div>
+    <div class="b"><div class="t">遊具で運動神経を育てよう</div><div class="s"><span class="kchip" style="color:#7c3aed;background:#7c3aed1a;border-color:#7c3aed55">アート・体験</span>11:00〜15:00・府中の森公園 にじいろ広場</div></div>
   </a>
 
 </div>
@@ -294,27 +295,27 @@
 <div class="card">
 
   <a class="up" href="calendar.html?event=b194247d">
-    <div class="datebox" style="background:#a16207" data-date="2026-12-23"></div>
+    <div class="datebox" style="color:#a16207;background:#a162071a;border:1px solid #a1620755" data-date="2026-12-23"></div>
     <div class="b"><div class="t">中央図書館 雑誌の無料配布</div><div class="s">9:00〜22:00・ルミエール府中</div></div>
   </a>
 
   <a class="up" href="calendar.html?event=80883311">
-    <div class="datebox" style="background:#dc2626" data-date="2026-12-23"></div>
+    <div class="datebox" style="color:#dc2626;background:#dc26261a;border:1px solid #dc262655" data-date="2026-12-23"></div>
     <div class="b"><div class="t">星空クリスマス！ファミリーCDコンサート</div><div class="s">〜12/25・10:15〜11:00・府中市郷土の森博物館 プラネタリウム</div></div>
   </a>
 
   <a class="up" href="calendar.html?event=36964304">
-    <div class="datebox" style="background:#dc2626" data-date="2026-12-24"></div>
+    <div class="datebox" style="color:#dc2626;background:#dc26261a;border:1px solid #dc262655" data-date="2026-12-24"></div>
     <div class="b"><div class="t">サンタさんがミッテンにやってくる！</div><div class="s">11:30〜12:00、14:00〜14:30、16:00〜16:30・ミッテン府中</div></div>
   </a>
 
   <a class="up" href="calendar.html?event=c3b0f18c">
-    <div class="datebox" style="background:#dc2626" data-date="2026-12-25"></div>
+    <div class="datebox" style="color:#dc2626;background:#dc26261a;border:1px solid #dc262655" data-date="2026-12-25"></div>
     <div class="b"><div class="t">サンタさんがミッテンにやってくる！</div><div class="s">11:30〜12:00、14:00〜14:30、16:00〜16:30・ミッテン府中</div></div>
   </a>
 
   <a class="up" href="calendar.html?event=1882ec78">
-    <div class="datebox" style="background:#db2777" data-date="2026-12-28"></div>
+    <div class="datebox" style="color:#db2777;background:#db27771a;border:1px solid #db277755" data-date="2026-12-28"></div>
     <div class="b"><div class="t">直会スタンド宮 閉店</div><div class="s">直会スタンド宮</div></div>
   </a>
 
@@ -523,7 +524,7 @@
 
   // 記事（search.json）とイベント（events.json）をまとめて探す
   var q = document.getElementById("q"), res = document.getElementById("res"), home = document.getElementById("home");
-  var version = "2026-12-21 01:48", articles = null, events = null, loading = null, timer = null;
+  var version = "2026-12-21 02:27", articles = null, events = null, loading = null, timer = null;
   function norm(s) { return (s || "").normalize("NFKC").toLowerCase(); }
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : "#"; }
