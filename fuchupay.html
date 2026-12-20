@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-21 02:36">
+<meta name="generated-at" content="2026-12-21 03:30">
 
 <title>ふちゅPayが使えるお店 一覧・地図（622店）｜府中市 ─ fuchu-one</title>
 <meta name="description" content="東京都府中市の地域通貨「ふちゅPay」が使えるお店622店を、地図・ジャンル（飲食店・買い物・暮らし）・町名・キーワードで探せます。現在地から近い順、新しく加わったお店も。毎日更新（非公式）。">
@@ -27,26 +27,36 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="fuchu-one">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;text=fuchu-one&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" media="(min-width: 760px)">
 <style>
   :root { --bg: #f7f6f2; --card: #fff; --ink: #1f2328; --mute: #59636e; --line: #e5e3dc; --accent: #2f6b4f; --accent-soft: #ecfdf5; --nav: 60px; }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7;
+  body { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7;
          padding-bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 8px); }
   a { color: var(--accent); }
   /* 主なトピックの先頭の色ラベル（記事の最初のタグ。2026-12-15 ユーザー指定） */
   /* 淡い色（うすい背景＋色文字＋細い枠。原色はけばけばしい＝2026-12-15 ユーザー指定） */
   .tchip { display: inline-block; font-size: .68rem; font-weight: 600; border-radius: 4px; padding: 0 .4em; margin-right: .4em; line-height: 1.6; vertical-align: .1em; white-space: nowrap; }
   main { max-width: 760px; margin: 0 auto; padding: 0 16px 24px; }
-  .topbar { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 12px 16px 6px; }
+  /* ヘッダー（2026-12-21 ユーザー指定）：白い帯・サイト名は Outfit（顔のロゴは付けない）。パソコンは上に固定 */
+  .hdr { background: rgba(255,255,255,.92); border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+  .topbar { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 9px 16px; }
   .logo-h1 { margin: 0; font-size: inherit; font-weight: inherit; line-height: inherit; }
-  .logo { text-decoration: none; color: var(--ink); line-height: 1.25; }
-  .logo b { font-size: 19px; letter-spacing: .02em; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); line-height: 1.2; min-width: 0; }
+  .logo-txt { min-width: 0; }
+  .logo b { display: block; font-family: "Outfit", system-ui, sans-serif; font-size: 25px; font-weight: 700; letter-spacing: -.01em; line-height: 1.05; }
   .logo b span { color: var(--accent); }
-  .logo small { display: block; font-size: 11px; color: var(--mute); }
-  .topnav { margin-left: auto; display: none; gap: 4px; }
-  .topnav a { text-decoration: none; color: var(--mute); font-size: 14px; padding: 6px 10px; border-radius: 8px; }
-  .topnav a.active { color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+  .logo small { display: block; font-size: 11.5px; color: var(--mute); margin-top: 3px; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topnav { margin-left: auto; display: none; gap: 2px; }
+  .topnav a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--mute); font-size: 14px; font-weight: 500; padding: 7px 13px; border-radius: 999px; transition: background .15s, color .15s; }
+  .topnav a svg { width: 17px; height: 17px; }
+  .topnav a:hover { color: var(--ink); background: #f1f0eb; }
+  .topnav a.active { color: #fff; background: var(--accent); font-weight: 700; }
   nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; height: calc(var(--nav) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
              background: var(--card); border-top: 1px solid var(--line); display: flex; z-index: 20; }
   nav.tabs a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: var(--mute); font-size: 11px; }
@@ -54,6 +64,8 @@
   nav.tabs a.active { color: var(--accent); font-weight: 700; }
   @media (min-width: 760px) {
     .topnav { display: flex; }
+    .hdr { position: sticky; top: 0; z-index: 30; backdrop-filter: saturate(1.4) blur(8px); -webkit-backdrop-filter: saturate(1.4) blur(8px); margin-bottom: 10px; }
+    html { scroll-padding-top: 76px; }  /* ページ内のリンク（#記事）で見出しが固定のヘッダーに隠れないように */
     nav.tabs { display: none; }
     body { padding-bottom: 0; }
     /* パソコンでは横スクロールにせず折り返す（横に回せないマウスでも全部選べるように） */
@@ -148,6 +160,8 @@
   .item .t { font-weight: 600; font-size: .92rem; line-height: 1.4; }
   .item .s { font-size: .78rem; color: var(--mute); margin-top: 2px; }
   .new { font-size: .68rem; font-weight: 700; color: #b45309; border: 1px solid #f59e0b; border-radius: 4px; padding: 0 4px; margin-left: 4px; vertical-align: 1px; }
+  .fu { font-size: .68rem; font-weight: 700; color: #c2410c; background: #fff7ed; border: 1px solid #fdba74; border-radius: 4px; padding: 0 4px; margin-left: 4px; vertical-align: 1px; white-space: nowrap; }
+  .funote { font-size: .8rem; background: #fff7ed; border: 1px solid #fed7aa; color: #7c2d12; border-radius: 10px; padding: 6px 10px; margin: 6px 0 0; line-height: 1.6; }
   .km { color: #1a73e8; font-weight: 700; }
   .more { display: block; width: 100%; padding: 9px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: inherit; font-family: inherit; font-size: .88rem; cursor: pointer; }
   #sheet { position: fixed; left: 0; right: 0; bottom: 0; max-width: 640px; margin: 0 auto; background: var(--card); border-radius: 14px 14px 0 0; box-shadow: 0 -6px 24px rgba(0,0,0,.18);
@@ -197,15 +211,15 @@
 </head>
 <body>
 
-<header class="topbar">
-  <a class="logo" href="./"><b>fuchu<span>-one</span></b><small>府中市のイベント・お店・話題がまるわかり</small></a>
+<header class="hdr"><div class="topbar">
+  <a class="logo" href="./"><span class="logo-txt"><b>fuchu<span>-one</span></b><small>府中市のイベント・お店・話題がまるわかり</small></span></a>
   <nav class="topnav" aria-label="メニュー">
-    <a href="./" class="">ホーム</a>
-    <a href="calendar.html" class="">イベント</a>
-    <a href="shops.html" class="active">お店</a>
-    <a href="digest.html" class="">話題</a>
+    <a href="./" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ホーム</a>
+    <a href="calendar.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>イベント</a>
+    <a href="shops.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 11v9h14v-9M10 20v-5h4v5"/></svg>お店</a>
+    <a href="digest.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>話題</a>
   </nav>
-</header>
+</div></header>
 <main>
 <nav class="shopnav" aria-label="お店のページの切り替え">
   <a href="shops.html" ><b>開店・閉店</b><small>マップ</small></a>
@@ -245,9 +259,11 @@
     <button type="button" class="chip" data-cat="暮らし" style="--c:#16a34a" aria-pressed="false"><span class="dot"></span>暮らし<span class="n"></span></button>
     <button type="button" class="chip" data-cat="泊まる" style="--c:#7c3aed" aria-pressed="false"><span class="dot"></span>泊まる<span class="n"></span></button>
     <button type="button" class="chip" data-cat="その他" style="--c:#6b7280" aria-pressed="false"><span class="dot"></span>その他<span class="n"></span></button>
+    <button type="button" class="chip" data-cat="分類なし" style="--c:#9ca3af" aria-pressed="false"><span class="dot"></span>分類なし<span class="n"></span></button>
     <button type="button" class="chip" id="onlyNew" style="--c:#b45309" aria-pressed="false">🆕 新しく加わった<span class="n"></span></button>
   </div>
   <div class="chips sub" id="subs" aria-label="細かいカテゴリ" hidden></div>
+  
   <div class="count"><span id="count"></span><label><input type="checkbox" id="inView"> 地図に見えている範囲だけ</label></div>
 </div>
 <div id="map" role="region" aria-label="地図"></div>
@@ -521,10 +537,11 @@ function addMapTools(map, headId) {
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var COLORS = { "食べる": "#ea580c","買う": "#2563eb","暮らし": "#16a34a","泊まる": "#7c3aed","その他": "#6b7280" };
+  var COLORS = { "食べる": "#ea580c","買う": "#2563eb","暮らし": "#16a34a","泊まる": "#7c3aed","その他": "#6b7280","分類なし": "#9ca3af" };
   var today = "2026-12-21", NEW_DAYS = 180, PAGE = 60;
   var all = [], byId = {}, map, layer, shown = PAGE, filtered = [];
-  var cats = new Set(), subs = new Set(), onlyNew = false;
+  var cats = new Set(), subs = new Set(), onlyNew = false, onlyFu = false;
+  var FU = "";
   var listRows = [];  // 今の一覧に出ているお店（もっと見るで隠れている分も）。詳細のページ送りに使う
   var here = null;  // 現在地（現在地ボタンで分かったら [緯度, 経度]）。距離と「近い順」に使う。送らない・保存しない
   function dist(x) { return here && x.lat ? map.distance(here, [x.lat, x.lng]) : null; }
@@ -533,6 +550,7 @@ function addMapTools(map, headId) {
   // 全角半角・大小文字・ひらがなカタカナを区別しない
   function norm(s) { return String(s || "").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); }); }
   function isNew(x) { return x.created && (new Date(today) - new Date(x.created)) / 86400000 <= NEW_DAYS; }
+  function fuTag(x) { return x.fu && FU ? '<span class="fu">🐥フーちゃん</span>' : ""; }
   function color(x) { return COLORS[x.cat] || "#6b7280"; }
   function terms() { return norm($("q").value).split(/\s+/).filter(Boolean); }
   function hitQ(x, ts) { return ts.every(function (t) { return x._s.indexOf(t) >= 0; }); }
@@ -559,7 +577,7 @@ function addMapTools(map, headId) {
     var hours = x.hours ? '<div class="r">🕒 ' + esc(x.hours) + "</div>" : "";
     var closed = x.closed ? '<div class="r">定休日：' + esc(x.closed) + "</div>" : "";
     $("sheetBody").innerHTML = pager +
-      '<div class="tags"><span style="background:' + color(x) + '">' + esc(x.cat) + '</span><span class="subtag">' + esc(x.sub) + "</span>" + (isNew(x) ? '<span style="background:#b45309">新しく加わったお店</span>' : "") + "</div>" +
+      '<div class="tags"><span style="background:' + color(x) + '">' + esc(x.cat) + '</span><span class="subtag">' + esc(x.sub) + "</span>" + (isNew(x) ? '<span style="background:#b45309">新しく加わったお店</span>' : "") + (x.fu && FU ? '<span style="background:#c2410c">🐥 ' + esc(FU) + "</span>" : "") + "</div>" +
       "<h2>" + esc(x.name) + "</h2>" +
       (x.img ? '<img class="photo" src="' + esc(x.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : "") +
       (x.address ? '<div class="r">📍 ' + esc(x.address) + (here && x.lat ? '<span class="km">（現在地から' + distText(dist(x)) + "）</span>" : "") + "</div>" : "") + hours + closed +
@@ -569,7 +587,7 @@ function addMapTools(map, headId) {
       (x.url ? '<a class="btn" href="' + esc(x.url) + '" rel="noopener" target="_blank">お店のサイト</a>' : "") +
       (x.tel ? '<a class="btn sub" href="' + esc(telLink(x.tel)) + '">電話する</a>' : "") +
       (x.lat ? '<a class="btn sub" href="https://www.google.com/maps/search/?api=1&query=' + x.lat + "," + x.lng + '" rel="noopener" target="_blank">地図アプリで開く</a>' : "") +
-      "</div>" + '<p class="src">加盟店一覧に登録された情報です（非公式ページ）。</p>';
+      "</div>" + '<p class="src">' + (x.src === "fu" ? "公式の地図の加盟店一覧には載っていないお店です。店名・住所・電話はフーちゃんポイントの参加店一覧（PDF）より、地図の場所は住所から調べたものです（非公式ページ）。" : "加盟店一覧に登録された情報です（非公式ページ）。") + "</p>";
     if (back) $("back").addEventListener("click", function () { openGroup(back); });
     $("sheet").classList.toggle("paged", !!set);
     if (set) {
@@ -586,7 +604,7 @@ function addMapTools(map, headId) {
     $("sheetBody").innerHTML = "<h2>この場所のお店（" + group.length + "）</h2>" +
       (group[0].address ? '<div class="r">📍 ' + esc(group[0].address.replace(/\s.*$/, "")) + "</div>" : "") +
       '<ul class="g">' + group.map(function (x) {
-        return '<li data-id="' + esc(x.id) + '"><span class="badge" style="background:' + color(x) + '">' + esc(x.cat) + "</span>" + esc(x.name) + (isNew(x) ? '<span class="new">NEW</span>' : "") + "</li>";
+        return '<li data-id="' + esc(x.id) + '"><span class="badge" style="background:' + color(x) + '">' + esc(x.cat) + "</span>" + esc(x.name) + (isNew(x) ? '<span class="new">NEW</span>' : "") + fuTag(x) + "</li>";
       }).join("") + "</ul>";
     $("sheetBody").querySelectorAll(".g li").forEach(function (li) {
       li.addEventListener("click", function () { openShop(byId[li.dataset.id], { set: group, label: "同じ場所のお店", back: group }); });
@@ -618,13 +636,14 @@ function addMapTools(map, headId) {
   }
   function renderChips(ts) {
     // 件数は、ほかの絞り込み（キーワード・新しく加わった）をかけたときの数
-    var base = all.filter(function (x) { return hitQ(x, ts) && (!onlyNew || isNew(x)); });
+    var base = all.filter(function (x) { return hitQ(x, ts) && (!onlyNew || isNew(x)) && (!onlyFu || x.fu); });
     document.querySelectorAll("#cats .chip[data-cat]").forEach(function (b) {
       var n = base.filter(function (x) { return x.cat === b.dataset.cat; }).length;
       b.querySelector(".n").textContent = n;
       b.hidden = !n && !cats.has(b.dataset.cat);
     });
-    $("onlyNew").querySelector(".n").textContent = all.filter(function (x) { return hitQ(x, ts) && isNew(x); }).length;
+    $("onlyNew").querySelector(".n").textContent = all.filter(function (x) { return hitQ(x, ts) && isNew(x) && (!onlyFu || x.fu); }).length;
+    if ($("onlyFu")) $("onlyFu").querySelector(".n").textContent = all.filter(function (x) { return hitQ(x, ts) && x.fu && (!onlyNew || isNew(x)); }).length;
     if (!cats.size) { $("subs").hidden = true; $("subs").innerHTML = ""; return; }
     var cnt = {};
     base.forEach(function (x) { if (cats.has(x.cat)) { var k = x.cat + "/" + x.sub; cnt[k] = (cnt[k] || 0) + 1; } });
@@ -640,8 +659,9 @@ function addMapTools(map, headId) {
     var ts = terms();
     renderChips(ts);
     filtered = sorted(all.filter(function (x) {
-      return (!cats.size || cats.has(x.cat)) && (!subs.size || subs.has(x.cat + "/" + x.sub)) && (!onlyNew || isNew(x)) && hitQ(x, ts);
+      return (!cats.size || cats.has(x.cat)) && (!subs.size || subs.has(x.cat + "/" + x.sub)) && (!onlyNew || isNew(x)) && (!onlyFu || x.fu) && hitQ(x, ts);
     }));
+    if ($("funote")) $("funote").hidden = !onlyFu;
     // 同じ場所（緯度・経度が同じ）のお店は1つのピンに
     var groups = {}, pts = [];
     filtered.forEach(function (x) { if (x.lat) { var k = x.lat.toFixed(5) + "," + x.lng.toFixed(5); (groups[k] = groups[k] || []).push(x); } });
@@ -676,7 +696,7 @@ function addMapTools(map, headId) {
     if (tools) tools.count(rows.length, "店");
     $("list").innerHTML = rows.slice(0, shown).map(function (x) {
       return '<div class="item" data-id="' + esc(x.id) + '"><span class="badge" style="background:' + color(x) + '">' + esc(x.cat) + "</span>" +
-        '<div><div class="t">' + esc(x.name) + (isNew(x) ? '<span class="new">NEW</span>' : "") + '</div><div class="s">' + (here && x.lat ? '<b class="km">' + distText(dist(x)) + "</b>・" : "") + esc(x.sub) + (x.town ? "・" + esc(x.town) : "") + "</div></div></div>";
+        '<div><div class="t">' + esc(x.name) + (isNew(x) ? '<span class="new">NEW</span>' : "") + fuTag(x) + '</div><div class="s">' + (here && x.lat ? '<b class="km">' + distText(dist(x)) + "</b>・" : "") + esc(x.sub) + (x.town ? "・" + esc(x.town) : "") + "</div></div></div>";
     }).join("") + (rows.length > shown ? '<button type="button" class="more" id="more">もっと見る（残り' + (rows.length - shown) + "店）</button>" : "") +
       (rows.length ? "" : '<p class="note">この条件のお店はありません。キーワードやカテゴリを変えてみてください。</p>');
     if ($("more")) $("more").addEventListener("click", function () { shown += PAGE; renderList(); });
@@ -687,6 +707,7 @@ function addMapTools(map, headId) {
     if (cats.size) p.set("cat", Array.from(cats).join(","));
     if (subs.size) p.set("sub", Array.from(subs).join(","));
     if (onlyNew) p.set("new", "1");
+    if (onlyFu) p.set("fu", "1");
     history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
   }
 
@@ -699,11 +720,12 @@ function addMapTools(map, headId) {
   $("cats").addEventListener("click", function (e) {
     var b = e.target.closest(".chip"); if (!b) return;
     if (b.id === "onlyNew") onlyNew = !onlyNew;
+    else if (b.id === "onlyFu") onlyFu = !onlyFu;
     else if (cats.has(b.dataset.cat)) {
       cats.delete(b.dataset.cat);
       subs.forEach(function (k) { if (k.split("/")[0] === b.dataset.cat) subs.delete(k); });
     } else cats.add(b.dataset.cat);
-    b.setAttribute("aria-pressed", b.id === "onlyNew" ? onlyNew : cats.has(b.dataset.cat));
+    b.setAttribute("aria-pressed", b.id === "onlyNew" ? onlyNew : b.id === "onlyFu" ? onlyFu : cats.has(b.dataset.cat));
     apply(true);
   });
   $("subs").addEventListener("click", function (e) {
@@ -750,9 +772,11 @@ function addMapTools(map, headId) {
     (p.get("cat") || "").split(",").filter(Boolean).forEach(function (c) { if (COLORS[c]) cats.add(c); });
     (p.get("sub") || "").split(",").filter(Boolean).forEach(function (s) { if (cats.has(s.split("/")[0])) subs.add(s); });
     onlyNew = p.get("new") === "1";
+    onlyFu = p.get("fu") === "1" && !!$("onlyFu");
+    if ($("onlyFu")) $("onlyFu").setAttribute("aria-pressed", onlyFu);
     document.querySelectorAll("#cats .chip[data-cat]").forEach(function (b) { b.setAttribute("aria-pressed", cats.has(b.dataset.cat)); });
     $("onlyNew").setAttribute("aria-pressed", onlyNew);
-    apply(p.get("q") || cats.size || onlyNew ? "force" : false);
+    apply(p.get("q") || cats.size || onlyNew || onlyFu ? "force" : false);
     // 町名別の一覧：すべて開く／すべて閉じる（2026-12-20 ユーザー指定：全部を眺めたい）。1つずつ開け閉めしたら、ボタンの文字を合わせる
     var towns = document.querySelectorAll(".towns details"), allBtn = $("townsAll");
     function syncAll() { var open = Array.prototype.every.call(towns, function (d) { return d.open; }); allBtn.textContent = open ? "すべて閉じる" : "すべて開く"; allBtn.setAttribute("aria-pressed", open); }
