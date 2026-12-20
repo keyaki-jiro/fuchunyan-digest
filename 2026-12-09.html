@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-20 18:09">
+<meta name="generated-at" content="2026-12-20 20:21">
 
 <title>府中市の話題（2026年12月9日）─ fuchu-one</title>
 <meta property="og:title" content="府中市の話題（2026年12月9日・10件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://fuchu-one.com/2026-12-09.png?v=202612201809">
+<meta property="og:image" content="https://fuchu-one.com/2026-12-09.png?v=202612202021">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -140,6 +140,11 @@
   .dgroup h3 { font-size: .92rem; margin: 1.1rem 0 .4rem; display: flex; align-items: center; gap: .4rem; }
   .dgroup h3 .dot { width: 9px; height: 9px; border-radius: 50%; }
   .dgroup h3 small { color: var(--mute); font-weight: normal; font-size: .78rem; }
+  .others { margin: 1.2rem 0 .5rem; border: 1px dashed var(--line); border-radius: 10px; padding: .2rem .8rem; background: #f3f2ee; }
+  .others summary { cursor: pointer; font-size: .88rem; font-weight: 600; color: var(--mute); padding: .4rem 0; }
+  .others summary small { margin-left: .4em; font-weight: normal; }
+  .others .olead { font-size: .78rem; color: var(--mute); margin: 0 0 .5rem; }
+  .others .entry { margin: .3rem 0; }
   .back { display: inline-block; font-size: .85rem; margin: .4rem 0 0; text-decoration: none; }
 </style>
 </head>
@@ -184,7 +189,7 @@
 (function () {
   var box = document.getElementById("dayfilter"), vbox = document.getElementById("dayview");
   var cur = "", view = "", list = null, order = [], groups = null;
-  function items() { return Array.prototype.slice.call(document.querySelectorAll(".entry li[data-tags]")); }
+  function items() { return Array.prototype.slice.call(document.querySelectorAll(".mainentry li[data-tags]")); }
   function setUrl() {
     var u = new URL(location.href);
     if (cur) u.searchParams.set("t", cur); else u.searchParams.delete("t");
@@ -205,7 +210,7 @@
     counts(); setUrl();
   }
   function build() {  // カテゴリ別の枠を作って記事を移す（複製しない＝アンカーはそのまま）
-    var entry = document.querySelector(".entry"); if (!entry) return;
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
     var map = {}, keys = [];
     box.querySelectorAll(".dchip[data-tag]").forEach(function (b) { if (b.dataset.tag) keys.push(b.dataset.tag); map[b.dataset.tag] = b.dataset.color; });
     keys.push("その他");
@@ -226,7 +231,7 @@
     list.hidden = true;
   }
   function setView(v) {
-    var entry = document.querySelector(".entry"); if (!entry) return;
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
     if (!list) { list = entry.querySelector("ul"); order = items(); }
     view = v;
     vbox.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.view === v); });
@@ -258,9 +263,11 @@
 
 
 
-<div class="entry">
+
+<div class="entry mainentry">
   <ul>
   
+
     <li id="a-33431647" data-tags="イベント|子育て・教育">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a></div>
       <a href="https://prtimes.jp/main/html/rd/p/000000041.000111029.html" rel="noopener">パルクール鬼ごっこボートレース多摩川カップ 2026-2027</a>
@@ -273,6 +280,7 @@
       <div class="src"><span>掲載 20:00</span><span>PR TIMES「府中市」</span></div>
     </li>
   
+
     <li id="a-64541be2" data-tags="子育て・教育|医療・福祉|行政・まちづくり">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a><a class="tagchip" href="digest.html?tag=%E5%8C%BB%E7%99%82%E3%83%BB%E7%A6%8F%E7%A5%89"><span class="dot" style="background:#0d9488"></span>医療・福祉</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
       <a href="https://www.city.fuchu.tokyo.jp/kosodate/kyoiku/shochugakko/inhurugakkyuuheisa.html" rel="noopener">市立学校におけるインフルエンザ様疾患による学級閉鎖について</a>
@@ -285,6 +293,7 @@
       <div class="src"><span>掲載 20:00</span><span class="fn"><a href="https://x.com/Class_Alias/status/2130605121029673382" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 19:07</span></div>
     </li>
   
+
     <li id="a-72c340c2" data-tags="開店|行政・まちづくり">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%8B%E5%BA%97"><span class="dot" style="background:#db2777"></span>開店</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
       <a href="https://www.tullys.co.jp/company/pressrelease/2026/12/2026_fuchu.html" rel="noopener">プレスリリース（2026/12/ 9） |TULLY&#39;S COFFEE - タリーズコーヒー</a>
@@ -297,6 +306,7 @@
       <div class="src"><span>掲載 18:11</span><span class="fn"><a href="https://x.com/Class_Alias/status/2130583478458859971" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 17:41</span></div>
     </li>
   
+
     <li id="a-3f0d7c1d" data-tags="暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://www.summitstore.co.jp/store/tokyo/post?id=137" rel="noopener">お探しのページがみつかりません | 【公式】サミットストア</a>
@@ -309,6 +319,7 @@
       <div class="src"><span>掲載 14:54</span><span class="fn"><a href="https://x.com/Class_Alias/status/2130541199769698645" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 14:53</span></div>
     </li>
   
+
     <li id="a-193fd522" data-tags="行政・まちづくり|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://digital.kentsu.co.jp/articles/artcl_rglr/01M99MBNBXQD0JQSVMPPX3JS49" rel="noopener">タクトホームが府中市で共同住宅新築 長谷工の設計・施工で27年３月に着工</a>
@@ -321,6 +332,7 @@
       <div class="src"><span>掲載 14:36</span><span class="fn"><a href="https://x.com/Class_Alias/status/2130499424694554659" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 12:07</span></div>
     </li>
   
+
     <li id="a-4e7df792" data-tags="イベント|子育て・教育">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a></div>
       <a href="https://chofu.keizai.biz/headline/5047" rel="noopener">府中のプラネタリウムでクリスマスCDコンサート 家族向けに5日間</a>
@@ -333,6 +345,7 @@
       <div class="src"><span>掲載 11:50</span></div>
     </li>
   
+
     <li id="a-8d1e27c7" data-tags="マネー|行政・まちづくり|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%83%9E%E3%83%8D%E3%83%BC"><span class="dot" style="background:#059669"></span>マネー</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://go2senkyo.com/seijika/176740/posts/1604545" rel="noopener">【府中市】地価公示でみる府中の土地、住宅地4.3%商業地6.9%上昇</a>
@@ -345,6 +358,7 @@
       <div class="src"><span>掲載 11:50</span></div>
     </li>
   
+
     <li id="a-f7a60ff5" data-tags="行政・まちづくり">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
       <a href="https://www.city.fuchu.tokyo.jp/jigyosha/keyaku/hacchu/hacchu_koubo041206.html" rel="noopener">工事希望型指名競争入札発注予定表（12月9日公表分）</a>
@@ -357,6 +371,7 @@
       <div class="src"><span>掲載 11:42</span><span class="fn"><a href="https://x.com/Class_Alias/status/2130481057812340919" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 10:54</span></div>
     </li>
   
+
     <li id="a-7bd1ba97" data-tags="イベント|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://mitten-foris.jp/event/item_eventnews.jsp?id=1690" rel="noopener">鉄道忘れ物市｜イベント＆ニュース｜ミッテン府中・専門店街フォーリス（MitteN・Foris） | 京王線府中駅南口すぐのショッピングセンター</a>
@@ -369,6 +384,7 @@
       <div class="src"><span>掲載 08:40</span><span class="fn"><a href="https://x.com/Class_Alias/status/2130437247828910498" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 07:59</span></div>
     </li>
   
+
     <li id="a-40ad681d" data-tags="イベント|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://tokyofuchu.goguynet.jp/2026/12/08/chuusenkaifuchu" rel="noopener">【府中市】ル・シーニュで楽しいクリスマスを！特別抽選会が開催されます！</a>
@@ -383,6 +399,9 @@
   
   </ul>
 </div>
+
+
+
 
 
 

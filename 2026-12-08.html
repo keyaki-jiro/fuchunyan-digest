@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-20 18:09">
+<meta name="generated-at" content="2026-12-20 20:21">
 
 <title>府中市の話題（2026年12月8日）─ fuchu-one</title>
 <meta property="og:title" content="府中市の話題（2026年12月8日・9件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://fuchu-one.com/2026-12-08.png?v=202612201809">
+<meta property="og:image" content="https://fuchu-one.com/2026-12-08.png?v=202612202021">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -140,6 +140,11 @@
   .dgroup h3 { font-size: .92rem; margin: 1.1rem 0 .4rem; display: flex; align-items: center; gap: .4rem; }
   .dgroup h3 .dot { width: 9px; height: 9px; border-radius: 50%; }
   .dgroup h3 small { color: var(--mute); font-weight: normal; font-size: .78rem; }
+  .others { margin: 1.2rem 0 .5rem; border: 1px dashed var(--line); border-radius: 10px; padding: .2rem .8rem; background: #f3f2ee; }
+  .others summary { cursor: pointer; font-size: .88rem; font-weight: 600; color: var(--mute); padding: .4rem 0; }
+  .others summary small { margin-left: .4em; font-weight: normal; }
+  .others .olead { font-size: .78rem; color: var(--mute); margin: 0 0 .5rem; }
+  .others .entry { margin: .3rem 0; }
   .back { display: inline-block; font-size: .85rem; margin: .4rem 0 0; text-decoration: none; }
 </style>
 </head>
@@ -184,7 +189,7 @@
 (function () {
   var box = document.getElementById("dayfilter"), vbox = document.getElementById("dayview");
   var cur = "", view = "", list = null, order = [], groups = null;
-  function items() { return Array.prototype.slice.call(document.querySelectorAll(".entry li[data-tags]")); }
+  function items() { return Array.prototype.slice.call(document.querySelectorAll(".mainentry li[data-tags]")); }
   function setUrl() {
     var u = new URL(location.href);
     if (cur) u.searchParams.set("t", cur); else u.searchParams.delete("t");
@@ -205,7 +210,7 @@
     counts(); setUrl();
   }
   function build() {  // カテゴリ別の枠を作って記事を移す（複製しない＝アンカーはそのまま）
-    var entry = document.querySelector(".entry"); if (!entry) return;
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
     var map = {}, keys = [];
     box.querySelectorAll(".dchip[data-tag]").forEach(function (b) { if (b.dataset.tag) keys.push(b.dataset.tag); map[b.dataset.tag] = b.dataset.color; });
     keys.push("その他");
@@ -226,7 +231,7 @@
     list.hidden = true;
   }
   function setView(v) {
-    var entry = document.querySelector(".entry"); if (!entry) return;
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
     if (!list) { list = entry.querySelector("ul"); order = items(); }
     view = v;
     vbox.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.view === v); });
@@ -258,9 +263,11 @@
 
 
 
-<div class="entry">
+
+<div class="entry mainentry">
   <ul>
   
+
     <li id="a-40c7de24" data-tags="食レポ">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%A3%9F%E3%83%AC%E3%83%9D"><span class="dot" style="background:#d97706"></span>食レポ</a></div>
       <a href="https://x.com/i/status/2129892265422459161" rel="nofollow noopener">営業部長ココロ（@acepro_kokoro）のXポスト</a>
@@ -273,6 +280,7 @@
       <div class="src"><span>掲載 19:43</span><span class="fn"><a href="https://x.com/Class_Alias/status/2130226879303229574" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 18:04</span></div>
     </li>
   
+
     <li id="a-4a21335b" data-tags="行政・まちづくり|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://digital.kentsu.co.jp/articles/artcl_rglr/01M8DC6WJPQHQKAV09X7V9S2CM" rel="noopener">京王電鉄 府中市栄町に大規模マンション １月着工へ施工者</a>
@@ -285,6 +293,7 @@
       <div class="src"><span>掲載 18:03</span><span class="fn"><a href="https://x.com/Class_Alias/status/2130211779699708239" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 17:04</span></div>
     </li>
   
+
     <li id="a-cfd2b77e" data-tags="暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://www.fuchu-cpf.or.jp/museum/hanagoyomi/index.html" rel="noopener">季節の花ごよみ</a>
@@ -297,6 +306,7 @@
       <div class="src"><span>掲載 16:01</span><span class="fn"><a href="https://x.com/Class_Alias/status/2130181328838828069" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 15:03</span></div>
     </li>
   
+
     <li id="a-c6bf0ae8" data-tags="イベント|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://www.instagram.com/p/DgmBflhvo_g" rel="noopener">おむすび屋まじょむすと耳つぼジュエリー の Instagram 投稿</a>
@@ -309,6 +319,7 @@
       <div class="src"><span>掲載 14:47</span><span class="fn"><a href="https://x.com/Class_Alias/status/2130166732484460965" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 14:05</span></div>
     </li>
   
+
     <li id="a-d03f9810" data-tags="暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://chofu.keizai.biz/headline/5046" rel="noopener">調布や府中で紅葉終盤へ 黄色いじゅうたん、モミジトンネル</a>
@@ -321,6 +332,7 @@
       <div class="src"><span>掲載 13:35</span></div>
     </li>
   
+
     <li id="a-b2ccc3ee" data-tags="イベント|子育て・教育|行政・まちづくり">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
       <a href="https://www.city.fuchu.tokyo.jp/shisetu/kankyo/koen/kouen_katsudou/fuchuplaypark.html" rel="noopener">府中公園でプレーパークを開催します！</a>
@@ -333,6 +345,7 @@
       <div class="src"><span>掲載 12:47</span><span>府中市 新着情報</span></div>
     </li>
   
+
     <li id="a-20c1d9da" data-tags="開店">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%8B%E5%BA%97"><span class="dot" style="background:#db2777"></span>開店</a></div>
       <a href="https://www.instagram.com/p/DeDPo15k7Et" rel="noopener">ちゃぷた の Instagram 投稿</a>
@@ -345,6 +358,7 @@
       <div class="src"><span>掲載 12:47</span><span class="fn"><a href="https://x.com/Class_Alias/status/2130136785460384013" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 12:06</span></div>
     </li>
   
+
     <li id="a-b3d14e71" data-tags="暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://www.nikkei.com/article/DGXZQOCD2797P0X21C26A1000000" rel="noopener">2026年の美術 国立館、意義と役割を模索 海外連携が活路に - 日本経済新聞</a>
@@ -357,6 +371,7 @@
       <div class="src"><span>掲載 08:53</span><span class="fn"><a href="https://x.com/Class_Alias/status/2130086153923825859" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 08:44</span></div>
     </li>
   
+
     <li id="a-68e4d105" data-tags="開店|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%8B%E5%BA%97"><span class="dot" style="background:#db2777"></span>開店</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://prtimes.jp/main/html/rd/p/000000898.000062166.html" rel="noopener">【府中競馬正門前駅徒歩6分】トランクルーム「スペラボ府中緑町店」が2027年1月1日にオープン！</a>
@@ -371,6 +386,9 @@
   
   </ul>
 </div>
+
+
+
 
 
 

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-20 18:09">
+<meta name="generated-at" content="2026-12-20 20:21">
 
 <title>府中市の話題（2026年12月5日）─ fuchu-one</title>
 <meta property="og:title" content="府中市の話題（2026年12月5日・10件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://fuchu-one.com/2026-12-05.png?v=202612201809">
+<meta property="og:image" content="https://fuchu-one.com/2026-12-05.png?v=202612202021">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -140,6 +140,11 @@
   .dgroup h3 { font-size: .92rem; margin: 1.1rem 0 .4rem; display: flex; align-items: center; gap: .4rem; }
   .dgroup h3 .dot { width: 9px; height: 9px; border-radius: 50%; }
   .dgroup h3 small { color: var(--mute); font-weight: normal; font-size: .78rem; }
+  .others { margin: 1.2rem 0 .5rem; border: 1px dashed var(--line); border-radius: 10px; padding: .2rem .8rem; background: #f3f2ee; }
+  .others summary { cursor: pointer; font-size: .88rem; font-weight: 600; color: var(--mute); padding: .4rem 0; }
+  .others summary small { margin-left: .4em; font-weight: normal; }
+  .others .olead { font-size: .78rem; color: var(--mute); margin: 0 0 .5rem; }
+  .others .entry { margin: .3rem 0; }
   .back { display: inline-block; font-size: .85rem; margin: .4rem 0 0; text-decoration: none; }
 </style>
 </head>
@@ -184,7 +189,7 @@
 (function () {
   var box = document.getElementById("dayfilter"), vbox = document.getElementById("dayview");
   var cur = "", view = "", list = null, order = [], groups = null;
-  function items() { return Array.prototype.slice.call(document.querySelectorAll(".entry li[data-tags]")); }
+  function items() { return Array.prototype.slice.call(document.querySelectorAll(".mainentry li[data-tags]")); }
   function setUrl() {
     var u = new URL(location.href);
     if (cur) u.searchParams.set("t", cur); else u.searchParams.delete("t");
@@ -205,7 +210,7 @@
     counts(); setUrl();
   }
   function build() {  // カテゴリ別の枠を作って記事を移す（複製しない＝アンカーはそのまま）
-    var entry = document.querySelector(".entry"); if (!entry) return;
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
     var map = {}, keys = [];
     box.querySelectorAll(".dchip[data-tag]").forEach(function (b) { if (b.dataset.tag) keys.push(b.dataset.tag); map[b.dataset.tag] = b.dataset.color; });
     keys.push("その他");
@@ -226,7 +231,7 @@
     list.hidden = true;
   }
   function setView(v) {
-    var entry = document.querySelector(".entry"); if (!entry) return;
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
     if (!list) { list = entry.querySelector("ul"); order = items(); }
     view = v;
     vbox.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.view === v); });
@@ -258,9 +263,11 @@
 
 
 
-<div class="entry">
+
+<div class="entry mainentry">
   <ul>
   
+
     <li id="a-8211af8e" data-tags="イベント|行政・まちづくり|子育て・教育">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a></div>
       <a href="https://note.com/445create/n/n24f0aed20229" rel="noopener">人のあたたかさに触れる。「協働まつり」、今年も最高でした！｜府中イラストエッセイ｜よしこ｜府中のイラストエッセイ</a>
@@ -273,6 +280,7 @@
       <div class="src"><span>掲載 20:05</span><span class="fn"><a href="https://x.com/Class_Alias/status/2129160602656325873" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 19:27</span></div>
     </li>
   
+
     <li id="a-fb5b83da" data-tags="イベント|行政・まちづくり">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
       <a href="https://machidukuri-fuchu.jp/fuchu-soup-marche-2027" rel="noopener">FUCHU SOUP MARCHE 2027 -フチュウ スープマルシェ- | まちづくり府中</a>
@@ -285,6 +293,7 @@
       <div class="src"><span>掲載 20:05</span><span class="fn"><a href="https://x.com/Class_Alias/status/2129148271402643581" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 18:38</span></div>
     </li>
   
+
     <li id="a-5ef5e329" data-tags="開店|イベント">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%8B%E5%BA%97"><span class="dot" style="background:#db2777"></span>開店</a><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a></div>
       <a href="https://www.instagram.com/p/Dgg910Zp9Ky" rel="noopener">肉とチーズバルGRILL屋府中店 の Instagram 投稿</a>
@@ -297,6 +306,7 @@
       <div class="src"><span>掲載 20:05</span><span class="fn"><a href="https://x.com/Class_Alias/status/2129132668532969631" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 17:36</span></div>
     </li>
   
+
     <li id="a-f6770fcd" data-tags="イベント">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a></div>
       <a href="https://lp.p.pia.jp/article/news/528818/index.html?detail=true" rel="noopener">横尾忠則の切手図案や福田繁雄の“モナ・リザ”も『郵便と／の美術』府中市美術館で</a>
@@ -309,6 +319,7 @@
       <div class="src"><span>掲載 16:37</span></div>
     </li>
   
+
     <li id="a-9e2aa288" data-tags="行政・まちづくり|マネー">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E3%83%9E%E3%83%8D%E3%83%BC"><span class="dot" style="background:#059669"></span>マネー</a></div>
       <a href="https://www.city.fuchu.tokyo.jp/jigyosha/keyaku/kashitsuke.html" rel="noopener">市有地（駐車場用地）貸付一般競争入札について</a>
@@ -321,6 +332,7 @@
       <div class="src"><span>掲載 16:15</span><span class="fn"><a href="https://x.com/Class_Alias/status/2129096178210127920" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 15:11</span></div>
     </li>
   
+
     <li id="a-b7b55789" data-tags="食レポ">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%A3%9F%E3%83%AC%E3%83%9D"><span class="dot" style="background:#d97706"></span>食レポ</a></div>
       <a href="https://note.com/mook1229/n/n0fd5d9a49b1d" rel="noopener">約束のチキンを食べに ― 25curry クロロ再訪、黒コショウチキンマサラ｜mook/カレー好きの人</a>
@@ -333,6 +345,7 @@
       <div class="src"><span>掲載 13:31</span><span class="fn"><a href="https://x.com/Class_Alias/status/2129057171149078962" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 12:36</span></div>
     </li>
   
+
     <li id="a-4981739c" data-tags="暮らし|行政・まちづくり|歴史">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E6%AD%B4%E5%8F%B2"><span class="dot" style="background:#7c3aed"></span>歴史</a></div>
       <a href="https://www.youtube.com/watch?v=GK1D9t0itjs&amp;feature=youtu.be" rel="noopener">【京王vs小田急】なぜ多摩ニュータウンで明暗が分かれたのか？ 半世紀にわたる鉄道会社の競争（交通研究所）の YouTube 動画</a>
@@ -345,6 +358,7 @@
       <div class="src"><span>掲載 11:56</span><span class="fn"><a href="https://x.com/Class_Alias/status/2129034773586923817" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 11:07</span></div>
     </li>
   
+
     <li id="a-737ce309" data-tags="イベント|マネー|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E3%83%9E%E3%83%8D%E3%83%BC"><span class="dot" style="background:#059669"></span>マネー</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://x.com/i/status/2129012838396252260" rel="nofollow noopener">大東京綜合卸売センター好き（@fuchu_mokichi）のXポスト</a>
@@ -357,6 +371,7 @@
       <div class="src"><span>掲載 11:06</span></div>
     </li>
   
+
     <li id="a-04565e8a" data-tags="開店">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%8B%E5%BA%97"><span class="dot" style="background:#db2777"></span>開店</a></div>
       <a href="https://www.fuchu-doc.co.jp/20261204/5728?amp=1" rel="noopener">【新規開店】第1通路・飲食店「辰己や」 - 大東京綜合卸売センター（府中市場）</a>
@@ -369,6 +384,7 @@
       <div class="src"><span>掲載 11:06</span><span class="fn"><a href="https://x.com/Class_Alias/status/2129021634329952485" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 10:14</span></div>
     </li>
   
+
     <li id="a-486e3785" data-tags="東京競馬場|イベント|防災・安全">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9D%B1%E4%BA%AC%E7%AB%B6%E9%A6%AC%E5%A0%B4"><span class="dot" style="background:#15803d"></span>東京競馬場</a><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E9%98%B2%E7%81%BD%E3%83%BB%E5%AE%89%E5%85%A8"><span class="dot" style="background:#ea580c"></span>防災・安全</a></div>
       <a href="https://www.jra.go.jp/news/202612/120305.html" rel="noopener">府中警察署 TOKYO交通安全キャンペーン【パークウインズ東京競馬場】 JRA</a>
@@ -383,6 +399,9 @@
   
   </ul>
 </div>
+
+
+
 
 
 

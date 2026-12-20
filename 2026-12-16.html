@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-20 18:09">
+<meta name="generated-at" content="2026-12-20 20:21">
 
 <title>府中市の話題（2026年12月16日）─ fuchu-one</title>
 <meta property="og:title" content="府中市の話題（2026年12月16日・13件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://fuchu-one.com/2026-12-16.png?v=202612201809">
+<meta property="og:image" content="https://fuchu-one.com/2026-12-16.png?v=202612202021">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -140,6 +140,11 @@
   .dgroup h3 { font-size: .92rem; margin: 1.1rem 0 .4rem; display: flex; align-items: center; gap: .4rem; }
   .dgroup h3 .dot { width: 9px; height: 9px; border-radius: 50%; }
   .dgroup h3 small { color: var(--mute); font-weight: normal; font-size: .78rem; }
+  .others { margin: 1.2rem 0 .5rem; border: 1px dashed var(--line); border-radius: 10px; padding: .2rem .8rem; background: #f3f2ee; }
+  .others summary { cursor: pointer; font-size: .88rem; font-weight: 600; color: var(--mute); padding: .4rem 0; }
+  .others summary small { margin-left: .4em; font-weight: normal; }
+  .others .olead { font-size: .78rem; color: var(--mute); margin: 0 0 .5rem; }
+  .others .entry { margin: .3rem 0; }
   .back { display: inline-block; font-size: .85rem; margin: .4rem 0 0; text-decoration: none; }
 </style>
 </head>
@@ -184,7 +189,7 @@
 (function () {
   var box = document.getElementById("dayfilter"), vbox = document.getElementById("dayview");
   var cur = "", view = "", list = null, order = [], groups = null;
-  function items() { return Array.prototype.slice.call(document.querySelectorAll(".entry li[data-tags]")); }
+  function items() { return Array.prototype.slice.call(document.querySelectorAll(".mainentry li[data-tags]")); }
   function setUrl() {
     var u = new URL(location.href);
     if (cur) u.searchParams.set("t", cur); else u.searchParams.delete("t");
@@ -205,7 +210,7 @@
     counts(); setUrl();
   }
   function build() {  // カテゴリ別の枠を作って記事を移す（複製しない＝アンカーはそのまま）
-    var entry = document.querySelector(".entry"); if (!entry) return;
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
     var map = {}, keys = [];
     box.querySelectorAll(".dchip[data-tag]").forEach(function (b) { if (b.dataset.tag) keys.push(b.dataset.tag); map[b.dataset.tag] = b.dataset.color; });
     keys.push("その他");
@@ -226,7 +231,7 @@
     list.hidden = true;
   }
   function setView(v) {
-    var entry = document.querySelector(".entry"); if (!entry) return;
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
     if (!list) { list = entry.querySelector("ul"); order = items(); }
     view = v;
     vbox.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.view === v); });
@@ -258,9 +263,11 @@
 
 
 
-<div class="entry">
+
+<div class="entry mainentry">
   <ul>
   
+
     <li id="a-3570a344" data-tags="開店|イベント">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%8B%E5%BA%97"><span class="dot" style="background:#db2777"></span>開店</a><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a></div>
       <a href="https://x.com/i/status/2133143592013107254" rel="nofollow noopener">府中いちご狩り園（@gYQu4hoKyR0rzf5）のXポスト</a>
@@ -273,6 +280,7 @@
       <div class="src"><span>掲載 19:40</span></div>
     </li>
   
+
     <li id="a-3671b6f8" data-tags="イベント">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a></div>
       <a href="https://www.youtube.com/watch?v=ph1iTjtcnYM&amp;feature=youtu.be" rel="noopener">【公式ダイジェスト】けやきフェスタ2026『よさこいin府中』｜全41チーム・2日間の記録【4K】（武蔵府中よさこいch）の YouTube 動画</a>
@@ -285,6 +293,7 @@
       <div class="src"><span>掲載 18:49</span><span class="fn"><a href="https://x.com/Class_Alias/status/2133134789490209116" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 18:39</span></div>
     </li>
   
+
     <li id="a-9b67400c" data-tags="食レポ">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%A3%9F%E3%83%AC%E3%83%9D"><span class="dot" style="background:#d97706"></span>食レポ</a></div>
       <a href="https://note.com/crisp_seal5011/n/n600e0ee294c5" rel="noopener">北府中駅徒歩10分、麺処よっちゃんに行ってきた｜カウチポ</a>
@@ -297,6 +306,7 @@
       <div class="src"><span>掲載 18:01</span><span>カウチポ</span></div>
     </li>
   
+
     <li id="a-822e207f" data-tags="イベント|子育て・教育">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a></div>
       <a href="https://www.excite.co.jp/news/article/Prtimes_2026-12-16-107673-23" rel="noopener">森・生きもの・水の「伝え方」を体験から学ぶ 環境教育指導者講座、2027年2月に府中駅直結で開催 - エキサイトニュース</a>
@@ -309,6 +319,7 @@
       <div class="src"><span>掲載 17:53</span></div>
     </li>
   
+
     <li id="a-60592e4f" data-tags="行政・まちづくり|子育て・教育|マネー">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a><a class="tagchip" href="digest.html?tag=%E3%83%9E%E3%83%8D%E3%83%BC"><span class="dot" style="background:#059669"></span>マネー</a></div>
       <a href="https://www.city.fuchu.tokyo.jp/gikai/shingi/segantinjo/sicyotesyutu/r8sicyotesyutu/4teirei.html" rel="noopener">令和8年第4回定例会市長提出議案</a>
@@ -321,6 +332,7 @@
       <div class="src"><span>掲載 17:38</span><span class="fn"><a href="https://x.com/Class_Alias/status/2133108113813446786" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 16:53</span></div>
     </li>
   
+
     <li id="a-39a6d1ec" data-tags="子育て・教育">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a></div>
       <a href="https://monthly-charge.com/charge/25562" rel="noopener">【チームレポート】府中工科 秋季都大会で20年ぶりのベスト16 西東京都立唯一のベスト16進出</a>
@@ -333,6 +345,7 @@
       <div class="src"><span>掲載 16:01</span><span class="fn"><a href="https://x.com/Class_Alias/status/2133084709601099887" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 15:20</span></div>
     </li>
   
+
     <li id="a-2c478b17" data-tags="行政・まちづくり|マネー">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E3%83%9E%E3%83%8D%E3%83%BC"><span class="dot" style="background:#059669"></span>マネー</a></div>
       <a href="https://www.decn.co.jp/?p=191438" rel="noopener">東京都多摩市／聖蹟桜ケ丘駅西側地域街づくり協議会が解散／物価高で断念 – 日刊建設工業新聞</a>
@@ -345,6 +358,7 @@
       <div class="src"><span>掲載 15:17</span><span class="fn"><a href="https://x.com/Class_Alias/status/2133078218211270694" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 14:54</span></div>
     </li>
   
+
     <li id="a-09adc29e" data-tags="暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://www.keio-bus.com/news/7b8e458380ca309d250a.pdf" rel="noopener">深大寺 12月31日《初詣バス》の運行について</a>
@@ -357,6 +371,7 @@
       <div class="src"><span>掲載 14:11</span><span class="fn"><a href="https://x.com/Class_Alias/status/2133043082396635463" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 12:34</span></div>
     </li>
   
+
     <li id="a-09afd230" data-tags="食レポ">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%A3%9F%E3%83%AC%E3%83%9D"><span class="dot" style="background:#d97706"></span>食レポ</a></div>
       <a href="https://news.yahoo.co.jp/expert/articles/617b0efdd535e8e7894b4bced323b36e9ffc5e9f" rel="noopener">朝9時オープン！FACTORY出身のオーナーシェフが作る「M/laboratory」推しはベーグル（旅するパンマニア 片山智香子） - エキスパート - Yahoo!ニュース</a>
@@ -369,6 +384,7 @@
       <div class="src"><span>掲載 14:11</span><span class="fn"><a href="https://x.com/Class_Alias/status/2133041424375447872" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 12:28</span></div>
     </li>
   
+
     <li id="a-1e225150" data-tags="イベント|歴史">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E6%AD%B4%E5%8F%B2"><span class="dot" style="background:#7c3aed"></span>歴史</a></div>
       <a href="https://www.ookunitamajinja.or.jp/wp/info/112.html" rel="noopener">12月31日 「年越の大祓」について ｜厄除け・厄払いは大國魂神社（東京・府中）</a>
@@ -381,6 +397,7 @@
       <div class="src"><span>掲載 12:01</span><span class="fn"><a href="https://x.com/Class_Alias/status/2133031106471452827" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 11:47</span></div>
     </li>
   
+
     <li id="a-b3ed5c9f" data-tags="食レポ">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%A3%9F%E3%83%AC%E3%83%9D"><span class="dot" style="background:#d97706"></span>食レポ</a></div>
       <a href="https://x.com/i/status/2132800804234866881" rel="nofollow noopener">くちぶえ村の村長（@KuchibueSoncho）のXポスト</a>
@@ -393,6 +410,7 @@
       <div class="src"><span>掲載 11:25</span></div>
     </li>
   
+
     <li id="a-9924cdf5" data-tags="東京競馬場|イベント|子育て・教育">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9D%B1%E4%BA%AC%E7%AB%B6%E9%A6%AC%E5%A0%B4"><span class="dot" style="background:#15803d"></span>東京競馬場</a><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a></div>
       <a href="https://mikke-fuchu.com/special-thanks-festa2026" rel="noopener">【入場無料】東京競馬場に柏木由紀さんや元日本代表も登場！「スペシャルサンクスフェスタ2026」が12月26日（土）・27日（日）開催！ - 府中でみいつけた！｜府中市の開店・閉店ニュース＆地域情報</a>
@@ -405,6 +423,7 @@
       <div class="src"><span>掲載 11:25</span><span>府中でみいつけた！</span></div>
     </li>
   
+
     <li id="a-6611c8e8" data-tags="イベント">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a></div>
       <a href="https://www.sanspo.com/article/20261215-UNSRJZODO5LUXJUTP6DP3WOA6M" rel="noopener">リーグワン武蔵、漫画「刃牙」とコラボ リーチ・マイケル「僕の奥さんもファン」</a>
@@ -419,6 +438,9 @@
   
   </ul>
 </div>
+
+
+
 
 
 

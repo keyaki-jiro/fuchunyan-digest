@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-20 18:09">
+<meta name="generated-at" content="2026-12-20 20:21">
 
 <title>府中市の話題（2026年12月1日）─ fuchu-one</title>
 <meta property="og:title" content="府中市の話題（2026年12月1日・12件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://fuchu-one.com/2026-12-01.png?v=202612201809">
+<meta property="og:image" content="https://fuchu-one.com/2026-12-01.png?v=202612202021">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -140,6 +140,11 @@
   .dgroup h3 { font-size: .92rem; margin: 1.1rem 0 .4rem; display: flex; align-items: center; gap: .4rem; }
   .dgroup h3 .dot { width: 9px; height: 9px; border-radius: 50%; }
   .dgroup h3 small { color: var(--mute); font-weight: normal; font-size: .78rem; }
+  .others { margin: 1.2rem 0 .5rem; border: 1px dashed var(--line); border-radius: 10px; padding: .2rem .8rem; background: #f3f2ee; }
+  .others summary { cursor: pointer; font-size: .88rem; font-weight: 600; color: var(--mute); padding: .4rem 0; }
+  .others summary small { margin-left: .4em; font-weight: normal; }
+  .others .olead { font-size: .78rem; color: var(--mute); margin: 0 0 .5rem; }
+  .others .entry { margin: .3rem 0; }
   .back { display: inline-block; font-size: .85rem; margin: .4rem 0 0; text-decoration: none; }
 </style>
 </head>
@@ -184,7 +189,7 @@
 (function () {
   var box = document.getElementById("dayfilter"), vbox = document.getElementById("dayview");
   var cur = "", view = "", list = null, order = [], groups = null;
-  function items() { return Array.prototype.slice.call(document.querySelectorAll(".entry li[data-tags]")); }
+  function items() { return Array.prototype.slice.call(document.querySelectorAll(".mainentry li[data-tags]")); }
   function setUrl() {
     var u = new URL(location.href);
     if (cur) u.searchParams.set("t", cur); else u.searchParams.delete("t");
@@ -205,7 +210,7 @@
     counts(); setUrl();
   }
   function build() {  // カテゴリ別の枠を作って記事を移す（複製しない＝アンカーはそのまま）
-    var entry = document.querySelector(".entry"); if (!entry) return;
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
     var map = {}, keys = [];
     box.querySelectorAll(".dchip[data-tag]").forEach(function (b) { if (b.dataset.tag) keys.push(b.dataset.tag); map[b.dataset.tag] = b.dataset.color; });
     keys.push("その他");
@@ -226,7 +231,7 @@
     list.hidden = true;
   }
   function setView(v) {
-    var entry = document.querySelector(".entry"); if (!entry) return;
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
     if (!list) { list = entry.querySelector("ul"); order = items(); }
     view = v;
     vbox.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.view === v); });
@@ -258,9 +263,11 @@
 
 
 
-<div class="entry">
+
+<div class="entry mainentry">
   <ul>
   
+
     <li id="a-d41b104c" data-tags="歴史">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%AD%B4%E5%8F%B2"><span class="dot" style="background:#7c3aed"></span>歴史</a></div>
       <a href="https://news.yahoo.co.jp/articles/ba696d78398ccd3782fc6a8a2b2138b9fe715cce" rel="noopener">「マラソンが来ていればねえ」 東京五輪、折り返し点が幻に…府中に残る巨大な「競歩」の碑（THE ANSWER） - Yahoo!ニュース</a>
@@ -273,6 +280,7 @@
       <div class="src"><span>掲載 12/3 15:14</span></div>
     </li>
   
+
     <li id="a-a3c42a98" data-tags="閉店|食レポ">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%89%E5%BA%97"><span class="dot" style="background:#9f1239"></span>閉店</a><a class="tagchip" href="digest.html?tag=%E9%A3%9F%E3%83%AC%E3%83%9D"><span class="dot" style="background:#d97706"></span>食レポ</a></div>
       <a href="https://mikke-fuchu.com/taruhei/" rel="noopener">府中でみいつけた！｜府中市の開店・閉店ニュース＆地域情報</a>
@@ -285,6 +293,7 @@
       <div class="src"><span>掲載 12/3 15:07</span></div>
     </li>
   
+
     <li id="a-653746d6" data-tags="イベント|行政・まちづくり">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
       <a href="https://www.city.fuchu.tokyo.jp/art/event_artstudio/events/sonota/sonota2026/20260116artyubee.html" rel="noopener">city.fuchu.tokyo.jp</a>
@@ -297,6 +306,7 @@
       <div class="src"><span>掲載 21:36</span><span class="fn"><a href="https://x.com/Class_Alias/status/2127736972269752360" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 21:10</span></div>
     </li>
   
+
     <li id="a-0299edd7" data-tags="子育て・教育|イベント|開店">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E9%96%8B%E5%BA%97"><span class="dot" style="background:#db2777"></span>開店</a></div>
       <a href="https://www.city.fuchu.tokyo.jp/kosodate/shussan/oyako/event-hug/hagueventnew.files/202612honnmachi.pdf" rel="noopener">令和8年１２月「はぐ」ほんまちカレンダー</a>
@@ -309,6 +319,7 @@
       <div class="src"><span>掲載 20:40</span><span class="fn"><a href="https://x.com/Class_Alias/status/2127721620903256160" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 20:09</span></div>
     </li>
   
+
     <li id="a-43a6855d" data-tags="行政・まちづくり|マネー">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E3%83%9E%E3%83%8D%E3%83%BC"><span class="dot" style="background:#059669"></span>マネー</a></div>
       <a href="https://lfb.mof.go.jp/kantou/kanzai/mokuji_00001.htm" rel="noopener">現在公示中の一般競争入札物件（売却）：財務省関東財務局</a>
@@ -321,6 +332,7 @@
       <div class="src"><span>掲載 18:55</span><span class="fn"><a href="https://x.com/Class_Alias/status/2127693435201020401" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 18:17</span></div>
     </li>
   
+
     <li id="a-077df29a" data-tags="子育て・教育|医療・福祉|行政・まちづくり">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a><a class="tagchip" href="digest.html?tag=%E5%8C%BB%E7%99%82%E3%83%BB%E7%A6%8F%E7%A5%89"><span class="dot" style="background:#0d9488"></span>医療・福祉</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
       <a href="https://www.city.fuchu.tokyo.jp/kosodate/kyoiku/shochugakko/inhurugakkyuuheisa.html" rel="noopener">市立学校におけるインフルエンザ様疾患による学級閉鎖について</a>
@@ -333,6 +345,7 @@
       <div class="src"><span>掲載 15:20</span><span class="fn"><a href="https://x.com/Class_Alias/status/2127645871764615280" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 15:08</span></div>
     </li>
   
+
     <li id="a-e75d15f4" data-tags="閉店">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%89%E5%BA%97"><span class="dot" style="background:#9f1239"></span>閉店</a></div>
       <a href="https://ameblo.jp/hanacupid/entry-12980243950.html" rel="noopener">『【花屋-檸檬】閉店のお知らせ』</a>
@@ -345,6 +358,7 @@
       <div class="src"><span>掲載 15:20</span><span class="fn"><a href="https://x.com/Class_Alias/status/2127631023886274709" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 14:09</span></div>
     </li>
   
+
     <li id="a-9598757b" data-tags="イベント">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a></div>
       <a href="https://prtimes.jp/main/html/rd/p/000000012.000090600.html" rel="noopener">【書家 中村紅雅 書道パフォーマンス開催】THE ART FUCHU 2026 中村紅雅 書道パフォーマンス 2026年12月5日(土)・6日(日) 府中けやきテラス 東京都府中市にて開催</a>
@@ -357,6 +371,7 @@
       <div class="src"><span>掲載 13:16</span><span class="fn"><a href="https://x.com/Class_Alias/status/2127607619510759774" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 12:36</span></div>
     </li>
   
+
     <li id="a-925305d7" data-tags="行政・まちづくり|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://www.47news.jp/15309971.html" rel="noopener">東京都が民泊規制条例を検討 全域で一定の対策へ</a>
@@ -369,6 +384,7 @@
       <div class="src"><span>掲載 12:09</span><span class="fn"><a href="https://x.com/Class_Alias/status/2127598056736735529" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 11:58</span></div>
     </li>
   
+
     <li id="a-ba4e7b01" data-tags="マネー|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%83%9E%E3%83%8D%E3%83%BC"><span class="dot" style="background:#059669"></span>マネー</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://www.nikkei.com/article/DGXZQODK274G50X21C26A0000000" rel="noopener">受刑者のハヤシライスから肉が消えた 刑務所の「3食600円」に食材インフレの壁 - 日本経済新聞</a>
@@ -381,6 +397,7 @@
       <div class="src"><span>掲載 12:09</span><span class="fn"><a href="https://x.com/Class_Alias/status/2127587487094915263" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 11:16</span></div>
     </li>
   
+
     <li id="a-904c33ce" data-tags="暮らし|イベント">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a></div>
       <a href="https://plus.sugumail.com/usr/fuchu/doc/1400991" rel="noopener">Plus+ | 11/30 12:00 府中市シルバー人材センター 刃物研ぎのお知らせ</a>
@@ -393,6 +410,7 @@
       <div class="src"><span>掲載 12:09</span><span class="fn"><a href="https://x.com/Class_Alias/status/2127552003039740003" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 08:55</span></div>
     </li>
   
+
     <li id="a-395033a1" data-tags="行政・まちづくり|イベント|開店">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E9%96%8B%E5%BA%97"><span class="dot" style="background:#db2777"></span>開店</a></div>
       <a href="https://www.city.fuchu.tokyo.jp/gyosei/shincyosha/shincyoshakoji/shintyousyanairannkai.html" rel="noopener">新庁舎内覧会等に関するお知らせ</a>
@@ -407,6 +425,9 @@
   
   </ul>
 </div>
+
+
+
 
 
 

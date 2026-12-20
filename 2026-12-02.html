@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-20 18:09">
+<meta name="generated-at" content="2026-12-20 20:21">
 
 <title>府中市の話題（2026年12月2日）─ fuchu-one</title>
 <meta property="og:title" content="府中市の話題（2026年12月2日・6件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://fuchu-one.com/2026-12-02.png?v=202612201809">
+<meta property="og:image" content="https://fuchu-one.com/2026-12-02.png?v=202612202021">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -140,6 +140,11 @@
   .dgroup h3 { font-size: .92rem; margin: 1.1rem 0 .4rem; display: flex; align-items: center; gap: .4rem; }
   .dgroup h3 .dot { width: 9px; height: 9px; border-radius: 50%; }
   .dgroup h3 small { color: var(--mute); font-weight: normal; font-size: .78rem; }
+  .others { margin: 1.2rem 0 .5rem; border: 1px dashed var(--line); border-radius: 10px; padding: .2rem .8rem; background: #f3f2ee; }
+  .others summary { cursor: pointer; font-size: .88rem; font-weight: 600; color: var(--mute); padding: .4rem 0; }
+  .others summary small { margin-left: .4em; font-weight: normal; }
+  .others .olead { font-size: .78rem; color: var(--mute); margin: 0 0 .5rem; }
+  .others .entry { margin: .3rem 0; }
   .back { display: inline-block; font-size: .85rem; margin: .4rem 0 0; text-decoration: none; }
 </style>
 </head>
@@ -184,7 +189,7 @@
 (function () {
   var box = document.getElementById("dayfilter"), vbox = document.getElementById("dayview");
   var cur = "", view = "", list = null, order = [], groups = null;
-  function items() { return Array.prototype.slice.call(document.querySelectorAll(".entry li[data-tags]")); }
+  function items() { return Array.prototype.slice.call(document.querySelectorAll(".mainentry li[data-tags]")); }
   function setUrl() {
     var u = new URL(location.href);
     if (cur) u.searchParams.set("t", cur); else u.searchParams.delete("t");
@@ -205,7 +210,7 @@
     counts(); setUrl();
   }
   function build() {  // カテゴリ別の枠を作って記事を移す（複製しない＝アンカーはそのまま）
-    var entry = document.querySelector(".entry"); if (!entry) return;
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
     var map = {}, keys = [];
     box.querySelectorAll(".dchip[data-tag]").forEach(function (b) { if (b.dataset.tag) keys.push(b.dataset.tag); map[b.dataset.tag] = b.dataset.color; });
     keys.push("その他");
@@ -226,7 +231,7 @@
     list.hidden = true;
   }
   function setView(v) {
-    var entry = document.querySelector(".entry"); if (!entry) return;
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
     if (!list) { list = entry.querySelector("ul"); order = items(); }
     view = v;
     vbox.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.view === v); });
@@ -258,9 +263,11 @@
 
 
 
-<div class="entry">
+
+<div class="entry mainentry">
   <ul>
   
+
     <li id="a-2c620637" data-tags="暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://www.keio.co.jp/press/news/202612/html5m.html" rel="noopener">京王ニュース2026年12月号</a>
@@ -273,6 +280,7 @@
       <div class="src"><span>掲載 18:05</span><span class="fn"><a href="https://x.com/Class_Alias/status/2128042988291215851" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 17:26</span></div>
     </li>
   
+
     <li id="a-fda1f486" data-tags="行政・まちづくり|防災・安全">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E9%98%B2%E7%81%BD%E3%83%BB%E5%AE%89%E5%85%A8"><span class="dot" style="background:#ea580c"></span>防災・安全</a></div>
       <a href="https://www.city.fuchu.tokyo.jp/gyosei/jinji/syokuinnotaiho.html" rel="noopener">職員の逮捕について</a>
@@ -285,6 +293,7 @@
       <div class="src"><span>掲載 13:43</span><span class="fn"><a href="https://x.com/Class_Alias/status/2127986675532124515" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 13:42</span></div>
     </li>
   
+
     <li id="a-7ef7fbd9" data-tags="防災・安全|行政・まちづくり">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%98%B2%E7%81%BD%E3%83%BB%E5%AE%89%E5%85%A8"><span class="dot" style="background:#ea580c"></span>防災・安全</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
       <a href="https://news.web.nhk/newsweb/na/nd-20261202de84899" rel="noopener">東京 府中市保管「遺留金」500万円余盗んだ疑いで職員逮捕 | NHKニュース</a>
@@ -297,6 +306,7 @@
       <div class="src"><span>掲載 13:43</span><span class="fn"><a href="https://x.com/Class_Alias/status/2127967669718823119" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 12:26</span></div>
     </li>
   
+
     <li id="a-a014c635" data-tags="暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://www.goldsgym.jp/shop/fuchu-tokyo/news/42577?shop=fuchu-tokyo" rel="noopener">【重要】深夜時間帯の施設利用変更のお知らせ | ゴールドジム 公式サイト ( GOLD&#39;S GYM OFFICIAL SITE )</a>
@@ -309,6 +319,7 @@
       <div class="src"><span>掲載 13:43</span><span class="fn"><a href="https://x.com/Class_Alias/status/2127962458073473334" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 12:06</span></div>
     </li>
   
+
     <li id="a-fd09026e" data-tags="開店|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%8B%E5%BA%97"><span class="dot" style="background:#db2777"></span>開店</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://jp.indeed.com/viewjob?jk=7db5bc7aebad4e5c" rel="noopener">居酒屋の深夜スタッフ - 東京都 府中市 府中町 - Indeed.com</a>
@@ -321,6 +332,7 @@
       <div class="src"><span>掲載 09:50</span><span class="fn"><a href="https://x.com/Class_Alias/status/2127910709791166959" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 08:40</span></div>
     </li>
   
+
     <li id="a-be0939c0" data-tags="開店|暮らし">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%8B%E5%BA%97"><span class="dot" style="background:#db2777"></span>開店</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
       <a href="https://usagi-support.org/archives/10269" rel="noopener">「府中うさぎハウス」2027年1月9日（土）開設予定のお知らせ – ふじみ野うさぎハウス＆行田うさぎハウス</a>
@@ -335,6 +347,9 @@
   
   </ul>
 </div>
+
+
+
 
 
 
