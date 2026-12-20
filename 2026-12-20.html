@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-20 15:17">
+<meta name="generated-at" content="2026-12-20 16:18">
 
 <title>府中市の話題（2026年12月20日）─ fuchu-one</title>
-<meta property="og:title" content="府中市の話題（2026年12月20日・2件）">
+<meta property="og:title" content="府中市の話題（2026年12月20日・4件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://fuchu-one.com/2026-12-20.png?v=202612201517">
+<meta property="og:image" content="https://fuchu-one.com/2026-12-20.png?v=202612201618">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -157,24 +157,131 @@
 <a class="back" href="digest.html">← 話題の一覧</a>
 <h1>府中市の話題（2026年12月20日）</h1>
 
-<p class="status live"><strong>2026-12-20 15:17 時点（集計中）</strong>：この日の投稿は次回以降の更新で追加されることがあります。</p>
+<p class="status live"><strong>2026-12-20 16:18 時点（集計中）</strong>：この日の投稿は次回以降の更新で追加されることがあります。</p>
 
-<p class="lead">Xアカウントふちゅニャンの投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた記事の元URLです（2件）。説明文はAIによる要約のため誤りを含むことがあります。内容は各リンク先の原文でご確認ください。</p>
+<p class="lead">Xアカウントふちゅニャンの投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた記事の元URLです（4件）。説明文はAIによる要約のため誤りを含むことがあります。内容は各リンク先の原文でご確認ください。</p>
 
 
 <section class="topics">
   <h2>この日の主なトピック <span class="ai">AI要約</span></h2>
   <ul>
   <li><span class="tchip" style="color:#9f1239;background:#9f12391a;border:1px solid #9f123940" title="閉店">閉店</span><a href="#a-2a4ec6eb">12月閉店の府中樽平で焼き鳥を食レポ</a></li>
+  <li><span class="tchip" style="color:#dc2626;background:#dc26261a;border:1px solid #dc262640" title="イベント">イベント</span><a href="#a-dd927328">大國魂神社で1月11日新成人が無料参拝</a></li>
   </ul>
 </section>
 
+
+<div class="dayview" id="dayview">並び <span class="seg"><button type="button" class="on" data-view="">新しい順</button><button type="button" data-view="cat">カテゴリ別</button></span></div>
+<div class="dayfilter" id="dayfilter">
+  <button type="button" class="dchip on" data-tag="">すべて <small>4</small></button>
+  <button type="button" class="dchip" data-tag="閉店" data-color="#9f1239"><span class="dot" style="background:#9f1239"></span>閉店 <small>1</small></button><button type="button" class="dchip" data-tag="食レポ" data-color="#d97706"><span class="dot" style="background:#d97706"></span>食レポ <small>1</small></button><button type="button" class="dchip" data-tag="イベント" data-color="#dc2626"><span class="dot" style="background:#dc2626"></span>イベント <small>1</small></button><button type="button" class="dchip" data-tag="暮らし" data-color="#a16207"><span class="dot" style="background:#a16207"></span>暮らし <small>1</small></button><button type="button" class="dchip" data-tag="行政・まちづくり" data-color="#475569"><span class="dot" style="background:#475569"></span>行政・まちづくり <small>2</small></button><button type="button" class="dchip" data-tag="子育て・教育" data-color="#2563eb"><span class="dot" style="background:#2563eb"></span>子育て・教育 <small>2</small></button>
+</div>
+<script>
+// その日の記事をタグで絞り込む（2026-12-17 ユーザー指定）。もう一度押す・「すべて」で解除。?t=タグ で開ける
+// 並びの切り替え（2026-12-20 ユーザー指定）：カテゴリ別＝記事の最初のタグごとの見出しの下にまとめる（タグの順は config.TAGS。タグなしは「その他」）。?view=cat で開ける
+(function () {
+  var box = document.getElementById("dayfilter"), vbox = document.getElementById("dayview");
+  var cur = "", view = "", list = null, order = [], groups = null;
+  function items() { return Array.prototype.slice.call(document.querySelectorAll(".entry li[data-tags]")); }
+  function setUrl() {
+    var u = new URL(location.href);
+    if (cur) u.searchParams.set("t", cur); else u.searchParams.delete("t");
+    if (view) u.searchParams.set("view", view); else u.searchParams.delete("view");
+    history.replaceState(null, "", u);
+  }
+  function counts() {
+    if (!groups) return;
+    groups.forEach(function (g) {
+      var n = g.ul.querySelectorAll("li:not([hidden])").length;
+      g.sec.hidden = n === 0; g.n.textContent = n;
+    });
+  }
+  function apply(tag) {
+    cur = tag;
+    box.querySelectorAll(".dchip").forEach(function (b) { b.classList.toggle("on", b.dataset.tag === tag); });
+    items().forEach(function (li) { li.hidden = !!tag && li.dataset.tags.split("|").indexOf(tag) < 0; });
+    counts(); setUrl();
+  }
+  function build() {  // カテゴリ別の枠を作って記事を移す（複製しない＝アンカーはそのまま）
+    var entry = document.querySelector(".entry"); if (!entry) return;
+    var map = {}, keys = [];
+    box.querySelectorAll(".dchip[data-tag]").forEach(function (b) { if (b.dataset.tag) keys.push(b.dataset.tag); map[b.dataset.tag] = b.dataset.color; });
+    keys.push("その他");
+    var by = {};
+    order.forEach(function (li) { var k = li.dataset.tags.split("|")[0] || "その他"; if (keys.indexOf(k) < 0) k = "その他"; (by[k] = by[k] || []).push(li); });
+    groups = [];
+    keys.forEach(function (k) {
+      if (!by[k]) return;
+      var sec = document.createElement("section"); sec.className = "dgroup";
+      var h = document.createElement("h3"), dot = document.createElement("span"), n = document.createElement("small");
+      dot.className = "dot"; dot.style.background = map[k] || "#9ca3af";
+      h.appendChild(dot); h.appendChild(document.createTextNode(k)); h.appendChild(n);
+      var ul = document.createElement("ul");
+      by[k].forEach(function (li) { ul.appendChild(li); });
+      sec.appendChild(h); sec.appendChild(ul); entry.appendChild(sec);
+      groups.push({ sec: sec, ul: ul, n: n });
+    });
+    list.hidden = true;
+  }
+  function setView(v) {
+    var entry = document.querySelector(".entry"); if (!entry) return;
+    if (!list) { list = entry.querySelector("ul"); order = items(); }
+    view = v;
+    vbox.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.view === v); });
+    if (v === "cat" && !groups) build();
+    else if (v !== "cat" && groups) {  // 元の新しい順に戻す
+      order.forEach(function (li) { list.appendChild(li); });
+      groups.forEach(function (g) { g.sec.remove(); });
+      groups = null; list.hidden = false;
+    }
+    counts(); setUrl();
+  }
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest(".dchip"); if (!b) return;
+    apply(b.classList.contains("on") && b.dataset.tag ? "" : b.dataset.tag);
+  });
+  vbox.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setView(b.dataset.view); });
+  // 主なトピックのリンクで、絞り込みで隠れた記事へ飛ぶときは解除
+  document.querySelectorAll('.topics a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () { var li = document.getElementById(a.getAttribute("href").slice(1)); if (li && li.hidden) apply(""); });
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    var q = new URL(location.href).searchParams, t = q.get("t");
+    if (q.get("view") === "cat") setView("cat");
+    if (t && box.querySelector('.dchip[data-tag="' + CSS.escape(t) + '"]')) apply(t);
+  });
+})();
+</script>
 
 
 
 
 <div class="entry">
   <ul>
+  
+    <li id="a-dd927328" data-tags="イベント|暮らし">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
+      <a href="https://www.ookunitamajinja.or.jp/wp/info/132.html" rel="noopener">新成人 特別参拝について｜厄除け・厄払いは大國魂神社（東京・府中）</a>
+      
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>大國魂神社が成人の日に実施する、新成人を対象とした特別参拝に関するお知らせです。1月11日（月・祝）に境内で午前と午後の計2回行われ、対象者は初穂料無料で参拝できます。</span>
+      
+      <div class="src"><span>掲載 16:18</span><span class="fn"><a href="https://x.com/Class_Alias/status/2134537908917092407" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 15:34</span></div>
+    </li>
+  
+    <li id="a-3a91928a" data-tags="子育て・教育|行政・まちづくり">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
+      <a href="https://x.com/i/status/2134071193166905770" rel="nofollow noopener">MoJyaMoJya_Daddy（@goo_taro）のXポスト</a>
+      
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>MoJyaMoJya_Daddyが2026年5月の都内公立小学校の外国人児童比率を地図で示した投稿。</span>
+      
+      <div class="src"><span>掲載 16:18</span><span class="fn"><a href="https://x.com/Class_Alias/status/2134548676748136832" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 16:17</span></div>
+    </li>
   
     <li id="a-f322a4e2" data-tags="行政・まちづくり|子育て・教育">
       <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a></div>
