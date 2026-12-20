@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-20 10:17">
+<meta name="generated-at" content="2026-12-20 10:33">
 
 <title>府中市の話題（2026年11月30日）─ fuchu-one</title>
 <meta property="og:title" content="府中市の話題（2026年11月30日・8件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://fuchu-one.com/2026-11-30.png?v=202612201017">
+<meta property="og:image" content="https://fuchu-one.com/2026-11-30.png?v=202612201033">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -395,6 +395,70 @@
 <p class="analytics-note">アクセス解析に Cloudflare Web Analytics を使用しています（Cookie は使いません）。</p>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6627e793485f401ebdc89c957cb2bb74"}'></script>
 
+  
+<div id="a2hs" class="a2hs" hidden role="region" aria-label="ホーム画面に追加">
+  <div class="a2-row">
+    <img src="icon-192.png" alt="" width="34" height="34">
+    <p class="a2-t"><b>fuchu-one</b>をホーム画面に追加すると、アプリのようにすぐ開けます</p>
+    <button type="button" class="a2-go" id="a2hsGo">追加</button>
+    <button type="button" class="a2-x" id="a2hsX" aria-label="閉じる">×</button>
+  </div>
+  <ol class="a2-how" id="a2hsHow" hidden></ol>
+</div>
+<style>
+  .a2hs { position: fixed; left: 8px; right: 8px; bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 8px); z-index: 19;
+          background: var(--card); border: 1px solid #bfe3d0; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.14); padding: 8px 8px 8px 10px; }
+  .a2-row { display: flex; align-items: center; gap: 8px; }
+  .a2-row img { flex: none; border-radius: 8px; }
+  .a2-t { flex: 1; min-width: 0; margin: 0; font-size: .8rem; line-height: 1.45; }
+  .a2-go { flex: none; font: inherit; font-size: .82rem; font-weight: 700; color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: .35rem .9rem; cursor: pointer; }
+  .a2-x { flex: none; font: inherit; font-size: 1.1rem; line-height: 1; color: var(--mute); background: none; border: 0; padding: .3rem .35rem; cursor: pointer; }
+  .a2-how { margin: 8px 2px 2px; padding-left: 1.4rem; font-size: .8rem; line-height: 1.6; }
+  .a2-how li { margin: .15rem 0; }
+  .a2-how .ic { display: inline-block; vertical-align: -3px; width: 16px; height: 16px; color: #1a73e8; }
+  body.a2on { padding-bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 76px); }  /* 帯でページの最後が隠れないように */
+  @media (min-width: 760px) { .a2hs { display: none !important; } }
+</style>
+<script>
+(function () {
+  var box = document.getElementById("a2hs"); if (!box) return;
+  var ls; try { ls = window.localStorage; ls.getItem("x"); } catch (_) { return; }
+  var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
+  if (standalone || window.innerWidth >= 760) return;
+  // 訪問の回数（同じタブで続けて見たページは1回と数える）
+  var visits = +ls.getItem("a2hs_v") || 0;
+  try { if (!sessionStorage.getItem("a2hs_s")) { sessionStorage.setItem("a2hs_s", "1"); visits += 1; ls.setItem("a2hs_v", visits); } } catch (_) {}
+  var closed = +ls.getItem("a2hs_x") || 0;
+  if (visits < 2 || Date.now() - closed < 30 * 864e5) return;
+  var ua = navigator.userAgent, how = document.getElementById("a2hsHow"), go = document.getElementById("a2hsGo");
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var inApp = /Line\/|Instagram|FBAN|FBAV|FB_IAB|MicroMessenger/.test(ua);
+  var share = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>';
+  function show(on) { box.hidden = !on; document.body.classList.toggle("a2on", on); }
+  function close() { show(false); ls.setItem("a2hs_x", Date.now()); }
+  document.getElementById("a2hsX").addEventListener("click", close);
+  if (ios) {
+    go.textContent = "やり方";
+    how.innerHTML = inApp
+      ? "<li>右上（または右下）のメニューから「Safari で開く」を選ぶ</li><li>Safari の共有ボタン " + share + " を押す（見当たらなければ「…」の中）</li><li>「ホーム画面に追加」を選ぶ</li>"
+      : "<li>画面の下（iPad は上）の共有ボタン " + share + " を押す（見当たらなければ「…」の中）</li><li>「ホーム画面に追加」を選ぶ（なければ下へスクロール）</li><li>右上の「追加」を押す</li>";
+    go.addEventListener("click", function () { how.hidden = !how.hidden; go.textContent = how.hidden ? "やり方" : "閉じる"; });
+    show(true);
+    return;
+  }
+  // Android の Chrome など：追加できるときだけブラウザが知らせてくる
+  var ev = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); ev = e; show(true);
+  });
+  go.addEventListener("click", function () {
+    if (!ev) return;
+    ev.prompt();
+    ev.userChoice.then(function (c) { if (c && c.outcome === "accepted") show(false); else close(); ev = null; });
+  });
+  window.addEventListener("appinstalled", function () { show(false); ls.setItem("a2hs_x", Date.now() + 3650 * 864e5); });
+})();
+</script>
   <script>
   // 日別ページの記事のタイトル（元の記事へのリンク）が押されたら、記事のアンカーと日付だけを送る（lib/monthly.py の「よく見られた話題」）
   document.addEventListener("click", function (e) {
