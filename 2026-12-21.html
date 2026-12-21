@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-21 16:18">
+<meta name="generated-at" content="2026-12-21 16:53">
 
 <title>府中市の話題（2026年12月21日）─ fuchu-one</title>
-<meta property="og:title" content="府中市の話題（2026年12月21日・3件）">
+<meta property="og:title" content="府中市の話題（2026年12月21日・6件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://fuchu-one.com/2026-12-21.png?v=202612211618">
+<meta property="og:image" content="https://fuchu-one.com/2026-12-21.png?v=202612211653">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -196,20 +196,102 @@
 <a class="back" href="digest.html">← 話題の一覧</a>
 <h1>府中市の話題（2026年12月21日）</h1>
 
-<p class="status live"><strong>2026-12-21 16:18 時点（集計中）</strong>：この日の投稿は次回以降の更新で追加されることがあります。</p>
+<p class="status live"><strong>2026-12-21 16:53 時点（集計中）</strong>：この日の投稿は次回以降の更新で追加されることがあります。</p>
 
-<p class="lead">Xアカウントふちゅニャンの投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた記事の元URLです（3件）。説明文はAIによる要約のため誤りを含むことがあります。内容は各リンク先の原文でご確認ください。</p>
+<p class="lead">Xアカウントふちゅニャンの投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた記事の元URLです（6件）。説明文はAIによる要約のため誤りを含むことがあります。内容は各リンク先の原文でご確認ください。</p>
 
 
 <section class="topics">
   <h2>この日の主なトピック <span class="ai">AI要約</span></h2>
   <ul>
   <li><span class="tchip" style="color:#475569;background:#4755691a;border:1px solid #47556940" title="行政・まちづくり">行政</span><a href="#a-5be47385">府中市役所新庁舎が1月4日開庁へ</a></li>
+  <li><span class="tchip" style="color:#059669;background:#0596691a;border:1px solid #05966940" title="マネー">マネー</span><a href="#a-f477fbea">中古マンション坪単価で府中が調布上回る</a></li>
   <li><span class="tchip" style="color:#2563eb;background:#2563eb1a;border:1px solid #2563eb40" title="子育て・教育">子育て</span><a href="#a-0d538b45">府中市が入学資金を最大52万円無利子貸付</a></li>
-  <li><span class="tchip" style="color:#475569;background:#4755691a;border:1px solid #47556940" title="行政・まちづくり">行政</span><a href="#a-c2227cf4">府中市新庁舎おもやの紹介動画が公開</a></li>
   </ul>
 </section>
 
+
+<div class="dayview" id="dayview">並び <span class="seg"><button type="button" class="on" data-view="">新しい順</button><button type="button" data-view="cat">カテゴリ別</button></span></div>
+<div class="dayfilter" id="dayfilter">
+  <button type="button" class="dchip on" data-tag="">すべて <small>6</small></button>
+  <button type="button" class="dchip" data-tag="開店" data-color="#db2777"><span class="dot" style="background:#db2777"></span>開店 <small>1</small></button><button type="button" class="dchip" data-tag="イベント" data-color="#dc2626"><span class="dot" style="background:#dc2626"></span>イベント <small>1</small></button><button type="button" class="dchip" data-tag="暮らし" data-color="#a16207"><span class="dot" style="background:#a16207"></span>暮らし <small>2</small></button><button type="button" class="dchip" data-tag="マネー" data-color="#059669"><span class="dot" style="background:#059669"></span>マネー <small>2</small></button><button type="button" class="dchip" data-tag="行政・まちづくり" data-color="#475569"><span class="dot" style="background:#475569"></span>行政・まちづくり <small>4</small></button><button type="button" class="dchip" data-tag="子育て・教育" data-color="#2563eb"><span class="dot" style="background:#2563eb"></span>子育て・教育 <small>3</small></button>
+</div>
+<script>
+// その日の記事をタグで絞り込む（2026-12-17 ユーザー指定）。もう一度押す・「すべて」で解除。?t=タグ で開ける
+// 並びの切り替え（2026-12-20 ユーザー指定）：カテゴリ別＝記事の最初のタグごとの見出しの下にまとめる（タグの順は config.TAGS。タグなしは「その他」）。?view=cat で開ける
+(function () {
+  var box = document.getElementById("dayfilter"), vbox = document.getElementById("dayview");
+  var cur = "", view = "", list = null, order = [], groups = null;
+  function items() { return Array.prototype.slice.call(document.querySelectorAll(".mainentry li[data-tags]")); }
+  function setUrl() {
+    var u = new URL(location.href);
+    if (cur) u.searchParams.set("t", cur); else u.searchParams.delete("t");
+    if (view) u.searchParams.set("view", view); else u.searchParams.delete("view");
+    history.replaceState(null, "", u);
+  }
+  function counts() {
+    if (!groups) return;
+    groups.forEach(function (g) {
+      var n = g.ul.querySelectorAll("li:not([hidden])").length;
+      g.sec.hidden = n === 0; g.n.textContent = n;
+    });
+  }
+  function apply(tag) {
+    cur = tag;
+    box.querySelectorAll(".dchip").forEach(function (b) { b.classList.toggle("on", b.dataset.tag === tag); });
+    items().forEach(function (li) { li.hidden = !!tag && li.dataset.tags.split("|").indexOf(tag) < 0; });
+    counts(); setUrl();
+  }
+  function build() {  // カテゴリ別の枠を作って記事を移す（複製しない＝アンカーはそのまま）
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
+    var map = {}, keys = [];
+    box.querySelectorAll(".dchip[data-tag]").forEach(function (b) { if (b.dataset.tag) keys.push(b.dataset.tag); map[b.dataset.tag] = b.dataset.color; });
+    keys.push("その他");
+    var by = {};
+    order.forEach(function (li) { var k = li.dataset.tags.split("|")[0] || "その他"; if (keys.indexOf(k) < 0) k = "その他"; (by[k] = by[k] || []).push(li); });
+    groups = [];
+    keys.forEach(function (k) {
+      if (!by[k]) return;
+      var sec = document.createElement("section"); sec.className = "dgroup";
+      var h = document.createElement("h3"), dot = document.createElement("span"), n = document.createElement("small");
+      dot.className = "dot"; dot.style.background = map[k] || "#9ca3af";
+      h.appendChild(dot); h.appendChild(document.createTextNode(k)); h.appendChild(n);
+      var ul = document.createElement("ul");
+      by[k].forEach(function (li) { ul.appendChild(li); });
+      sec.appendChild(h); sec.appendChild(ul); entry.appendChild(sec);
+      groups.push({ sec: sec, ul: ul, n: n });
+    });
+    list.hidden = true;
+  }
+  function setView(v) {
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
+    if (!list) { list = entry.querySelector("ul"); order = items(); }
+    view = v;
+    vbox.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.view === v); });
+    if (v === "cat" && !groups) build();
+    else if (v !== "cat" && groups) {  // 元の新しい順に戻す
+      order.forEach(function (li) { list.appendChild(li); });
+      groups.forEach(function (g) { g.sec.remove(); });
+      groups = null; list.hidden = false;
+    }
+    counts(); setUrl();
+  }
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest(".dchip"); if (!b) return;
+    apply(b.classList.contains("on") && b.dataset.tag ? "" : b.dataset.tag);
+  });
+  vbox.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setView(b.dataset.view); });
+  // 主なトピックのリンクで、絞り込みで隠れた記事へ飛ぶときは解除
+  document.querySelectorAll('.topics a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () { var li = document.getElementById(a.getAttribute("href").slice(1)); if (li && li.hidden) apply(""); });
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    var q = new URL(location.href).searchParams, t = q.get("t");
+    if (q.get("view") === "cat") setView("cat");
+    if (t && box.querySelector('.dchip[data-tag="' + CSS.escape(t) + '"]')) apply(t);
+  });
+})();
+</script>
 
 <a class="racelink" href="g1-2026-12-27.html">🏇 12/27は2026年有馬記念 ライブビューイング（G1）─ 競馬場に行く日の府中 ›</a>
 
@@ -217,6 +299,45 @@
 
 <div class="entry mainentry">
   <ul>
+  
+
+    <li id="a-a78b8c83" data-tags="イベント|子育て・教育">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a></div>
+      <a href="https://prtimes.com/main/html/rd/p/000000059.000162518.html" rel="noopener">『トマス・ヴェンツロヴァ自選詩集』刊行記念ブックトークイベント「言葉を旅する」開催―リトアニアを代表する詩人の魅力と思索をたどる―</a>
+      <span class="tag"><a href="https://x.com/PRTIMES_LIFE/status/2134879553571238160" rel="noopener">発信元のXポスト</a></span>
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>トマス・ヴェンツロヴァ自選詩集の刊行を記念したトークイベントの開催を知らせるページです。2027年1月20日に東京外国語大学附属図書館で行われ、一般を対象に無料で公開されます。</span>
+      
+      <div class="src"><span>掲載 16:53</span><span>PR TIMES「府中市」</span></div>
+    </li>
+  
+
+    <li id="a-f477fbea" data-tags="マネー|暮らし">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%83%9E%E3%83%8D%E3%83%BC"><span class="dot" style="background:#059669"></span>マネー</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
+      <a href="https://www.youtube.com/watch?v=O9xIRZnJr00" rel="noopener">【調布vs府中】マンションはどっちが高い？成約507件、築年数で分けたら逆転（イエノミカタ【多摩の街と不動産】）の YouTube 動画</a>
+      
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>イエノミカタ【多摩の街と不動産】が2026-12-20に公開した、調布と府中の中古マンション比較動画です。取引された中古物件507件のデータをもとに、築年数ごとの坪単価中央値などを分析しています。</span>
+      
+      <div class="src"><span>掲載 16:53</span><span>Youtube「府中市」</span></div>
+    </li>
+  
+
+    <li id="a-feb29116" data-tags="行政・まちづくり">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
+      <a href="https://www.city.fuchu.tokyo.jp/gyosei/shincyosha/keii_torikumi/kouhoushinchousyatokubetugou.html" rel="noopener">広報ふちゅう「新庁舎特別号」</a>
+      
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>府中市が新庁舎の整備に合わせて発行した広報ふちゅう「新庁舎特別号」の案内です。施設の特徴や歩みを紹介しており、第8号は12月21日から12月26日に全戸配布されます。</span>
+      
+      <div class="src"><span>掲載 16:53</span><span>府中市 新着情報</span></div>
+    </li>
   
 
     <li id="a-5be47385" data-tags="行政・まちづくり|開店|子育て・教育">
