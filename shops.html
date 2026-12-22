@@ -3,9 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-22 22:59">
-<title>開店・閉店マップ ─ fuchu-one</title>
-<meta name="description" content="東京都府中市で開店・閉店したお店を地図で。元の記事へのリンクつき。">
+<meta name="generated-at" content="2026-12-23 00:13">
+
+<title>府中市の開店・閉店情報 2026年12月｜新店オープン・閉店マップ ─ fuchu-one</title>
+<meta name="description" content="東京都府中市で新しくオープンするお店・閉店するお店の情報を、地図と日付順の一覧で。新店の開店日・閉店日と場所が分かり、元の記事へのリンクつき。毎日更新。">
+<link rel="canonical" href="https://fuchu-one.com/shops.html">
+<meta property="og:url" content="https://fuchu-one.com/shops.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="府中市の開店・閉店情報｜新店オープン・閉店マップ">
+<meta property="og:description" content="東京都府中市で新しくオープンするお店・閉店するお店を、地図と日付順の一覧で。">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 
 
@@ -189,7 +196,7 @@
   .shopnav a[aria-current] { background: var(--accent); color: #fff; }
   .shopnav a[aria-current] b { font-weight: 700; }
 </style>
-<h1 class="pagetitle" style="font-size:1.15rem;margin:.6rem 0 .2rem">開店・閉店マップ</h1>
+<h1 class="pagetitle" style="font-size:1.15rem;margin:.6rem 0 .2rem">府中市の開店・閉店マップ</h1>
 <div class="filters">
   <div class="chips">
     <button type="button" class="chip open" data-k="開店" aria-pressed="true"><span class="dot" style="background:#15803d"></span>開店<span class="n" id="n-open"></span></button>
@@ -436,7 +443,7 @@ function addMapTools(map, headId) {
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var COLORS = { "開店": "#15803d", "閉店": "#b91c1c" };
-  var today = "2026-12-22";
+  var today = "2026-12-23";
   var all = [], markers = [], map = null, first = true;
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function md(d) { return d ? (+d.slice(5, 7)) + "/" + (+d.slice(8, 10)) : ""; }
