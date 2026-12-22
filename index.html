@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="generated-at" content="2026-12-22 13:44">
+<meta name="generated-at" content="2026-12-22 14:35">
 <title>fuchu-one｜府中市のイベント・開店閉店・ふちゅPay・地域ニュース</title>
 <meta name="description" content="東京都府中市のイベントカレンダー、開店・閉店マップ、ふちゅPayが使えるお店の地図、毎日の地域ニュースをひとつにまとめた市民向けの情報サイトです。今週末のおでかけ先探しにも。">
 <link rel="canonical" href="https://fuchu-one.com/">
@@ -211,7 +211,7 @@
 <div id="home">
 
 <p class="splabel">✨ 期間限定の特集</p>
-<a class="spband" href="special-nenmatsu-2026.html"><span class="tx">🎍 特集：年末年始のスーパーの営業（2026〜2027）</span><span class="swhen">12/29から</span><span aria-hidden="true">›</span></a><a class="spband" href="special-fuchupay-20-2026.html"><span class="tx">💰 特集：ふちゅPay 20%還元（2026〜27年）の違いと注意点</span><span class="swhen">Ⓐ 1/8まで</span><span aria-hidden="true">›</span></a>
+<a class="spband" href="special-nenmatsu-2026.html"><span class="tx">🎍 特集：年末年始のスーパーの営業・ごみ収集（2026〜2027）</span><span class="swhen">12/29から</span><span aria-hidden="true">›</span></a><a class="spband" href="special-fuchupay-20-2026.html"><span class="tx">💰 特集：ふちゅPay 20%還元（2026〜27年）の違いと注意点</span><span class="swhen">Ⓐ 1/8まで</span><span aria-hidden="true">›</span></a>
 <h2 class="sec">府中市の最新の話題 <a href="digest.html">一覧へ →</a></h2>
 <div class="card">
 
@@ -372,7 +372,7 @@
 <h2 class="sec">fuchu-oneでできること</h2>
 <div class="feats">
   <section><h3><span class="gi">✨</span>期間限定の特集</h3><div class="fg">
-    <a href="special-nenmatsu-2026.html"><span class="fi">🎍</span><b>府中市のスーパー 年末年始の営業時間</b><small>12/29〜1/4の営業・休み</small></a><a href="special-fuchupay-20-2026.html"><span class="fi">💰</span><b>ふちゅPay 20%還元キャンペーンまとめ</b><small>2026年12月〜2027年2月</small></a>
+    <a href="special-nenmatsu-2026.html"><span class="fi">🎍</span><b>府中市のスーパー 年末年始の営業時間とごみ収集</b><small>12/29〜1/4の営業・休み</small></a><a href="special-fuchupay-20-2026.html"><span class="fi">💰</span><b>ふちゅPay 20%還元キャンペーンまとめ</b><small>2026年12月〜2027年2月</small></a>
   </div></section>
   <section><h3><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>イベント</h3><div class="fg">
     <a href="calendar.html"><span class="fi">📅</span><b>府中市のイベントカレンダー</b><small>種類・キーワードで探す。スマホのカレンダーに登録も</small></a>
@@ -544,7 +544,7 @@
 
   // 記事（search.json）とイベント（events.json）をまとめて探す
   var q = document.getElementById("q"), res = document.getElementById("res"), home = document.getElementById("home");
-  var version = "2026-12-22 13:44", articles = null, events = null, loading = null, timer = null;
+  var version = "2026-12-22 14:35", articles = null, events = null, loading = null, timer = null;
   function norm(s) { return (s || "").normalize("NFKC").toLowerCase(); }
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : "#"; }
