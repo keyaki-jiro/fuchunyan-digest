@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-23 07:17">
+<meta name="generated-at" content="2026-12-23 08:07">
 
 <title>ふちゅPay（ふちゅペイ）加盟店一覧・地図 2026年12月（626店）｜府中市の使えるお店 ─ fuchu-one</title>
 <meta name="description" content="東京都府中市の地域通貨「ふちゅPay（ふちゅペイ）」の加盟店一覧。使えるお店626店を、地図・ジャンル（飲食店・スーパー・コンビニなど）・町名・キーワードで探せます。現在地から近い順、新しく加わったお店も。毎日更新（非公式）。">
@@ -155,6 +155,10 @@
   .clu { width: 36px; height: 36px; border-radius: 50%; background: rgba(6,95,70,.85); color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; border: 3px solid rgba(255,255,255,.85); box-shadow: 0 1px 5px rgba(0,0,0,.3); }
   .clu.m { width: 42px; height: 42px; } .clu.l { width: 50px; height: 50px; font-size: 14px; }
   .list { margin-top: 10px; }
+  .allbtns { display: flex; gap: 8px; margin-top: 8px; }
+  .allbtns a { flex: 1; text-align: center; font-size: .88rem; font-weight: 700; line-height: 1.4; padding: 9px 6px; border-radius: 10px; border: 1px solid var(--accent);
+               color: var(--accent); background: var(--card); text-decoration: none; }
+  .allbtns a.main { background: var(--accent); color: #fff; }
   .item { display: flex; gap: 10px; padding: 9px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; cursor: pointer; align-items: flex-start; }
   .item .badge { flex: none; font-size: .72rem; font-weight: 700; color: #fff; border-radius: 6px; padding: 3px 6px; }
   .item .t { font-weight: 600; font-size: .92rem; line-height: 1.4; }
@@ -268,6 +272,8 @@
 </div>
 <div id="map" role="region" aria-label="地図"></div>
 <div class="listhead" id="listhead">一覧</div>
+
+<div class="allbtns"><a class="main" href="fuchupay-list.html">📋 全店をまとめて見る</a><a href="fuchupay-list.pdf?v=74723dec0239" target="_blank" rel="noopener">📄 PDF（印刷用）</a></div>
 <div class="list" id="list"></div>
 <section class="seo">
   <h2 class="th">ふちゅPay加盟店一覧（町名別）<button type="button" id="townsAll" aria-pressed="false">すべて開く</button></h2>
