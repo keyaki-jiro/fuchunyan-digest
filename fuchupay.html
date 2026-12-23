@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-23 08:07">
+<meta name="generated-at" content="2026-12-23 09:27">
 
 <title>ふちゅPay（ふちゅペイ）加盟店一覧・地図 2026年12月（626店）｜府中市の使えるお店 ─ fuchu-one</title>
 <meta name="description" content="東京都府中市の地域通貨「ふちゅPay（ふちゅペイ）」の加盟店一覧。使えるお店626店を、地図・ジャンル（飲食店・スーパー・コンビニなど）・町名・キーワードで探せます。現在地から近い順、新しく加わったお店も。毎日更新（非公式）。">
@@ -263,17 +263,17 @@
     <button type="button" class="chip" data-cat="暮らし" style="--c:#16a34a" aria-pressed="false"><span class="dot"></span>暮らし<span class="n"></span></button>
     <button type="button" class="chip" data-cat="泊まる" style="--c:#7c3aed" aria-pressed="false"><span class="dot"></span>泊まる<span class="n"></span></button>
     <button type="button" class="chip" data-cat="その他" style="--c:#6b7280" aria-pressed="false"><span class="dot"></span>その他<span class="n"></span></button>
-    <button type="button" class="chip" data-cat="分類なし" style="--c:#9ca3af" aria-pressed="false"><span class="dot"></span>分類なし<span class="n"></span></button>
     <button type="button" class="chip" id="onlyNew" style="--c:#b45309" aria-pressed="false">🆕 新しく加わった<span class="n"></span></button>
+    <button type="button" class="chip" id="onlyFu" style="--c:#c2410c" aria-pressed="false">🐥 フーちゃんポイント対象<span class="n"></span></button>
   </div>
   <div class="chips sub" id="subs" aria-label="細かいカテゴリ" hidden></div>
-  
+  <p class="funote" id="funote" hidden>🐥 <b>フーちゃんポイント対象</b>（1/9〜2/11）：府中市商店街連合会に加盟しているお店で、ふちゅコインで払うと20%のフーちゃんポイントが戻ります。公式アプリ「探す」の「フーちゃん対象店」（12/23時点）の305店。お支払いの前にアプリでもご確認ください。<a href="https://fuchupay.jp/news/news20261202" rel="noopener" target="_blank">公式のお知らせ</a></p>
   <div class="count"><span id="count"></span><label><input type="checkbox" id="inView"> 地図に見えている範囲だけ</label></div>
 </div>
 <div id="map" role="region" aria-label="地図"></div>
 <div class="listhead" id="listhead">一覧</div>
 
-<div class="allbtns"><a class="main" href="fuchupay-list.html">📋 全店をまとめて見る</a><a href="fuchupay-list.pdf?v=74723dec0239" target="_blank" rel="noopener">📄 PDF（印刷用）</a></div>
+<div class="allbtns"><a class="main" id="toList" href="fuchupay-list.html">📋 全店をまとめて見る</a><a href="fuchupay-list.pdf?v=027ef3cf6724" target="_blank" rel="noopener">📄 PDF（印刷用）</a></div>
 <div class="list" id="list"></div>
 <section class="seo">
   <h2 class="th">ふちゅPay加盟店一覧（町名別）<button type="button" id="townsAll" aria-pressed="false">すべて開く</button></h2>
@@ -543,11 +543,11 @@ function addMapTools(map, headId) {
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var COLORS = { "食べる": "#ea580c","買う": "#2563eb","暮らし": "#16a34a","泊まる": "#7c3aed","その他": "#6b7280","分類なし": "#9ca3af" };
+  var COLORS = { "食べる": "#ea580c","買う": "#2563eb","暮らし": "#16a34a","泊まる": "#7c3aed","その他": "#6b7280" };
   var today = "2026-12-23", NEW_DAYS = 180, PAGE = 60;
   var all = [], byId = {}, map, layer, shown = PAGE, filtered = [];
   var cats = new Set(), subs = new Set(), onlyNew = false, onlyFu = false;
-  var FU = "";
+  var FU = "\u30d5\u30fc\u3061\u3083\u3093\u30dd\u30a4\u30f3\u30c8\u5bfe\u8c61";
   var listRows = [];  // 今の一覧に出ているお店（もっと見るで隠れている分も）。詳細のページ送りに使う
   var here = null;  // 現在地（現在地ボタンで分かったら [緯度, 経度]）。距離と「近い順」に使う。送らない・保存しない
   function dist(x) { return here && x.lat ? map.distance(here, [x.lat, x.lng]) : null; }
@@ -593,7 +593,7 @@ function addMapTools(map, headId) {
       (x.url ? '<a class="btn" href="' + esc(x.url) + '" rel="noopener" target="_blank">お店のサイト</a>' : "") +
       (x.tel ? '<a class="btn sub" href="' + esc(telLink(x.tel)) + '">電話する</a>' : "") +
       (x.lat ? '<a class="btn sub" href="https://www.google.com/maps/search/?api=1&query=' + x.lat + "," + x.lng + '" rel="noopener" target="_blank">地図アプリで開く</a>' : "") +
-      "</div>" + '<p class="src">' + (x.src === "fu" ? "公式の地図の加盟店一覧には載っていないお店です。店名・住所・電話はフーちゃんポイントの参加店一覧（PDF）より、地図の場所は住所から調べたものです（非公式ページ）。" : "加盟店一覧に登録された情報です（非公式ページ）。") + "</p>";
+      "</div>" + '<p class="src">' + "加盟店一覧に登録された情報です（非公式ページ）。" + "</p>";
     if (back) $("back").addEventListener("click", function () { openGroup(back); });
     $("sheet").classList.toggle("paged", !!set);
     if (set) {
@@ -714,6 +714,7 @@ function addMapTools(map, headId) {
     if (subs.size) p.set("sub", Array.from(subs).join(","));
     if (onlyNew) p.set("new", "1");
     if (onlyFu) p.set("fu", "1");
+    $("toList").href = "fuchupay-list.html" + (onlyFu ? "?fu=1" : "");  // 対象のお店だけ見ていたら、全店一覧も対象だけで開く
     history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
   }
 
