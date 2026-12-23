@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-23 09:27">
+<meta name="generated-at" content="2026-12-23 09:53">
 
 <title>ふちゅPay（ふちゅペイ）加盟店一覧・地図 2026年12月（626店）｜府中市の使えるお店 ─ fuchu-one</title>
 <meta name="description" content="東京都府中市の地域通貨「ふちゅPay（ふちゅペイ）」の加盟店一覧。使えるお店626店を、地図・ジャンル（飲食店・スーパー・コンビニなど）・町名・キーワードで探せます。現在地から近い順、新しく加わったお店も。毎日更新（非公式）。">
@@ -165,7 +165,18 @@
   .item .s { font-size: .78rem; color: var(--mute); margin-top: 2px; }
   .new { font-size: .68rem; font-weight: 700; color: #b45309; border: 1px solid #f59e0b; border-radius: 4px; padding: 0 4px; margin-left: 4px; vertical-align: 1px; }
   .fu { font-size: .68rem; font-weight: 700; color: #c2410c; background: #fff7ed; border: 1px solid #fdba74; border-radius: 4px; padding: 0 4px; margin-left: 4px; vertical-align: 1px; white-space: nowrap; }
-  .funote { font-size: .8rem; background: #fff7ed; border: 1px solid #fed7aa; color: #7c2d12; border-radius: 10px; padding: 6px 10px; margin: 6px 0 0; line-height: 1.6; }
+  .funote { font-size: .8rem; background: #fff7ed; border: 1px solid #fed7aa; color: #7c2d12; border-radius: 10px; padding: 4px 10px; margin: 6px 0 0; line-height: 1.6; }
+  .funote summary { display: flex; gap: 8px; cursor: pointer; list-style: none; }
+  .funote summary::-webkit-details-marker { display: none; }
+  .funote summary::after { content: "くわしく ▾"; margin-left: auto; flex: none; text-decoration: underline; }
+  .funote[open] summary::after { content: "閉じる ▴"; }
+  .funote p { margin: 2px 0 4px; }
+  .seg { display: flex; gap: 3px; margin-top: 6px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  .seg button { flex: 1 1 auto; border: 0; border-radius: 8px; background: none; color: var(--mute); font: inherit; font-size: .88rem; font-weight: 700; line-height: 1.4; padding: 7px 4px; white-space: nowrap; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .seg #onlyFu[aria-pressed="true"] { background: #c2410c; }
+  .seg .n { font-size: .75rem; font-weight: 400; }
+  @media (max-width: 359px) { .seg button { font-size: .78rem; } }
   .km { color: #1a73e8; font-weight: 700; }
   .more { display: block; width: 100%; padding: 9px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: inherit; font-family: inherit; font-size: .88rem; cursor: pointer; }
   #sheet { position: fixed; left: 0; right: 0; bottom: 0; max-width: 640px; margin: 0 auto; background: var(--card); border-radius: 14px 14px 0 0; box-shadow: 0 -6px 24px rgba(0,0,0,.18);
@@ -257,6 +268,11 @@
       <option value="near" disabled>近い順（現在地ボタンで）</option>
     </select>
   </div>
+  
+  <div class="seg" id="fuseg" role="group" aria-label="フーちゃんポイント対象での切り替え">
+    <button type="button" id="fuAll" aria-pressed="true">すべて <span class="n"></span></button>
+    <button type="button" id="onlyFu" aria-pressed="false">🐥 フーちゃん対象 <span class="n"></span></button>
+  </div>
   <div class="chips" id="cats" aria-label="カテゴリ">
     <button type="button" class="chip" data-cat="食べる" style="--c:#ea580c" aria-pressed="false"><span class="dot"></span>食べる<span class="n"></span></button>
     <button type="button" class="chip" data-cat="買う" style="--c:#2563eb" aria-pressed="false"><span class="dot"></span>買う<span class="n"></span></button>
@@ -264,10 +280,10 @@
     <button type="button" class="chip" data-cat="泊まる" style="--c:#7c3aed" aria-pressed="false"><span class="dot"></span>泊まる<span class="n"></span></button>
     <button type="button" class="chip" data-cat="その他" style="--c:#6b7280" aria-pressed="false"><span class="dot"></span>その他<span class="n"></span></button>
     <button type="button" class="chip" id="onlyNew" style="--c:#b45309" aria-pressed="false">🆕 新しく加わった<span class="n"></span></button>
-    <button type="button" class="chip" id="onlyFu" style="--c:#c2410c" aria-pressed="false">🐥 フーちゃんポイント対象<span class="n"></span></button>
   </div>
   <div class="chips sub" id="subs" aria-label="細かいカテゴリ" hidden></div>
-  <p class="funote" id="funote" hidden>🐥 <b>フーちゃんポイント対象</b>（1/9〜2/11）：府中市商店街連合会に加盟しているお店で、ふちゅコインで払うと20%のフーちゃんポイントが戻ります。公式アプリ「探す」の「フーちゃん対象店」（12/23時点）の305店。お支払いの前にアプリでもご確認ください。<a href="https://fuchupay.jp/news/news20261202" rel="noopener" target="_blank">公式のお知らせ</a></p>
+  <details class="funote" id="funote" hidden><summary><span>1/9〜2/11・コイン払いで<b>20%還元</b></span></summary>
+    <p>🐥 <b>フーちゃんポイント対象</b>：府中市商店街連合会に加盟しているお店で、ふちゅコインで払うと20%のフーちゃんポイントが戻ります。公式アプリ「探す」の「フーちゃん対象店」（12/23時点）の305店。お支払いの前にアプリでもご確認ください。<a href="https://fuchupay.jp/news/news20261202" rel="noopener" target="_blank">公式のお知らせ</a></p></details>
   <div class="count"><span id="count"></span><label><input type="checkbox" id="inView"> 地図に見えている範囲だけ</label></div>
 </div>
 <div id="map" role="region" aria-label="地図"></div>
@@ -640,6 +656,8 @@ function addMapTools(map, headId) {
     return rows.slice().sort(k === "name" ? function (a, b) { return col.compare(a.name, b.name); }
       : function (a, b) { return col.compare(a.town || "ん", b.town || "ん") || col.compare(a.name, b.name); });
   }
+  function inCats(x) { return (!cats.size || cats.has(x.cat)) && (!subs.size || subs.has(x.cat + "/" + x.sub)); }
+  function syncFu() { if ($("fuseg")) { $("onlyFu").setAttribute("aria-pressed", onlyFu); $("fuAll").setAttribute("aria-pressed", !onlyFu); } }
   function renderChips(ts) {
     // 件数は、ほかの絞り込み（キーワード・新しく加わった）をかけたときの数
     var base = all.filter(function (x) { return hitQ(x, ts) && (!onlyNew || isNew(x)) && (!onlyFu || x.fu); });
@@ -649,7 +667,11 @@ function addMapTools(map, headId) {
       b.hidden = !n && !cats.has(b.dataset.cat);
     });
     $("onlyNew").querySelector(".n").textContent = all.filter(function (x) { return hitQ(x, ts) && isNew(x) && (!onlyFu || x.fu); }).length;
-    if ($("onlyFu")) $("onlyFu").querySelector(".n").textContent = all.filter(function (x) { return hitQ(x, ts) && x.fu && (!onlyNew || isNew(x)); }).length;
+    if ($("fuseg")) {  // 切り替えの店の数：押したときに出る数（分類の絞り込みもかけて）
+      var ff = all.filter(function (x) { return hitQ(x, ts) && (!onlyNew || isNew(x)) && inCats(x); });
+      $("fuAll").querySelector(".n").textContent = ff.length + "店";
+      $("onlyFu").querySelector(".n").textContent = ff.filter(function (x) { return x.fu; }).length + "店";
+    }
     if (!cats.size) { $("subs").hidden = true; $("subs").innerHTML = ""; return; }
     var cnt = {};
     base.forEach(function (x) { if (cats.has(x.cat)) { var k = x.cat + "/" + x.sub; cnt[k] = (cnt[k] || 0) + 1; } });
@@ -665,7 +687,7 @@ function addMapTools(map, headId) {
     var ts = terms();
     renderChips(ts);
     filtered = sorted(all.filter(function (x) {
-      return (!cats.size || cats.has(x.cat)) && (!subs.size || subs.has(x.cat + "/" + x.sub)) && (!onlyNew || isNew(x)) && (!onlyFu || x.fu) && hitQ(x, ts);
+      return inCats(x) && (!onlyNew || isNew(x)) && (!onlyFu || x.fu) && hitQ(x, ts);
     }));
     if ($("funote")) $("funote").hidden = !onlyFu;
     // 同じ場所（緯度・経度が同じ）のお店は1つのピンに
@@ -727,13 +749,16 @@ function addMapTools(map, headId) {
   $("cats").addEventListener("click", function (e) {
     var b = e.target.closest(".chip"); if (!b) return;
     if (b.id === "onlyNew") onlyNew = !onlyNew;
-    else if (b.id === "onlyFu") onlyFu = !onlyFu;
     else if (cats.has(b.dataset.cat)) {
       cats.delete(b.dataset.cat);
       subs.forEach(function (k) { if (k.split("/")[0] === b.dataset.cat) subs.delete(k); });
     } else cats.add(b.dataset.cat);
-    b.setAttribute("aria-pressed", b.id === "onlyNew" ? onlyNew : b.id === "onlyFu" ? onlyFu : cats.has(b.dataset.cat));
+    b.setAttribute("aria-pressed", b.id === "onlyNew" ? onlyNew : cats.has(b.dataset.cat));
     apply(true);
+  });
+  if ($("fuseg")) $("fuseg").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b || onlyFu === (b.id === "onlyFu")) return;
+    onlyFu = !onlyFu; syncFu(); apply(true);
   });
   $("subs").addEventListener("click", function (e) {
     var b = e.target.closest(".chip"); if (!b) return;
@@ -780,10 +805,11 @@ function addMapTools(map, headId) {
     (p.get("sub") || "").split(",").filter(Boolean).forEach(function (s) { if (cats.has(s.split("/")[0])) subs.add(s); });
     onlyNew = p.get("new") === "1";
     onlyFu = p.get("fu") === "1" && !!$("onlyFu");
-    if ($("onlyFu")) $("onlyFu").setAttribute("aria-pressed", onlyFu);
+    syncFu();
     document.querySelectorAll("#cats .chip[data-cat]").forEach(function (b) { b.setAttribute("aria-pressed", cats.has(b.dataset.cat)); });
     $("onlyNew").setAttribute("aria-pressed", onlyNew);
-    apply(p.get("q") || cats.size || onlyNew || onlyFu ? "force" : false);
+    // フーちゃん対象だけのときは、最初の地図のまま（全店に合わせると市の外まで引いてしまう。2026-12-23）
+    apply(p.get("q") || cats.size || onlyNew ? "force" : false);
     // 町名別の一覧：すべて開く／すべて閉じる（2026-12-20 ユーザー指定：全部を眺めたい）。1つずつ開け閉めしたら、ボタンの文字を合わせる
     var towns = document.querySelectorAll(".towns details"), allBtn = $("townsAll");
     function syncAll() { var open = Array.prototype.every.call(towns, function (d) { return d.open; }); allBtn.textContent = open ? "すべて閉じる" : "すべて開く"; allBtn.setAttribute("aria-pressed", open); }
