@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-23 16:18">
+<meta name="generated-at" content="2026-12-23 18:25">
 
 <title>府中市の話題（2026年12月23日）─ fuchu-one</title>
-<meta property="og:title" content="府中市の話題（2026年12月23日・3件）">
+<meta property="og:title" content="府中市の話題（2026年12月23日・6件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://fuchu-one.com/2026-12-23.png?v=202612231618">
+<meta property="og:image" content="https://fuchu-one.com/2026-12-23.png?v=202612231825">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -196,20 +196,102 @@
 <a class="back" href="digest.html">← 話題の一覧</a>
 <h1>府中市の話題（2026年12月23日）</h1>
 
-<p class="status live"><strong>2026-12-23 16:18 時点（集計中）</strong>：この日の投稿は次回以降の更新で追加されることがあります。</p>
+<p class="status live"><strong>2026-12-23 18:25 時点（集計中）</strong>：この日の投稿は次回以降の更新で追加されることがあります。</p>
 
-<p class="lead">Xアカウントふちゅニャンの投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた記事の元URLです（3件）。説明文はAIによる要約のため誤りを含むことがあります。内容は各リンク先の原文でご確認ください。</p>
+<p class="lead">Xアカウントふちゅニャンの投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた記事の元URLです（6件）。説明文はAIによる要約のため誤りを含むことがあります。内容は各リンク先の原文でご確認ください。</p>
 
 
 <section class="topics">
   <h2>この日の主なトピック <span class="ai">AI要約</span></h2>
   <ul>
   <li><span class="tchip" style="color:#dc2626;background:#dc26261a;border:1px solid #dc262640" title="イベント">イベント</span><a href="#a-bef3413f">ふるさと文庫が1月4日開館し記念行事</a></li>
-  <li><span class="tchip" style="color:#dc2626;background:#dc26261a;border:1px solid #dc262640" title="イベント">イベント</span><a href="#a-01b8e714">府中市で12月27日にフリマを開催予定</a></li>
-  <li><span class="tchip" style="color:#475569;background:#4755691a;border:1px solid #47556940" title="行政・まちづくり">行政</span><a href="#a-06800e6a">多摩都市モノレールの是政延伸は構想段階</a></li>
+  <li><span class="tchip" style="color:#a16207;background:#a162071a;border:1px solid #a1620740" title="暮らし">暮らし</span><a href="#a-5a81e381">府中くるるのタイトーでデカキンが動画撮影</a></li>
+  <li><span class="tchip" style="color:#a16207;background:#a162071a;border:1px solid #a1620740" title="暮らし">暮らし</span><a href="#a-f1101d85">府中市で京王線の走行映像をライブ配信</a></li>
   </ul>
 </section>
 
+
+<div class="dayview" id="dayview">並び <span class="seg"><button type="button" class="on" data-view="">新しい順</button><button type="button" data-view="cat">カテゴリ別</button></span></div>
+<div class="dayfilter" id="dayfilter">
+  <button type="button" class="dchip on" data-tag="">すべて <small>6</small></button>
+  <button type="button" class="dchip" data-tag="開店" data-color="#db2777"><span class="dot" style="background:#db2777"></span>開店 <small>1</small></button><button type="button" class="dchip" data-tag="イベント" data-color="#dc2626"><span class="dot" style="background:#dc2626"></span>イベント <small>2</small></button><button type="button" class="dchip" data-tag="暮らし" data-color="#a16207"><span class="dot" style="background:#a16207"></span>暮らし <small>5</small></button><button type="button" class="dchip" data-tag="行政・まちづくり" data-color="#475569"><span class="dot" style="background:#475569"></span>行政・まちづくり <small>1</small></button><button type="button" class="dchip" data-tag="子育て・教育" data-color="#2563eb"><span class="dot" style="background:#2563eb"></span>子育て・教育 <small>1</small></button>
+</div>
+<script>
+// その日の記事をタグで絞り込む（2026-12-17 ユーザー指定）。もう一度押す・「すべて」で解除。?t=タグ で開ける
+// 並びの切り替え（2026-12-20 ユーザー指定）：カテゴリ別＝記事の最初のタグごとの見出しの下にまとめる（タグの順は config.TAGS。タグなしは「その他」）。?view=cat で開ける
+(function () {
+  var box = document.getElementById("dayfilter"), vbox = document.getElementById("dayview");
+  var cur = "", view = "", list = null, order = [], groups = null;
+  function items() { return Array.prototype.slice.call(document.querySelectorAll(".mainentry li[data-tags]")); }
+  function setUrl() {
+    var u = new URL(location.href);
+    if (cur) u.searchParams.set("t", cur); else u.searchParams.delete("t");
+    if (view) u.searchParams.set("view", view); else u.searchParams.delete("view");
+    history.replaceState(null, "", u);
+  }
+  function counts() {
+    if (!groups) return;
+    groups.forEach(function (g) {
+      var n = g.ul.querySelectorAll("li:not([hidden])").length;
+      g.sec.hidden = n === 0; g.n.textContent = n;
+    });
+  }
+  function apply(tag) {
+    cur = tag;
+    box.querySelectorAll(".dchip").forEach(function (b) { b.classList.toggle("on", b.dataset.tag === tag); });
+    items().forEach(function (li) { li.hidden = !!tag && li.dataset.tags.split("|").indexOf(tag) < 0; });
+    counts(); setUrl();
+  }
+  function build() {  // カテゴリ別の枠を作って記事を移す（複製しない＝アンカーはそのまま）
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
+    var map = {}, keys = [];
+    box.querySelectorAll(".dchip[data-tag]").forEach(function (b) { if (b.dataset.tag) keys.push(b.dataset.tag); map[b.dataset.tag] = b.dataset.color; });
+    keys.push("その他");
+    var by = {};
+    order.forEach(function (li) { var k = li.dataset.tags.split("|")[0] || "その他"; if (keys.indexOf(k) < 0) k = "その他"; (by[k] = by[k] || []).push(li); });
+    groups = [];
+    keys.forEach(function (k) {
+      if (!by[k]) return;
+      var sec = document.createElement("section"); sec.className = "dgroup";
+      var h = document.createElement("h3"), dot = document.createElement("span"), n = document.createElement("small");
+      dot.className = "dot"; dot.style.background = map[k] || "#9ca3af";
+      h.appendChild(dot); h.appendChild(document.createTextNode(k)); h.appendChild(n);
+      var ul = document.createElement("ul");
+      by[k].forEach(function (li) { ul.appendChild(li); });
+      sec.appendChild(h); sec.appendChild(ul); entry.appendChild(sec);
+      groups.push({ sec: sec, ul: ul, n: n });
+    });
+    list.hidden = true;
+  }
+  function setView(v) {
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
+    if (!list) { list = entry.querySelector("ul"); order = items(); }
+    view = v;
+    vbox.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.view === v); });
+    if (v === "cat" && !groups) build();
+    else if (v !== "cat" && groups) {  // 元の新しい順に戻す
+      order.forEach(function (li) { list.appendChild(li); });
+      groups.forEach(function (g) { g.sec.remove(); });
+      groups = null; list.hidden = false;
+    }
+    counts(); setUrl();
+  }
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest(".dchip"); if (!b) return;
+    apply(b.classList.contains("on") && b.dataset.tag ? "" : b.dataset.tag);
+  });
+  vbox.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setView(b.dataset.view); });
+  // 主なトピックのリンクで、絞り込みで隠れた記事へ飛ぶときは解除
+  document.querySelectorAll('.topics a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () { var li = document.getElementById(a.getAttribute("href").slice(1)); if (li && li.hidden) apply(""); });
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    var q = new URL(location.href).searchParams, t = q.get("t");
+    if (q.get("view") === "cat") setView("cat");
+    if (t && box.querySelector('.dchip[data-tag="' + CSS.escape(t) + '"]')) apply(t);
+  });
+})();
+</script>
 
 <a class="racelink" href="g1-2026-12-27.html">🏇 12/27は2026年有馬記念 ライブビューイング（G1）─ 競馬場に行く日の府中 ›</a>
 
@@ -217,6 +299,45 @@
 
 <div class="entry mainentry">
   <ul>
+  
+
+    <li id="a-5a81e381" data-tags="暮らし">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
+      <a href="https://www.youtube.com/watch?v=0e4QFtPCHho&amp;feature=youtu.be" rel="noopener">【お金無制限!!】クレーンゲームでA〜Zの頭文字の景品を全部取るまで帰れません!!!（Dekakin デカキン）の YouTube 動画</a>
+      
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>Dekakin デカキンによるクレーンゲーム企画のYouTube動画です。2026-12-18に公開され、タイトーステーション 府中くるる店でAからZの景品獲得に挑んでいます。</span>
+      
+      <div class="src"><span>掲載 18:25</span><span class="fn"><a href="https://x.com/Class_Alias/status/2135642771293900992" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 16:44</span></div>
+    </li>
+  
+
+    <li id="a-f1101d85" data-tags="暮らし">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
+      <a href="https://www.youtube.com/watch?v=nUGcjP4ZaiE&amp;feature=youtu.be" rel="noopener">東京都府中市 京王電鉄京王線 府中駅周辺ライブカメラ（東京都府中市 京王電鉄京王線 府中駅周辺ライブカメラ）の YouTube 動画</a>
+      
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>京王電鉄京王線の府中駅周辺の風景を映すYouTubeのライブ配信動画です。2026-12-22に公開され、東京都府中市美好町から線路を走る電車の様子を中継しています。</span>
+      
+      <div class="src"><span>掲載 18:25</span><span class="fn"><a href="https://x.com/Class_Alias/status/2135649645795971366" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 17:12</span></div>
+    </li>
+  
+
+    <li id="a-58ae451f" data-tags="暮らし">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
+      <a href="https://chofu.keizai.biz/headline/5057" rel="noopener">府中市郷土の森博物館のロウバイ、例年より早く見頃か 「氷の花」も</a>
+      <span class="tag"><a href="https://x.com/chofukeizai/status/2135568393529180593" rel="noopener">発信元のXポスト</a></span>
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>府中市郷土の森博物館でロウバイの開花が進んでいることを伝えるニュース記事です。12月6日に咲き始め例年より早く見頃を迎える見込みで、朝には氷の花も園内で見られます。</span>
+      
+      <div class="src"><span>掲載 18:25</span></div>
+    </li>
   
 
     <li id="a-01b8e714" data-tags="イベント|暮らし">
