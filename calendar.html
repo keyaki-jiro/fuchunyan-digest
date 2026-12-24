@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="generated-at" content="2026-12-24 19:04">
+<meta name="generated-at" content="2026-12-24 20:21">
 <title>府中市のイベントカレンダー ─ fuchu-one</title>
 <meta property="og:title" content="府中市のイベントカレンダー ─ fuchu-one">
 <meta property="og:description" content="東京都府中市のイベント・キャンペーンなどの予定を、元の記事へのリンクつきでまとめたカレンダーです。">
@@ -149,12 +149,12 @@
   .dh { font-size: .82rem; font-weight: 700; color: var(--mute); margin: .9rem 0 .3rem; }
   .dh.today { color: var(--accent); }
   .ev { display: flex; gap: 10px; width: 100%; text-align: left; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 0 0 6px; cursor: pointer; }
-  .vg { background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin: 0 0 6px; }
-  .vg .vh { font-size: .84rem; font-weight: 700; padding: 7px 10px; background: var(--bg); border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; }
-  .vg .vh small { font-weight: 400; color: var(--mute); }
-  .vg .ev { border: 0; border-radius: 0; margin: 0; }
-  .vg .ev:last-child { border-radius: 0 0 8px 8px; }
-  .vg .ev + .ev { border-top: 1px solid var(--line); }
+  /* 同じ会場の枠：淡い緑の地に白いカードを並べ、どこからどこまでかを色で分ける（2026-12-24 ユーザー指摘：白い枠では下のカードと見分けにくい） */
+  .vg { background: color-mix(in srgb, var(--accent) 13%, var(--card)); border: 1.5px solid var(--accent); border-radius: 12px; padding: 0 7px 7px; margin: 0 0 14px; }
+  .vg .vh { font-size: .88rem; font-weight: 700; color: var(--accent); padding: 7px 4px 6px; }
+  .vg .vh small { font-weight: 600; }
+  .vg .ev { border-color: transparent; margin: 0 0 5px; }
+  .vg .ev:last-child { margin-bottom: 0; }
   .ev .bar { flex: none; width: 4px; border-radius: 2px; }
   .ev .t { font-size: .92rem; font-weight: 600; line-height: 1.4; }
   .ev .s { font-size: .76rem; color: var(--mute); }
@@ -380,7 +380,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/locales/ja.global.min.js"></script>
 <script>
 (function () {
-  var TODAY = "2026-12-24", version = "2026-12-24 19:04";
+  var TODAY = "2026-12-24", version = "2026-12-24 20:21";
   var data = [], kinds = new Set(), view = "list", showPast = false, cal = null;
   var fromDay = "";  // 日付のシートから予定を開いたときのその日（「← その日の予定」で戻る）
   var $ = function (id) { return document.getElementById(id); };
