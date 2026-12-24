@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="generated-at" content="2026-12-24 16:18">
+<meta name="generated-at" content="2026-12-24 18:20">
 <title>府中市のイベントカレンダー ─ fuchu-one</title>
 <meta property="og:title" content="府中市のイベントカレンダー ─ fuchu-one">
 <meta property="og:description" content="東京都府中市のイベント・キャンペーンなどの予定を、元の記事へのリンクつきでまとめたカレンダーです。">
@@ -149,6 +149,12 @@
   .dh { font-size: .82rem; font-weight: 700; color: var(--mute); margin: .9rem 0 .3rem; }
   .dh.today { color: var(--accent); }
   .ev { display: flex; gap: 10px; width: 100%; text-align: left; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 0 0 6px; cursor: pointer; }
+  .vg { background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin: 0 0 6px; }
+  .vg .vh { font-size: .84rem; font-weight: 700; padding: 7px 10px; background: var(--bg); border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; }
+  .vg .vh small { font-weight: 400; color: var(--mute); }
+  .vg .ev { border: 0; border-radius: 0; margin: 0; }
+  .vg .ev:last-child { border-radius: 0 0 8px 8px; }
+  .vg .ev + .ev { border-top: 1px solid var(--line); }
   .ev .bar { flex: none; width: 4px; border-radius: 2px; }
   .ev .t { font-size: .92rem; font-weight: 600; line-height: 1.4; }
   .ev .s { font-size: .76rem; color: var(--mute); }
@@ -374,7 +380,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/locales/ja.global.min.js"></script>
 <script>
 (function () {
-  var TODAY = "2026-12-24", version = "2026-12-24 16:18";
+  var TODAY = "2026-12-24", version = "2026-12-24 18:20";
   var data = [], kinds = new Set(), view = "list", showPast = false, cal = null;
   var fromDay = "";  // 日付のシートから予定を開いたときのその日（「← その日の予定」で戻る）
   var $ = function (id) { return document.getElementById(id); };
@@ -409,10 +415,24 @@
       return t.every(function (w) { return hay.indexOf(w) !== -1; });
     });
   }
-  function item(e) {
+  // place：場所の欄に出す文字（省くと場所の全部。会場でまとめた枠の中では、会場の名前を除いた残り）
+  function item(e, place) {
     return '<button type="button" class="ev' + (e.end < TODAY ? " past" : "") + '" data-id="' + esc(e.id) + '">' +
       '<span class="bar" style="background:' + esc(e.color) + '"></span><span><span class="t">' + mark(e.title) + '</span><br>' +
-      '<span class="s">' + esc([e.start !== e.end ? md(e.start) + "〜" + md(e.end) : "", e.time, e.place, e.kind].filter(Boolean).join(" ・ ")) + '</span></span></button>';
+      '<span class="s">' + esc([e.start !== e.end ? md(e.start) + "〜" + md(e.end) : "", e.time, place === undefined ? e.place : place, e.kind].filter(Boolean).join(" ・ ")) + '</span></span></button>';
+  }
+  // 1日分：同じ会場の予定が2件以上あれば1つの枠にまとめて先に、残りはその下に。どちらも始まる時刻の順（時間のないものは最後）
+  function dayItems(list) {
+    var by = {}, groups = [], rest = [];
+    list = list.slice().sort(function (a, b) { return a.at - b.at; });
+    list.forEach(function (e) { if (e.venue) (by["v:" + e.venue] = by["v:" + e.venue] || []).push(e); });
+    list.forEach(function (e) {
+      var g = e.venue && by["v:" + e.venue];
+      if (!g || g.length < 2) rest.push(e); else if (g[0] === e) groups.push(g);
+    });
+    return groups.map(function (g) {
+      return '<div class="vg"><div class="vh">📍 ' + esc(g[0].venue) + ' <small>' + g.length + '件</small></div>' + g.map(function (e) { return item(e, e.spot); }).join("") + '</div>';
+    }).join("") + rest.map(function (e) { return item(e); }).join("");
   }
   function renderList() {
     var all = visible();
@@ -424,12 +444,13 @@
     }).join("");
     var shorts = all.filter(function (e) { return longs.indexOf(e) === -1; });
     var past = shorts.filter(function (e) { return e.end < TODAY; }), next = shorts.filter(function (e) { return e.end >= TODAY; });
-    var rows = (showPast ? past : []).concat(next), html = "", cur = "";
+    var rows = (showPast ? past : []).concat(next), html = "", cur = "", day = [];
     rows.forEach(function (e) {
       var key = e.start < TODAY && e.end >= TODAY ? TODAY : e.start;
-      if (key !== cur) { cur = key; html += '<div class="dh' + (key === TODAY ? " today" : "") + '">' + esc(mdw(key)) + (key === TODAY ? " 今日" : "") + '</div>'; }
-      html += item(e);
+      if (key !== cur) { html += dayItems(day); day = []; cur = key; html += '<div class="dh' + (key === TODAY ? " today" : "") + '">' + esc(mdw(key)) + (key === TODAY ? " 今日" : "") + '</div>'; }
+      day.push(e);
     });
+    html += dayItems(day);
     $("list").innerHTML = (past.length ? '<button type="button" class="more" id="pastBtn">' + (showPast ? "終わった予定を隠す" : "終わった予定も見る（" + past.length + "件）") + '</button>' : "") +
       (html || '<p class="empty">' + (all.length ? "これからの予定はありません。" : "この条件の予定はありません。") + '</p>');
     var b = $("pastBtn"); if (b) b.addEventListener("click", function () { showPast = !showPast; renderList(); });
@@ -479,9 +500,9 @@
   // その日の予定（日付の枠・「他◯件」から）。短い予定を先に、期間の長い催しは後に
   function openDay(day) {
     var list = visible().filter(function (e) { return e.start <= day && e.end >= day; });
-    list.sort(function (a, b) { return (a.long ? 1 : 0) - (b.long ? 1 : 0); });
+    var shorts = list.filter(function (e) { return !e.long; }), longs = list.filter(function (e) { return e.long; });
     $("sheetBody").innerHTML = '<h2>' + esc(mdw(day)) + ' の予定（' + list.length + '件）</h2>' +
-      (list.length ? '<div class="dayev">' + list.map(item).join("") + '</div>' : '<p class="empty">この日の予定はありません。</p>');
+      (list.length ? '<div class="dayev">' + dayItems(shorts) + longs.map(function (e) { return item(e); }).join("") + '</div>' : '<p class="empty">この日の予定はありません。</p>');
     fromDay = day;
     sheet.classList.add("open");
     sheet.scrollTop = 0;
