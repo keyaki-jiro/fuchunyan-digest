@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-25 13:32">
+<meta name="generated-at" content="2026-12-25 15:01">
 
 <title>府中市の話題（2026年12月25日）─ fuchu-one</title>
-<meta property="og:title" content="府中市の話題（2026年12月25日・3件）">
+<meta property="og:title" content="府中市の話題（2026年12月25日・5件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://fuchu-one.com/2026-12-25.png?v=202612251332">
+<meta property="og:image" content="https://fuchu-one.com/2026-12-25.png?v=202612251501">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -198,20 +198,102 @@
 <a class="back" href="digest.html">← 話題の一覧</a>
 <h1>府中市の話題（2026年12月25日）</h1>
 
-<p class="status live"><strong>2026-12-25 13:32 時点（集計中）</strong>：この日の投稿は次回以降の更新で追加されることがあります。</p>
+<p class="status live"><strong>2026-12-25 15:01 時点（集計中）</strong>：この日の投稿は次回以降の更新で追加されることがあります。</p>
 
-<p class="lead">Xアカウントふちゅニャンの投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた記事の元URLです（3件）。説明文はAIによる要約のため誤りを含むことがあります。内容は各リンク先の原文でご確認ください。</p>
+<p class="lead">Xアカウントふちゅニャンの投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた記事の元URLです（5件）。説明文はAIによる要約のため誤りを含むことがあります。内容は各リンク先の原文でご確認ください。</p>
 
 
 <section class="topics">
   <h2>この日の主なトピック <span class="ai">AI要約</span></h2>
   <ul>
   <li><span class="tchip" style="color:#db2777;background:#db27771a;border:1px solid #db277740" title="開店">開店</span><a href="#a-b5590680">中華蕎麦ひら井がぷらりと京王府中に開店へ</a></li>
-  <li><span class="tchip" style="color:#475569;background:#4755691a;border:1px solid #47556940" title="行政・まちづくり">行政</span><a href="#a-a15bf066">分倍河原駅周辺まちづくりニュースを公開</a></li>
-  <li><span class="tchip" style="color:#dc2626;background:#dc26261a;border:1px solid #dc262640" title="イベント">イベント</span><a href="#a-54eddf38">1月17日にモンスターしょうぎ体験会を…</a></li>
+  <li><span class="tchip" style="color:#dc2626;background:#dc26261a;border:1px solid #dc262640" title="イベント">イベント</span><a href="#a-8c88be35">郷土の森博物館で昭和の生活用具を展示</a></li>
+  <li><span class="tchip" style="color:#475569;background:#4755691a;border:1px solid #47556940" title="行政・まちづくり">行政</span><a href="#a-50e78c10">府中駅に令和9年度からホームドア設置へ</a></li>
   </ul>
 </section>
 
+
+<div class="dayview" id="dayview">並び <span class="seg"><button type="button" class="on" data-view="">新しい順</button><button type="button" data-view="cat">カテゴリ別</button></span></div>
+<div class="dayfilter" id="dayfilter">
+  <button type="button" class="dchip on" data-tag="">すべて <small>5</small></button>
+  <button type="button" class="dchip" data-tag="開店" data-color="#db2777"><span class="dot" style="background:#db2777"></span>開店 <small>1</small></button><button type="button" class="dchip" data-tag="イベント" data-color="#dc2626"><span class="dot" style="background:#dc2626"></span>イベント <small>2</small></button><button type="button" class="dchip" data-tag="暮らし" data-color="#a16207"><span class="dot" style="background:#a16207"></span>暮らし <small>1</small></button><button type="button" class="dchip" data-tag="行政・まちづくり" data-color="#475569"><span class="dot" style="background:#475569"></span>行政・まちづくり <small>2</small></button><button type="button" class="dchip" data-tag="子育て・教育" data-color="#2563eb"><span class="dot" style="background:#2563eb"></span>子育て・教育 <small>1</small></button><button type="button" class="dchip" data-tag="防災・安全" data-color="#ea580c"><span class="dot" style="background:#ea580c"></span>防災・安全 <small>1</small></button><button type="button" class="dchip" data-tag="歴史" data-color="#7c3aed"><span class="dot" style="background:#7c3aed"></span>歴史 <small>1</small></button>
+</div>
+<script>
+// その日の記事をタグで絞り込む（2026-12-17 ユーザー指定）。もう一度押す・「すべて」で解除。?t=タグ で開ける
+// 並びの切り替え（2026-12-20 ユーザー指定）：カテゴリ別＝記事の最初のタグごとの見出しの下にまとめる（タグの順は config.TAGS。タグなしは「その他」）。?view=cat で開ける
+(function () {
+  var box = document.getElementById("dayfilter"), vbox = document.getElementById("dayview");
+  var cur = "", view = "", list = null, order = [], groups = null;
+  function items() { return Array.prototype.slice.call(document.querySelectorAll(".mainentry li[data-tags]")); }
+  function setUrl() {
+    var u = new URL(location.href);
+    if (cur) u.searchParams.set("t", cur); else u.searchParams.delete("t");
+    if (view) u.searchParams.set("view", view); else u.searchParams.delete("view");
+    history.replaceState(null, "", u);
+  }
+  function counts() {
+    if (!groups) return;
+    groups.forEach(function (g) {
+      var n = g.ul.querySelectorAll("li:not([hidden])").length;
+      g.sec.hidden = n === 0; g.n.textContent = n;
+    });
+  }
+  function apply(tag) {
+    cur = tag;
+    box.querySelectorAll(".dchip").forEach(function (b) { b.classList.toggle("on", b.dataset.tag === tag); });
+    items().forEach(function (li) { li.hidden = !!tag && li.dataset.tags.split("|").indexOf(tag) < 0; });
+    counts(); setUrl();
+  }
+  function build() {  // カテゴリ別の枠を作って記事を移す（複製しない＝アンカーはそのまま）
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
+    var map = {}, keys = [];
+    box.querySelectorAll(".dchip[data-tag]").forEach(function (b) { if (b.dataset.tag) keys.push(b.dataset.tag); map[b.dataset.tag] = b.dataset.color; });
+    keys.push("その他");
+    var by = {};
+    order.forEach(function (li) { var k = li.dataset.tags.split("|")[0] || "その他"; if (keys.indexOf(k) < 0) k = "その他"; (by[k] = by[k] || []).push(li); });
+    groups = [];
+    keys.forEach(function (k) {
+      if (!by[k]) return;
+      var sec = document.createElement("section"); sec.className = "dgroup";
+      var h = document.createElement("h3"), dot = document.createElement("span"), n = document.createElement("small");
+      dot.className = "dot"; dot.style.background = map[k] || "#9ca3af";
+      h.appendChild(dot); h.appendChild(document.createTextNode(k)); h.appendChild(n);
+      var ul = document.createElement("ul");
+      by[k].forEach(function (li) { ul.appendChild(li); });
+      sec.appendChild(h); sec.appendChild(ul); entry.appendChild(sec);
+      groups.push({ sec: sec, ul: ul, n: n });
+    });
+    list.hidden = true;
+  }
+  function setView(v) {
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
+    if (!list) { list = entry.querySelector("ul"); order = items(); }
+    view = v;
+    vbox.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.view === v); });
+    if (v === "cat" && !groups) build();
+    else if (v !== "cat" && groups) {  // 元の新しい順に戻す
+      order.forEach(function (li) { list.appendChild(li); });
+      groups.forEach(function (g) { g.sec.remove(); });
+      groups = null; list.hidden = false;
+    }
+    counts(); setUrl();
+  }
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest(".dchip"); if (!b) return;
+    apply(b.classList.contains("on") && b.dataset.tag ? "" : b.dataset.tag);
+  });
+  vbox.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setView(b.dataset.view); });
+  // 主なトピックのリンクで、絞り込みで隠れた記事へ飛ぶときは解除
+  document.querySelectorAll('.topics a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () { var li = document.getElementById(a.getAttribute("href").slice(1)); if (li && li.hidden) apply(""); });
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    var q = new URL(location.href).searchParams, t = q.get("t");
+    if (q.get("view") === "cat") setView("cat");
+    if (t && box.querySelector('.dchip[data-tag="' + CSS.escape(t) + '"]')) apply(t);
+  });
+})();
+</script>
 
 <a class="racelink" href="g1-2026-12-27.html">🏇 12/27は2026年有馬記念 ライブビューイング（G1）─ 競馬場に行く日の府中 ›</a>
 
@@ -219,6 +301,32 @@
 
 <div class="entry mainentry">
   <ul>
+  
+
+    <li id="a-8c88be35" data-tags="イベント|歴史">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E6%AD%B4%E5%8F%B2"><span class="dot" style="background:#7c3aed"></span>歴史</a></div>
+      <a href="https://topics.smt.docomo.ne.jp/article/minkei/region/minkei-chofu5059?fm=latestnews" rel="noopener">府中の博物館で「ちょっとむかしのくらし」展 昭和の生活用具を紹介（みんなの経済新聞ネットワーク）｜ｄメニューニュース</a>
+      
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>府中市郷土の森博物館で企画展「ちょっとむかしのくらし〜その8〜」が開催されています。昭和30〜40年代の家電製品や暖房器具などが並び、2027年3月14日まで観覧できます。</span>
+      
+      <div class="src"><span>掲載 15:01</span></div>
+    </li>
+  
+
+    <li id="a-50e78c10" data-tags="行政・まちづくり|防災・安全|暮らし">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a><a class="tagchip" href="digest.html?tag=%E9%98%B2%E7%81%BD%E3%83%BB%E5%AE%89%E5%85%A8"><span class="dot" style="background:#ea580c"></span>防災・安全</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
+      <a href="https://go2senkyo.com/seijika/150508/posts/1621538" rel="noopener">（府中市 京王線 安全ホームドア）府中駅にも令和９年度、１０年度に安全ホームドア設置へ・・東京... - ゆうきりょう（ユウキリョウ） ｜ 選挙ドットコム</a>
+      
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>京王線府中駅をはじめとする市内各駅の安全ホームドア設置計画を紹介する市議のブログ記事です。京王線府中駅では令和9年度と10年度に整備される見通しで、補助制度や今後の整備予定を伝えています。</span>
+      
+      <div class="src"><span>掲載 15:01</span></div>
+    </li>
   
 
     <li id="a-a15bf066" data-tags="行政・まちづくり">
@@ -255,7 +363,7 @@
       
       
       <span class="blurb"><span class="ai">AI要約</span>いつつ将棋教室 府中校で開かれる、ドラゴンクエストのモンスターしょうぎ体験交流会のお知らせです。2027年1月17日に開催され、4歳から中学生までを対象に女流棋士がルールを教えます。</span>
-      
+      <div class="cals"><a class="oncal" href="calendar.html?event=41723f18">📅 01/17 モンスターしょうぎ体験交流会</a></div>
       <div class="src"><span>掲載 09:39</span><span class="fn"><a href="https://x.com/Class_Alias/status/2136236096740794840" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 08:02</span></div>
     </li>
   
