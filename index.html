@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="generated-at" content="2026-12-26 02:19">
+<meta name="generated-at" content="2026-12-26 02:27">
 <title>fuchu-one｜府中市のイベント・開店閉店・ふちゅPay・地域ニュース</title>
 <meta name="description" content="東京都府中市のイベントカレンダー、開店・閉店マップ、ふちゅPayが使えるお店の地図、毎日の地域ニュースをひとつにまとめた市民向けの情報サイトです。今週末のおでかけ先探しにも。">
 <link rel="canonical" href="https://fuchu-one.com/">
@@ -185,8 +185,9 @@
   .splabel { font-size: .75rem; font-weight: 700; color: var(--mute); margin: 1rem 0 .25rem; letter-spacing: .03em; }
   .spband .swhen { flex: none; font-size: .68rem; font-weight: 700; color: #92400e; background: #fff; border: 1px solid #fcd34d; border-radius: 999px; padding: 0 .5em; line-height: 1.6; }
   .spband .swhen.on { color: #fff; background: #c2410c; border-color: #c2410c; }
-  .monthlink.racelink { background: #dcfce7; color: #14532d; }
   .monthlink { display: block; margin: .5rem 0 0; padding: .6rem .9rem; background: var(--accent-soft); border-radius: 10px; text-decoration: none; font-weight: 600; font-size: .9rem; color: #065f46; }
+  .monthlink.racelink { background: #dcfce7; color: #14532d; margin: 0 0 .65rem; }
+  .monthlink + .monthlink { margin-top: .5rem; }  /* 今週末の府中がない週：月まとめの帯のすぐ下に来る */
 </style>
 </head>
 <body>
@@ -240,6 +241,10 @@
 <a class="monthlink" href="2026-11.html">🗞️ 2026年11月の府中（月まとめ）を見る ›</a>
 
 <h2 class="sec" id="weekend"><span>今週末の府中 <small class="wk">12/26（土）・27（日）</small></span> <a href="weekend.html">まとめ →</a></h2>
+
+<a class="monthlink racelink" href="g1-2026-12-27.html">🏇 12/27は2026年有馬記念 ライブビューイング（G1）─ 競馬場に行く日の府中 ›</a>
+
+
 <div class="card wkcard"><div class="wkh">12月26日（土）</div>
 
   <a class="up" href="calendar.html?event=598aa2ed">
@@ -284,9 +289,6 @@
     <div class="b"><div class="t">キッズチャレンジフェスタ</div><div class="s"><span class="kchip" style="color:#7c3aed;background:#7c3aed1a;border-color:#7c3aed55">アート・体験</span>12月28日（月）まで・10:00〜15:30・ボートレース多摩川</div></div>
   </a>
 </div>
-
-<a class="monthlink racelink" href="g1-2026-12-27.html">🏇 12/27は2026年有馬記念 ライブビューイング（G1）─ 競馬場に行く日の府中 ›</a>
-
 
 
 <h2 class="sec">開催中・期間中のイベント <a href="calendar.html">カレンダーへ →</a></h2>
@@ -553,7 +555,7 @@
 
   // 記事（search.json）とイベント（events.json）をまとめて探す
   var q = document.getElementById("q"), res = document.getElementById("res"), home = document.getElementById("home");
-  var version = "2026-12-26 02:19", articles = null, events = null, loading = null, timer = null;
+  var version = "2026-12-26 02:27", articles = null, events = null, loading = null, timer = null;
   function norm(s) { return (s || "").normalize("NFKC").toLowerCase(); }
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : "#"; }
