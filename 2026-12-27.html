@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-27 09:55">
+<meta name="generated-at" content="2026-12-27 14:46">
 
 <title>府中市の話題（2026年12月27日）─ fuchu-one</title>
-<meta property="og:title" content="府中市の話題（2026年12月27日・2件）">
+<meta property="og:title" content="府中市の話題（2026年12月27日・5件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://fuchu-one.com/2026-12-27.png?v=202612270955">
+<meta property="og:image" content="https://fuchu-one.com/2026-12-27.png?v=202612271446">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -198,19 +198,102 @@
 <a class="back" href="digest.html">← 話題の一覧</a>
 <h1>府中市の話題（2026年12月27日）</h1>
 
-<p class="status live"><strong>2026-12-27 09:55 時点（集計中）</strong>：この日の投稿は次回以降の更新で追加されることがあります。</p>
+<p class="status live"><strong>2026-12-27 14:46 時点（集計中）</strong>：この日の投稿は次回以降の更新で追加されることがあります。</p>
 
-<p class="lead">Xアカウントふちゅニャンの投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた記事の元URLです（2件）。説明文はAIによる要約のため誤りを含むことがあります。内容は各リンク先の原文でご確認ください。</p>
+<p class="lead">Xアカウントふちゅニャンの投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた記事の元URLです（5件）。説明文はAIによる要約のため誤りを含むことがあります。内容は各リンク先の原文でご確認ください。</p>
 
 
 <section class="topics">
   <h2>この日の主なトピック <span class="ai">AI要約</span></h2>
   <ul>
-  <li><span class="tchip" style="color:#dc2626;background:#dc26261a;border:1px solid #dc262640" title="イベント">イベント</span><a href="#a-e980ae97">ミッテンでらくがきワッペン催事を開催</a></li>
+  <li><span class="tchip" style="color:#0d9488;background:#0d94881a;border:1px solid #0d948840" title="医療・福祉">医療</span><a href="#a-93a44cfc">府中市で年越し前の無料生活相談会を開催</a></li>
+  <li><span class="tchip" style="color:#dc2626;background:#dc26261a;border:1px solid #dc262640" title="イベント">イベント</span><a href="#a-74bce443">郷土の森博物館でベビープラネタリウム開催</a></li>
   <li><span class="tchip" style="color:#0d9488;background:#0d94881a;border:1px solid #0d948840" title="医療・福祉">医療</span><a href="#a-6e7b5716">府中刑務所の高齢化をスペイン紙が報道</a></li>
   </ul>
 </section>
 
+
+<div class="dayview" id="dayview">並び <span class="seg"><button type="button" class="on" data-view="">新しい順</button><button type="button" data-view="cat">カテゴリ別</button></span></div>
+<div class="dayfilter" id="dayfilter">
+  <button type="button" class="dchip on" data-tag="">すべて <small>5</small></button>
+  <button type="button" class="dchip" data-tag="イベント" data-color="#dc2626"><span class="dot" style="background:#dc2626"></span>イベント <small>3</small></button><button type="button" class="dchip" data-tag="暮らし" data-color="#a16207"><span class="dot" style="background:#a16207"></span>暮らし <small>2</small></button><button type="button" class="dchip" data-tag="子育て・教育" data-color="#2563eb"><span class="dot" style="background:#2563eb"></span>子育て・教育 <small>1</small></button><button type="button" class="dchip" data-tag="医療・福祉" data-color="#0d9488"><span class="dot" style="background:#0d9488"></span>医療・福祉 <small>2</small></button><button type="button" class="dchip" data-tag="防災・安全" data-color="#ea580c"><span class="dot" style="background:#ea580c"></span>防災・安全 <small>1</small></button><button type="button" class="dchip" data-tag="歴史" data-color="#7c3aed"><span class="dot" style="background:#7c3aed"></span>歴史 <small>1</small></button>
+</div>
+<script>
+// その日の記事をタグで絞り込む（2026-12-17 ユーザー指定）。もう一度押す・「すべて」で解除。?t=タグ で開ける
+// 並びの切り替え（2026-12-20 ユーザー指定）：カテゴリ別＝記事の最初のタグごとの見出しの下にまとめる（タグの順は config.TAGS。タグなしは「その他」）。?view=cat で開ける
+(function () {
+  var box = document.getElementById("dayfilter"), vbox = document.getElementById("dayview");
+  var cur = "", view = "", list = null, order = [], groups = null;
+  function items() { return Array.prototype.slice.call(document.querySelectorAll(".mainentry li[data-tags]")); }
+  function setUrl() {
+    var u = new URL(location.href);
+    if (cur) u.searchParams.set("t", cur); else u.searchParams.delete("t");
+    if (view) u.searchParams.set("view", view); else u.searchParams.delete("view");
+    history.replaceState(null, "", u);
+  }
+  function counts() {
+    if (!groups) return;
+    groups.forEach(function (g) {
+      var n = g.ul.querySelectorAll("li:not([hidden])").length;
+      g.sec.hidden = n === 0; g.n.textContent = n;
+    });
+  }
+  function apply(tag) {
+    cur = tag;
+    box.querySelectorAll(".dchip").forEach(function (b) { b.classList.toggle("on", b.dataset.tag === tag); });
+    items().forEach(function (li) { li.hidden = !!tag && li.dataset.tags.split("|").indexOf(tag) < 0; });
+    counts(); setUrl();
+  }
+  function build() {  // カテゴリ別の枠を作って記事を移す（複製しない＝アンカーはそのまま）
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
+    var map = {}, keys = [];
+    box.querySelectorAll(".dchip[data-tag]").forEach(function (b) { if (b.dataset.tag) keys.push(b.dataset.tag); map[b.dataset.tag] = b.dataset.color; });
+    keys.push("その他");
+    var by = {};
+    order.forEach(function (li) { var k = li.dataset.tags.split("|")[0] || "その他"; if (keys.indexOf(k) < 0) k = "その他"; (by[k] = by[k] || []).push(li); });
+    groups = [];
+    keys.forEach(function (k) {
+      if (!by[k]) return;
+      var sec = document.createElement("section"); sec.className = "dgroup";
+      var h = document.createElement("h3"), dot = document.createElement("span"), n = document.createElement("small");
+      dot.className = "dot"; dot.style.background = map[k] || "#9ca3af";
+      h.appendChild(dot); h.appendChild(document.createTextNode(k)); h.appendChild(n);
+      var ul = document.createElement("ul");
+      by[k].forEach(function (li) { ul.appendChild(li); });
+      sec.appendChild(h); sec.appendChild(ul); entry.appendChild(sec);
+      groups.push({ sec: sec, ul: ul, n: n });
+    });
+    list.hidden = true;
+  }
+  function setView(v) {
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
+    if (!list) { list = entry.querySelector("ul"); order = items(); }
+    view = v;
+    vbox.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.view === v); });
+    if (v === "cat" && !groups) build();
+    else if (v !== "cat" && groups) {  // 元の新しい順に戻す
+      order.forEach(function (li) { list.appendChild(li); });
+      groups.forEach(function (g) { g.sec.remove(); });
+      groups = null; list.hidden = false;
+    }
+    counts(); setUrl();
+  }
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest(".dchip"); if (!b) return;
+    apply(b.classList.contains("on") && b.dataset.tag ? "" : b.dataset.tag);
+  });
+  vbox.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setView(b.dataset.view); });
+  // 主なトピックのリンクで、絞り込みで隠れた記事へ飛ぶときは解除
+  document.querySelectorAll('.topics a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () { var li = document.getElementById(a.getAttribute("href").slice(1)); if (li && li.hidden) apply(""); });
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    var q = new URL(location.href).searchParams, t = q.get("t");
+    if (q.get("view") === "cat") setView("cat");
+    if (t && box.querySelector('.dchip[data-tag="' + CSS.escape(t) + '"]')) apply(t);
+  });
+})();
+</script>
 
 <a class="racelink" href="g1-2026-12-27.html">🏇 12/27は2026年有馬記念 ライブビューイング（G1）─ 競馬場に行く日の府中 ›</a>
 
@@ -220,16 +303,42 @@
   <ul>
   
 
-    <li id="a-e980ae97" data-tags="イベント">
-      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a></div>
-      <a href="https://mitten-foris.jp/event/item_eventnews.jsp?id=1704" rel="noopener">らくがきワッペン専門店POPUPイベント｜イベント＆ニュース｜ミッテン府中・専門店街フォーリス（MitteN・Foris） | 京王線府中駅南口すぐのショッピングセンター</a>
+    <li id="a-93a44cfc" data-tags="医療・福祉|暮らし|イベント">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E5%8C%BB%E7%99%82%E3%83%BB%E7%A6%8F%E7%A5%89"><span class="dot" style="background:#0d9488"></span>医療・福祉</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a></div>
+      <a href="https://news.web.nhk/newsweb/na/nd-20261227de98487" rel="noopener">年越し前に食料配布、専門家による生活相談も 東京 府中 | NHKニュース</a>
+      <span class="tag"><a href="https://x.com/nhk_shutoken/status/2137021377232445623" rel="noopener">発信元のXポスト</a></span>
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>府中市で生活に苦しむ人を支援する無料相談会が開かれているというニュースです。地元の複数団体が協力し、年越しを控えた人に向けて生活相談や食料の配布を行っています。</span>
+      
+      <div class="src"><span>掲載 14:46</span><span class="fn"><a href="https://x.com/Class_Alias/status/2137026083342176414" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 12:21</span></div>
+    </li>
+  
+
+    <li id="a-4833bca0" data-tags="暮らし|歴史">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a><a class="tagchip" href="digest.html?tag=%E6%AD%B4%E5%8F%B2"><span class="dot" style="background:#7c3aed"></span>歴史</a></div>
+      <a href="https://x.com/i/status/2136416690267361290" rel="nofollow noopener">シューイチ（@shu1tv）のXポスト</a>
       
       
       
       
-      <span class="blurb"><span class="ai">AI要約</span>ミッテン府中で開催されるらくがきワッペン専門店による催しのお知らせです。4月17日と18日に4階で実施され、多様な刺繍ワッペンの販売や無料のお絵かき場が開かれます。</span>
+      <span class="blurb"><span class="ai">AI要約</span>1月1日放送のシューイチで、Travis Japanの2人が大國魂神社を訪れ初詣のマナーを学ぶ。</span>
       
-      <div class="src"><span>掲載 09:55</span><span class="fn"><a href="https://x.com/Class_Alias/status/2136976501652500560" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 09:04</span></div>
+      <div class="src"><span>掲載 14:46</span><span class="fn"><a href="https://x.com/Class_Alias/status/2137049970826158536" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 13:56</span></div>
+    </li>
+  
+
+    <li id="a-74bce443" data-tags="イベント|子育て・教育">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a></div>
+      <a href="https://go2senkyo.com/seijika/186413/posts/1625496" rel="noopener">親子で星空を。ベビープラネタリウム（1月10日）、府中市郷土の森博物館 - 坂本けんいち（サカモトケンイチ） ｜ 選挙ドットコム</a>
+      
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>府中市郷土の森博物館で開催されるベビープラネタリウムを紹介するブログ記事です。1月10日に幼児とその家族を対象として、室内を完全に暗くせず星空を楽しめる催しが行われます。</span>
+      
+      <div class="src"><span>掲載 14:46</span></div>
     </li>
   
 
@@ -245,11 +354,46 @@
       <div class="src"><span>初掲載 12/26 13:34</span><span class="fn"><a href="https://x.com/Class_Alias/status/2136988653033509220" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 09:52</span></div>
     </li>
   
+
+    <li id="a-e980ae97" data-tags="イベント">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a></div>
+      <a href="https://mitten-foris.jp/event/item_eventnews.jsp?id=1704" rel="noopener">らくがきワッペン専門店POPUPイベント｜イベント＆ニュース｜ミッテン府中・専門店街フォーリス（MitteN・Foris） | 京王線府中駅南口すぐのショッピングセンター</a>
+      
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>ミッテン府中で開催されるらくがきワッペン専門店による催しのお知らせです。4月17日と18日に4階で実施され、多様な刺繍ワッペンの販売や無料のお絵かき場が開かれます。</span>
+      <div class="cals"><a class="oncal" href="calendar.html?event=96da0532">📅 04/17〜04/18 らくがきワッペン専門店POPUP</a></div>
+      <div class="src"><span>掲載 09:55</span><span class="fn"><a href="https://x.com/Class_Alias/status/2136976501652500560" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 09:04</span></div>
+    </li>
+  
   </ul>
 </div>
 
 
 
+
+<details class="others">
+  <summary>府中市以外の話題（ふちゅニャンの投稿で紹介）<small>1件</small></summary>
+  <p class="olead">東京都全体の話題や、府中市との関係が薄いと判断したものです（AIの判定）。主なトピック・件数には含めていません。</p>
+  <div class="entry"><ul>
+  
+
+    <li id="a-40d4dc1e" data-tags="歴史|暮らし">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%AD%B4%E5%8F%B2"><span class="dot" style="background:#7c3aed"></span>歴史</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
+      <a href="https://tokusengai.com/_ct/17717816" rel="noopener">【2027年未年の初詣】羊（ひつじ）にゆかりのある神社・お寺10選</a>
+      <span class="tag"><a href="https://x.com/tokusengai/status/2136490359220060355" rel="noopener">発信元のXポスト</a></span>
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>2027年の未年の初詣に向けて羊にゆかりのある全国の社寺を紹介する記事です。東京都府中市の大國魂神社など10カ所が選ばれ、祭神とのつながりや由緒が解説されています。</span>
+      
+      <div class="src"><span>掲載 14:46</span><span class="fn"><a href="https://x.com/Class_Alias/status/2137016121337552907" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 11:42</span></div>
+    </li>
+
+  
+  </ul></div>
+</details>
 
 
 
