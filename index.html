@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="generated-at" content="2026-12-29 00:30">
+<meta name="generated-at" content="2026-12-29 01:38">
 <title>fuchu-one｜府中市のイベント・開店閉店・ふちゅPay・地域ニュース</title>
 <meta name="description" content="東京都府中市のイベントカレンダー、開店・閉店マップ、ふちゅPayが使えるお店の地図、毎日の地域ニュースをひとつにまとめた市民向けの情報サイトです。今週末のおでかけ先探しにも。">
 <link rel="canonical" href="https://fuchu-one.com/">
@@ -322,6 +322,11 @@
 <h2 class="sec">新着の開店・閉店情報 <a href="shops.html">お店へ →</a></h2>
 <div class="card">
 
+  <a class="up" href="shops.html?shop=a-e4212ffe">
+    <div class="shopbadge" style="background:#15803d">開店</div>
+    <div class="b"><div class="t">府中 肉流通センター</div><div class="s">2027年2月上旬 オープン・東府中駅</div></div>
+  </a>
+
   <a class="up" href="shops.html?shop=a-53d6b989">
     <div class="shopbadge" style="background:#b91c1c">閉店</div>
     <div class="b"><div class="t">ラーメン二郎 府中店</div><div class="s">12/25 閉店</div></div>
@@ -335,11 +340,6 @@
   <a class="up" href="shops.html?shop=a-b5590680">
     <div class="shopbadge" style="background:#15803d">開店</div>
     <div class="b"><div class="t">中華蕎麦ひら井 ぷらりと京王府中店</div><div class="s">1/15 オープン・府中駅</div></div>
-  </a>
-
-  <a class="up" href="shops.html?shop=a-5acb8506">
-    <div class="shopbadge" style="background:#b91c1c">閉店</div>
-    <div class="b"><div class="t">Laundry ぷらりと京王府中店</div><div class="s">1/24 閉店・府中駅</div></div>
   </a>
 
 </div>
@@ -521,7 +521,7 @@
 
   // 記事（search.json）とイベント（events.json）をまとめて探す
   var q = document.getElementById("q"), res = document.getElementById("res"), home = document.getElementById("home");
-  var version = "2026-12-29 00:30", articles = null, events = null, loading = null, timer = null;
+  var version = "2026-12-29 01:38", articles = null, events = null, loading = null, timer = null;
   function norm(s) { return (s || "").normalize("NFKC").toLowerCase(); }
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : "#"; }
