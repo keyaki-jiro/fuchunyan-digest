@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-29 08:16">
+<meta name="generated-at" content="2026-12-29 12:13">
 
 <title>府中市の話題（2026年12月29日）─ fuchu-one</title>
-<meta property="og:title" content="府中市の話題（2026年12月29日・3件）">
+<meta property="og:title" content="府中市の話題（2026年12月29日・6件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://fuchu-one.com/2026-12-29.png?v=202612290816">
+<meta property="og:image" content="https://fuchu-one.com/2026-12-29.png?v=202612291213">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -198,9 +198,9 @@
 <a class="back" href="digest.html">← 話題の一覧</a>
 <h1>府中市の話題（2026年12月29日）</h1>
 
-<p class="status live"><strong>2026-12-29 08:16 時点（集計中）</strong>：この日の投稿は次回以降の更新で追加されることがあります。</p>
+<p class="status live"><strong>2026-12-29 12:13 時点（集計中）</strong>：この日の投稿は次回以降の更新で追加されることがあります。</p>
 
-<p class="lead">Xアカウントふちゅニャンの投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた記事の元URLです（3件）。説明文はAIによる要約のため誤りを含むことがあります。内容は各リンク先の原文でご確認ください。</p>
+<p class="lead">Xアカウントふちゅニャンの投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた記事の元URLです（6件）。説明文はAIによる要約のため誤りを含むことがあります。内容は各リンク先の原文でご確認ください。</p>
 
 
 <section class="topics">
@@ -208,10 +208,92 @@
   <ul>
   <li><span class="tchip" style="color:#db2777;background:#db27771a;border:1px solid #db277740" title="開店">開店</span><a href="#a-e4212ffe">府中肉流通センターが27年2月東府中へ…</a></li>
   <li><span class="tchip" style="color:#2563eb;background:#2563eb1a;border:1px solid #2563eb40" title="子育て・教育">子育て</span><a href="#a-6d854c18">府中市ファミサポの預かりや送迎の仕組み</a></li>
-  <li><span class="tchip" style="color:#dc2626;background:#dc26261a;border:1px solid #dc262640" title="イベント">イベント</span><a href="#a-fd0f268f">ミッテン府中で音楽ライブを1月11日開催</a></li>
+  <li><span class="tchip" style="color:#9f1239;background:#9f12391a;border:1px solid #9f123940" title="閉店">閉店</span><a href="#a-10bfbe29">府中２りんかんが1月25日から改装休業</a></li>
   </ul>
 </section>
 
+
+<div class="dayview" id="dayview">並び <span class="seg"><button type="button" class="on" data-view="">新しい順</button><button type="button" data-view="cat">カテゴリ別</button></span></div>
+<div class="dayfilter" id="dayfilter">
+  <button type="button" class="dchip on" data-tag="">すべて <small>6</small></button>
+  <button type="button" class="dchip" data-tag="開店" data-color="#db2777"><span class="dot" style="background:#db2777"></span>開店 <small>1</small></button><button type="button" class="dchip" data-tag="閉店" data-color="#9f1239"><span class="dot" style="background:#9f1239"></span>閉店 <small>2</small></button><button type="button" class="dchip" data-tag="イベント" data-color="#dc2626"><span class="dot" style="background:#dc2626"></span>イベント <small>2</small></button><button type="button" class="dchip" data-tag="行政・まちづくり" data-color="#475569"><span class="dot" style="background:#475569"></span>行政・まちづくり <small>2</small></button><button type="button" class="dchip" data-tag="子育て・教育" data-color="#2563eb"><span class="dot" style="background:#2563eb"></span>子育て・教育 <small>2</small></button><button type="button" class="dchip" data-tag="歴史" data-color="#7c3aed"><span class="dot" style="background:#7c3aed"></span>歴史 <small>1</small></button>
+</div>
+<script>
+// その日の記事をタグで絞り込む（2026-12-17 ユーザー指定）。もう一度押す・「すべて」で解除。?t=タグ で開ける
+// 並びの切り替え（2026-12-20 ユーザー指定）：カテゴリ別＝記事の最初のタグごとの見出しの下にまとめる（タグの順は config.TAGS。タグなしは「その他」）。?view=cat で開ける
+(function () {
+  var box = document.getElementById("dayfilter"), vbox = document.getElementById("dayview");
+  var cur = "", view = "", list = null, order = [], groups = null;
+  function items() { return Array.prototype.slice.call(document.querySelectorAll(".mainentry li[data-tags]")); }
+  function setUrl() {
+    var u = new URL(location.href);
+    if (cur) u.searchParams.set("t", cur); else u.searchParams.delete("t");
+    if (view) u.searchParams.set("view", view); else u.searchParams.delete("view");
+    history.replaceState(null, "", u);
+  }
+  function counts() {
+    if (!groups) return;
+    groups.forEach(function (g) {
+      var n = g.ul.querySelectorAll("li:not([hidden])").length;
+      g.sec.hidden = n === 0; g.n.textContent = n;
+    });
+  }
+  function apply(tag) {
+    cur = tag;
+    box.querySelectorAll(".dchip").forEach(function (b) { b.classList.toggle("on", b.dataset.tag === tag); });
+    items().forEach(function (li) { li.hidden = !!tag && li.dataset.tags.split("|").indexOf(tag) < 0; });
+    counts(); setUrl();
+  }
+  function build() {  // カテゴリ別の枠を作って記事を移す（複製しない＝アンカーはそのまま）
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
+    var map = {}, keys = [];
+    box.querySelectorAll(".dchip[data-tag]").forEach(function (b) { if (b.dataset.tag) keys.push(b.dataset.tag); map[b.dataset.tag] = b.dataset.color; });
+    keys.push("その他");
+    var by = {};
+    order.forEach(function (li) { var k = li.dataset.tags.split("|")[0] || "その他"; if (keys.indexOf(k) < 0) k = "その他"; (by[k] = by[k] || []).push(li); });
+    groups = [];
+    keys.forEach(function (k) {
+      if (!by[k]) return;
+      var sec = document.createElement("section"); sec.className = "dgroup";
+      var h = document.createElement("h3"), dot = document.createElement("span"), n = document.createElement("small");
+      dot.className = "dot"; dot.style.background = map[k] || "#9ca3af";
+      h.appendChild(dot); h.appendChild(document.createTextNode(k)); h.appendChild(n);
+      var ul = document.createElement("ul");
+      by[k].forEach(function (li) { ul.appendChild(li); });
+      sec.appendChild(h); sec.appendChild(ul); entry.appendChild(sec);
+      groups.push({ sec: sec, ul: ul, n: n });
+    });
+    list.hidden = true;
+  }
+  function setView(v) {
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
+    if (!list) { list = entry.querySelector("ul"); order = items(); }
+    view = v;
+    vbox.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.view === v); });
+    if (v === "cat" && !groups) build();
+    else if (v !== "cat" && groups) {  // 元の新しい順に戻す
+      order.forEach(function (li) { list.appendChild(li); });
+      groups.forEach(function (g) { g.sec.remove(); });
+      groups = null; list.hidden = false;
+    }
+    counts(); setUrl();
+  }
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest(".dchip"); if (!b) return;
+    apply(b.classList.contains("on") && b.dataset.tag ? "" : b.dataset.tag);
+  });
+  vbox.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setView(b.dataset.view); });
+  // 主なトピックのリンクで、絞り込みで隠れた記事へ飛ぶときは解除
+  document.querySelectorAll('.topics a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () { var li = document.getElementById(a.getAttribute("href").slice(1)); if (li && li.hidden) apply(""); });
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    var q = new URL(location.href).searchParams, t = q.get("t");
+    if (q.get("view") === "cat") setView("cat");
+    if (t && box.querySelector('.dchip[data-tag="' + CSS.escape(t) + '"]')) apply(t);
+  });
+})();
+</script>
 
 
 
@@ -221,16 +303,42 @@
   <ul>
   
 
-    <li id="a-fd0f268f" data-tags="イベント">
-      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a></div>
-      <a href="https://mitten-foris.jp/event/item_eventnews.jsp?id=1701" rel="noopener">オカダユータ Presents 「MitteN SONGS Vol.10」｜イベント＆ニュース｜ミッテン府中・専門店街フォーリス（MitteN・Foris） | 京王線府中駅南口すぐのショッピングセン…</a>
+    <li id="a-09b39344" data-tags="イベント|歴史">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E6%AD%B4%E5%8F%B2"><span class="dot" style="background:#7c3aed"></span>歴史</a></div>
+      <a href="https://chofu.keizai.biz/headline/5060" rel="noopener">調布・府中の寺社で年越しと初詣 除夜の鐘や振る舞い酒も</a>
+      
+      <span class="tag">既出</span>
+      
+      <span class="tag"><a href="2026-12-28.html">12月28日にも掲載</a></span>
+      <span class="blurb"><span class="ai">AI要約</span>調布市と府中市にある寺社の年末年始における参拝や行事の予定を紹介する記事です。大國魂神社や深大寺などでは大みそかから終夜開門し、祈願神事や酒類の振る舞いが行われます。</span>
+      <div class="cals"><a class="oncal" href="calendar.html?event=1efe9aaf">📅 12/31 大國魂神社 甘酒と振る舞い酒</a><a class="oncal" href="calendar.html?event=3d76215b">📅 01/01 大國魂神社 初太鼓打初式</a><a class="oncal" href="calendar.html?event=0b0225b6">📅 01/01 大國魂神社 甘酒と振る舞い酒</a><a class="oncal" href="calendar.html?event=133b057a">📅 01/02 大國魂神社 甘酒と振る舞い酒</a></div>
+      <div class="src"><span>初掲載 12/28 12:21</span><span class="fn"><a href="https://x.com/Class_Alias/status/2137698607247810829" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 08:53</span></div>
+    </li>
+  
+
+    <li id="a-16f214e3" data-tags="子育て・教育|行政・まちづくり">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
+      <a href="https://www.city.fuchu.tokyo.jp/kosodate/kyoiku/shochugakko/miraiseed-202612.html" rel="noopener">ベネッセ「ミライシード」の利用停止について</a>
       
       
       
       
-      <span class="blurb"><span class="ai">AI要約</span>ミッテン府中で開催される音楽イベント「MitteN SONGS Vol.10」の案内です。1月11日に2階ペデストリアンデッキで行われ、全3部構成で観覧は無料です。</span>
+      <span class="blurb"><span class="ai">AI要約</span>府中市立小・中学校で導入されている学習ソフト「ミライシード」の利用停止に関するお知らせです。開発元の不正アクセスに伴い、2027年1月4日まで停止され、再開は安全確認後に判断されます。</span>
       
-      <div class="src"><span>掲載 08:16</span><span class="fn"><a href="https://x.com/Class_Alias/status/2137683802671767779" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 07:55</span></div>
+      <div class="src"><span>掲載 12:13</span><span class="fn"><a href="https://x.com/Class_Alias/status/2137730572730642871" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 11:01</span></div>
+    </li>
+  
+
+    <li id="a-10bfbe29" data-tags="閉店">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%96%89%E5%BA%97"><span class="dot" style="background:#9f1239"></span>閉店</a></div>
+      <a href="https://2rinkan.jp/annai/fuchu-rinjikyugyo2701" rel="noopener">府中２りんかん改装の為1/25(月)〜28(木)休業となります</a>
+      
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>バイク用品専門店である府中２りんかんの改装に伴う臨時休業のお知らせです。店舗の改装工事を実施するため、1月25日から28日までの4日間にわたって営業を休止します。</span>
+      
+      <div class="src"><span>掲載 12:13</span><span class="fn"><a href="https://x.com/Class_Alias/status/2137745672702951811" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 12:01</span></div>
     </li>
   
 
@@ -244,6 +352,19 @@
       <span class="blurb"><span class="ai">AI要約</span>府中市ファミリー・サポート・センターの仕組みを紹介するブログ記事です。育児の手助けを依頼したい人と手伝いたい人を地域でつなぎ、送迎や預かりを有償で支援する制度の対象や利用の流れを伝えています。</span>
       
       <div class="src"><span>掲載 08:16</span></div>
+    </li>
+  
+
+    <li id="a-fd0f268f" data-tags="イベント">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a></div>
+      <a href="https://mitten-foris.jp/event/item_eventnews.jsp?id=1701" rel="noopener">オカダユータ Presents 「MitteN SONGS Vol.10」｜イベント＆ニュース｜ミッテン府中・専門店街フォーリス（MitteN・Foris） | 京王線府中駅南口すぐのショッピングセン…</a>
+      
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>ミッテン府中で開催される音楽イベント「MitteN SONGS Vol.10」の案内です。1月11日に2階ペデストリアンデッキで行われ、全3部構成で観覧は無料です。</span>
+      
+      <div class="src"><span>掲載 08:16</span><span class="fn"><a href="https://x.com/Class_Alias/status/2137683802671767779" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 07:55</span></div>
     </li>
   
 
