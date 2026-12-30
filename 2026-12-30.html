@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-30 15:17">
+<meta name="generated-at" content="2026-12-30 15:49">
 
 <title>府中市の話題（2026年12月30日）─ fuchu-one</title>
-<meta property="og:title" content="府中市の話題（2026年12月30日・2件）">
+<meta property="og:title" content="府中市の話題（2026年12月30日・5件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://fuchu-one.com/2026-12-30.png?v=202612301517">
+<meta property="og:image" content="https://fuchu-one.com/2026-12-30.png?v=202612301549">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -198,18 +198,102 @@
 <a class="back" href="digest.html">← 話題の一覧</a>
 <h1>府中市の話題（2026年12月30日）</h1>
 
-<p class="status live"><strong>2026-12-30 15:17 時点（集計中）</strong>：この日の投稿は次回以降の更新で追加されることがあります。</p>
+<p class="status live"><strong>2026-12-30 15:49 時点（集計中）</strong>：この日の投稿は次回以降の更新で追加されることがあります。</p>
 
-<p class="lead">Xアカウントふちゅニャンの投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた記事の元URLです（2件）。説明文はAIによる要約のため誤りを含むことがあります。内容は各リンク先の原文でご確認ください。</p>
+<p class="lead">Xアカウントふちゅニャンの投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた記事の元URLです（5件）。説明文はAIによる要約のため誤りを含むことがあります。内容は各リンク先の原文でご確認ください。</p>
 
 
 <section class="topics">
   <h2>この日の主なトピック <span class="ai">AI要約</span></h2>
   <ul>
-  <li><span class="tchip" style="color:#dc2626;background:#dc26261a;border:1px solid #dc262640" title="イベント">イベント</span><a href="#a-b09f5f4f">2月23日に新府中市史活用講演会を開催</a></li>
+  <li><span class="tchip" style="color:#dc2626;background:#dc26261a;border:1px solid #dc262640" title="イベント">イベント</span><a href="#a-bbbd33b6">ミッテン府中で15日からLaQイベント</a></li>
+  <li><span class="tchip" style="color:#ea580c;background:#ea580c1a;border:1px solid #ea580c40" title="防災・安全">防災</span><a href="#a-2452c996">府中刑務所の暴力団離脱指導を初取材</a></li>
+  <li><span class="tchip" style="color:#a16207;background:#a162071a;border:1px solid #a1620740" title="暮らし">暮らし</span><a href="#a-6a669c43">府中のまつ毛サロンで口コミ100件を突破</a></li>
   </ul>
 </section>
 
+
+<div class="dayview" id="dayview">並び <span class="seg"><button type="button" class="on" data-view="">新しい順</button><button type="button" data-view="cat">カテゴリ別</button></span></div>
+<div class="dayfilter" id="dayfilter">
+  <button type="button" class="dchip on" data-tag="">すべて <small>5</small></button>
+  <button type="button" class="dchip" data-tag="イベント" data-color="#dc2626"><span class="dot" style="background:#dc2626"></span>イベント <small>3</small></button><button type="button" class="dchip" data-tag="暮らし" data-color="#a16207"><span class="dot" style="background:#a16207"></span>暮らし <small>2</small></button><button type="button" class="dchip" data-tag="行政・まちづくり" data-color="#475569"><span class="dot" style="background:#475569"></span>行政・まちづくり <small>1</small></button><button type="button" class="dchip" data-tag="子育て・教育" data-color="#2563eb"><span class="dot" style="background:#2563eb"></span>子育て・教育 <small>1</small></button><button type="button" class="dchip" data-tag="防災・安全" data-color="#ea580c"><span class="dot" style="background:#ea580c"></span>防災・安全 <small>1</small></button><button type="button" class="dchip" data-tag="歴史" data-color="#7c3aed"><span class="dot" style="background:#7c3aed"></span>歴史 <small>1</small></button>
+</div>
+<script>
+// その日の記事をタグで絞り込む（2026-12-17 ユーザー指定）。もう一度押す・「すべて」で解除。?t=タグ で開ける
+// 並びの切り替え（2026-12-20 ユーザー指定）：カテゴリ別＝記事の最初のタグごとの見出しの下にまとめる（タグの順は config.TAGS。タグなしは「その他」）。?view=cat で開ける
+(function () {
+  var box = document.getElementById("dayfilter"), vbox = document.getElementById("dayview");
+  var cur = "", view = "", list = null, order = [], groups = null;
+  function items() { return Array.prototype.slice.call(document.querySelectorAll(".mainentry li[data-tags]")); }
+  function setUrl() {
+    var u = new URL(location.href);
+    if (cur) u.searchParams.set("t", cur); else u.searchParams.delete("t");
+    if (view) u.searchParams.set("view", view); else u.searchParams.delete("view");
+    history.replaceState(null, "", u);
+  }
+  function counts() {
+    if (!groups) return;
+    groups.forEach(function (g) {
+      var n = g.ul.querySelectorAll("li:not([hidden])").length;
+      g.sec.hidden = n === 0; g.n.textContent = n;
+    });
+  }
+  function apply(tag) {
+    cur = tag;
+    box.querySelectorAll(".dchip").forEach(function (b) { b.classList.toggle("on", b.dataset.tag === tag); });
+    items().forEach(function (li) { li.hidden = !!tag && li.dataset.tags.split("|").indexOf(tag) < 0; });
+    counts(); setUrl();
+  }
+  function build() {  // カテゴリ別の枠を作って記事を移す（複製しない＝アンカーはそのまま）
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
+    var map = {}, keys = [];
+    box.querySelectorAll(".dchip[data-tag]").forEach(function (b) { if (b.dataset.tag) keys.push(b.dataset.tag); map[b.dataset.tag] = b.dataset.color; });
+    keys.push("その他");
+    var by = {};
+    order.forEach(function (li) { var k = li.dataset.tags.split("|")[0] || "その他"; if (keys.indexOf(k) < 0) k = "その他"; (by[k] = by[k] || []).push(li); });
+    groups = [];
+    keys.forEach(function (k) {
+      if (!by[k]) return;
+      var sec = document.createElement("section"); sec.className = "dgroup";
+      var h = document.createElement("h3"), dot = document.createElement("span"), n = document.createElement("small");
+      dot.className = "dot"; dot.style.background = map[k] || "#9ca3af";
+      h.appendChild(dot); h.appendChild(document.createTextNode(k)); h.appendChild(n);
+      var ul = document.createElement("ul");
+      by[k].forEach(function (li) { ul.appendChild(li); });
+      sec.appendChild(h); sec.appendChild(ul); entry.appendChild(sec);
+      groups.push({ sec: sec, ul: ul, n: n });
+    });
+    list.hidden = true;
+  }
+  function setView(v) {
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
+    if (!list) { list = entry.querySelector("ul"); order = items(); }
+    view = v;
+    vbox.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.view === v); });
+    if (v === "cat" && !groups) build();
+    else if (v !== "cat" && groups) {  // 元の新しい順に戻す
+      order.forEach(function (li) { list.appendChild(li); });
+      groups.forEach(function (g) { g.sec.remove(); });
+      groups = null; list.hidden = false;
+    }
+    counts(); setUrl();
+  }
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest(".dchip"); if (!b) return;
+    apply(b.classList.contains("on") && b.dataset.tag ? "" : b.dataset.tag);
+  });
+  vbox.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setView(b.dataset.view); });
+  // 主なトピックのリンクで、絞り込みで隠れた記事へ飛ぶときは解除
+  document.querySelectorAll('.topics a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () { var li = document.getElementById(a.getAttribute("href").slice(1)); if (li && li.hidden) apply(""); });
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    var q = new URL(location.href).searchParams, t = q.get("t");
+    if (q.get("view") === "cat") setView("cat");
+    if (t && box.querySelector('.dchip[data-tag="' + CSS.escape(t) + '"]')) apply(t);
+  });
+})();
+</script>
 
 
 
@@ -217,6 +301,45 @@
 
 <div class="entry mainentry">
   <ul>
+  
+
+    <li id="a-2452c996" data-tags="防災・安全|行政・まちづくり">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E9%98%B2%E7%81%BD%E3%83%BB%E5%AE%89%E5%85%A8"><span class="dot" style="background:#ea580c"></span>防災・安全</a><a class="tagchip" href="digest.html?tag=%E8%A1%8C%E6%94%BF%E3%83%BB%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A"><span class="dot" style="background:#475569"></span>行政・まちづくり</a></div>
+      <a href="https://news.yahoo.co.jp/articles/bd65e4dce5e0e1f0f08fe78faf4b9c79ca607f5d" rel="noopener">「俺はもうヤクザやめる」府中刑務所の暴力団離脱指導、メディア初撮影 受刑者の本音（テレビ朝日系（ANN）） - Yahoo!ニュース</a>
+      
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>府中刑務所で実施されている暴力団離脱指導プログラムを紹介する番組記事です。報道陣がメディアとして初めて現場を取材し、組織からの脱退を目指す受刑者の葛藤や実情を伝えています。</span>
+      
+      <div class="src"><span>掲載 15:49</span></div>
+    </li>
+  
+
+    <li id="a-6a669c43" data-tags="暮らし">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
+      <a href="https://prtimes.com/main/html/rd/p/000000310.000161189.html" rel="noopener">府中のまつげパーマ・眉毛サロン「ケイトステージラッシュ府中店」、口コミが100件を突破</a>
+      <span class="tag"><a href="https://x.com/PRTIMES_STUP/status/2138127196124582094" rel="noopener">発信元のXポスト</a></span>
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>まつげパーマや眉毛のサロン「ケイトステージラッシュ府中店」に関するお知らせです。予約サイトでの口コミ数が100件を超え、系列店内で最高評価を獲得したことが発表されました。</span>
+      
+      <div class="src"><span>掲載 15:49</span><span>PR TIMES「府中市」</span></div>
+    </li>
+  
+
+    <li id="a-bbbd33b6" data-tags="イベント|子育て・教育">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E5%AD%90%E8%82%B2%E3%81%A6%E3%83%BB%E6%95%99%E8%82%B2"><span class="dot" style="background:#2563eb"></span>子育て・教育</a></div>
+      <a href="https://mitten-foris.jp/event/item_eventnews.jsp?id=1711" rel="noopener">LaQ（ラキュー）ミュージアムイベント開催！！｜イベント＆ニュース｜ミッテン府中・専門店街フォーリス（MitteN・Foris） | 京王線府中駅南口すぐのショッピングセンター</a>
+      
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>ミッテン府中9階でLaQミュージアムイベントが開催されます。展示コーナーでキーワードを集めるとステッカーがもらえるラリーなどを1月15日から31日まで実施します。</span>
+      
+      <div class="src"><span>掲載 15:49</span><span>ミッテン府中・フォーリス イベント</span></div>
+    </li>
   
 
     <li id="a-b09f5f4f" data-tags="イベント|歴史">
