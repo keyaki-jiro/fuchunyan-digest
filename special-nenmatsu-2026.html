@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-30 23:19">
+<meta name="generated-at" content="2026-12-31 04:29">
 <title>府中市のスーパー 年末年始の営業時間とごみ収集（2026〜2027） ─ fuchu-one</title>
 
 <meta name="description" content="府中市内のスーパーの年末年始（12/29〜1/4）の営業時間・休業日を日付ごとに地図と一覧で。年末年始のごみ収集のお休みも。対象：サミット・コープ・いなげや・さえき・ライフなど29店。">
@@ -218,6 +218,8 @@
 <h1 class="pagetitle" style="font-size:1.15rem;margin:.6rem 0 .2rem">🎍 年末年始のスーパーの営業・ごみ収集 <small class="yr">（2026〜2027）</small></h1>
 <p class="lead">12/29〜1/4の営業時間・休業日を日付ごとに。最終更新 2026-12-27。お出かけ前に各店のお知らせもご確認ください。</p>
 
+<p class="lead">⛩️ 初詣に行くなら：<a href="https://walk.fuchu-one.com/">神社までの道を3Dで歩いてみる ›</a></p>
+
 
 <section class="notice">
   <h2>🗑️ 年末年始のごみ・資源物の収集</h2>
@@ -231,9 +233,9 @@
 
   <button type="button" class="day" data-d="2026-12-29" aria-pressed="false"><b>12/29</b><small>火・25店</small></button>
 
-  <button type="button" class="day" data-d="2026-12-30" aria-pressed="true"><b>12/30</b><small>水・25店</small></button>
+  <button type="button" class="day" data-d="2026-12-30" aria-pressed="false"><b>12/30</b><small>水・25店</small></button>
 
-  <button type="button" class="day" data-d="2026-12-31" aria-pressed="false"><b>12/31</b><small>木・25店</small></button>
+  <button type="button" class="day" data-d="2026-12-31" aria-pressed="true"><b>12/31</b><small>木・25店</small></button>
 
   <button type="button" class="day hol" data-d="2027-01-01" aria-pressed="false"><b>1/1</b><small>金・祝・6店</small></button>
 
@@ -527,7 +529,7 @@ function addMapTools(map, headId) {
   var COLORS = { normal: "#15803d", hours: "#d97706", closed: "#6b7280", unknown: "#cbd5e1" };
   var LABEL = { normal: "通常", hours: "時間変更", closed: "休み", unknown: "未確認" };
   var RANK = { normal: 0, hours: 0, closed: 1, unknown: 2 };  // 営業している順：営業→休み→未確認（2026-12-14 ユーザー指定）
-  var day = "2026-12-30", here = null, markers = [], first = true, map, tools;
+  var day = "2026-12-31", here = null, markers = [], first = true, map, tools;
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function st(x) { return x.days[day] || { st: "unknown", text: "未確認" }; }
   function dist(x) { return here && x.lat ? map.distance(here, [x.lat, x.lng]) : null; }
