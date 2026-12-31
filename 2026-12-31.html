@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2026-12-31 09:23">
+<meta name="generated-at" content="2026-12-31 09:27">
 
 <title>府中市の話題（2026年12月31日）─ fuchu-one</title>
-<meta property="og:title" content="府中市の話題（2026年12月31日・3件）">
+<meta property="og:title" content="府中市の話題（2026年12月31日・6件）">
 <meta property="og:description" content="Xアカウントふちゅニャンの投稿で紹介された記事と、府中市公式・地域メディアなどから集めた、東京都府中市に関連する記事・Webページ・Xポストの元URLの一覧です。">
-<meta property="og:image" content="https://fuchu-one.com/2026-12-31.png?v=202612310923">
+<meta property="og:image" content="https://fuchu-one.com/2026-12-31.png?v=202612310927">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -198,20 +198,102 @@
 <a class="back" href="digest.html">← 話題の一覧</a>
 <h1>府中市の話題（2026年12月31日）</h1>
 
-<p class="status live"><strong>2026-12-31 09:23 時点（集計中）</strong>：この日の投稿は次回以降の更新で追加されることがあります。</p>
+<p class="status live"><strong>2026-12-31 09:27 時点（集計中）</strong>：この日の投稿は次回以降の更新で追加されることがあります。</p>
 
-<p class="lead">Xアカウントふちゅニャンの投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた記事の元URLです（3件）。説明文はAIによる要約のため誤りを含むことがあります。内容は各リンク先の原文でご確認ください。</p>
+<p class="lead">Xアカウントふちゅニャンの投稿で紹介された記事・Xポストと、府中市公式・地域メディアなどから集めた記事の元URLです（6件）。説明文はAIによる要約のため誤りを含むことがあります。内容は各リンク先の原文でご確認ください。</p>
 
 
 <section class="topics">
   <h2>この日の主なトピック <span class="ai">AI要約</span></h2>
   <ul>
+  <li><span class="tchip" style="color:#dc2626;background:#dc26261a;border:1px solid #dc262640" title="イベント">イベント</span><a href="#a-823b6edd">大國魂神社の初詣 開門時間や注意点を案内</a></li>
   <li><span class="tchip" style="color:#a16207;background:#a162071a;border:1px solid #a1620740" title="暮らし">暮らし</span><a href="#a-09d20e2d">府中駅周辺のバーチャル散歩試作サイト公開</a></li>
-  <li><span class="tchip" style="color:#dc2626;background:#dc26261a;border:1px solid #dc262640" title="イベント">イベント</span><a href="#a-9b83cd1e">大國魂神社など武蔵野線沿線の初詣先を紹介</a></li>
-  <li><span class="tchip" style="color:#dc2626;background:#dc26261a;border:1px solid #dc262640" title="イベント">イベント</span><a href="#a-24e90014">森田屋がフォーリスで年末の餅を販売へ</a></li>
+  <li><span class="tchip" style="color:#7c3aed;background:#7c3aed1a;border:1px solid #7c3aed40" title="歴史">歴史</span><a href="#a-b2ba069a">西武多摩川線沿いのまむし坂の由来を紹介</a></li>
   </ul>
 </section>
 
+
+<div class="dayview" id="dayview">並び <span class="seg"><button type="button" class="on" data-view="">新しい順</button><button type="button" data-view="cat">カテゴリ別</button></span></div>
+<div class="dayfilter" id="dayfilter">
+  <button type="button" class="dchip on" data-tag="">すべて <small>6</small></button>
+  <button type="button" class="dchip" data-tag="イベント" data-color="#dc2626"><span class="dot" style="background:#dc2626"></span>イベント <small>4</small></button><button type="button" class="dchip" data-tag="暮らし" data-color="#a16207"><span class="dot" style="background:#a16207"></span>暮らし <small>5</small></button><button type="button" class="dchip" data-tag="歴史" data-color="#7c3aed"><span class="dot" style="background:#7c3aed"></span>歴史 <small>3</small></button>
+</div>
+<script>
+// その日の記事をタグで絞り込む（2026-12-17 ユーザー指定）。もう一度押す・「すべて」で解除。?t=タグ で開ける
+// 並びの切り替え（2026-12-20 ユーザー指定）：カテゴリ別＝記事の最初のタグごとの見出しの下にまとめる（タグの順は config.TAGS。タグなしは「その他」）。?view=cat で開ける
+(function () {
+  var box = document.getElementById("dayfilter"), vbox = document.getElementById("dayview");
+  var cur = "", view = "", list = null, order = [], groups = null;
+  function items() { return Array.prototype.slice.call(document.querySelectorAll(".mainentry li[data-tags]")); }
+  function setUrl() {
+    var u = new URL(location.href);
+    if (cur) u.searchParams.set("t", cur); else u.searchParams.delete("t");
+    if (view) u.searchParams.set("view", view); else u.searchParams.delete("view");
+    history.replaceState(null, "", u);
+  }
+  function counts() {
+    if (!groups) return;
+    groups.forEach(function (g) {
+      var n = g.ul.querySelectorAll("li:not([hidden])").length;
+      g.sec.hidden = n === 0; g.n.textContent = n;
+    });
+  }
+  function apply(tag) {
+    cur = tag;
+    box.querySelectorAll(".dchip").forEach(function (b) { b.classList.toggle("on", b.dataset.tag === tag); });
+    items().forEach(function (li) { li.hidden = !!tag && li.dataset.tags.split("|").indexOf(tag) < 0; });
+    counts(); setUrl();
+  }
+  function build() {  // カテゴリ別の枠を作って記事を移す（複製しない＝アンカーはそのまま）
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
+    var map = {}, keys = [];
+    box.querySelectorAll(".dchip[data-tag]").forEach(function (b) { if (b.dataset.tag) keys.push(b.dataset.tag); map[b.dataset.tag] = b.dataset.color; });
+    keys.push("その他");
+    var by = {};
+    order.forEach(function (li) { var k = li.dataset.tags.split("|")[0] || "その他"; if (keys.indexOf(k) < 0) k = "その他"; (by[k] = by[k] || []).push(li); });
+    groups = [];
+    keys.forEach(function (k) {
+      if (!by[k]) return;
+      var sec = document.createElement("section"); sec.className = "dgroup";
+      var h = document.createElement("h3"), dot = document.createElement("span"), n = document.createElement("small");
+      dot.className = "dot"; dot.style.background = map[k] || "#9ca3af";
+      h.appendChild(dot); h.appendChild(document.createTextNode(k)); h.appendChild(n);
+      var ul = document.createElement("ul");
+      by[k].forEach(function (li) { ul.appendChild(li); });
+      sec.appendChild(h); sec.appendChild(ul); entry.appendChild(sec);
+      groups.push({ sec: sec, ul: ul, n: n });
+    });
+    list.hidden = true;
+  }
+  function setView(v) {
+    var entry = document.querySelector(".mainentry"); if (!entry) return;
+    if (!list) { list = entry.querySelector("ul"); order = items(); }
+    view = v;
+    vbox.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.view === v); });
+    if (v === "cat" && !groups) build();
+    else if (v !== "cat" && groups) {  // 元の新しい順に戻す
+      order.forEach(function (li) { list.appendChild(li); });
+      groups.forEach(function (g) { g.sec.remove(); });
+      groups = null; list.hidden = false;
+    }
+    counts(); setUrl();
+  }
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest(".dchip"); if (!b) return;
+    apply(b.classList.contains("on") && b.dataset.tag ? "" : b.dataset.tag);
+  });
+  vbox.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setView(b.dataset.view); });
+  // 主なトピックのリンクで、絞り込みで隠れた記事へ飛ぶときは解除
+  document.querySelectorAll('.topics a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () { var li = document.getElementById(a.getAttribute("href").slice(1)); if (li && li.hidden) apply(""); });
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    var q = new URL(location.href).searchParams, t = q.get("t");
+    if (q.get("view") === "cat") setView("cat");
+    if (t && box.querySelector('.dchip[data-tag="' + CSS.escape(t) + '"]')) apply(t);
+  });
+})();
+</script>
 
 
 
@@ -221,16 +303,42 @@
   <ul>
   
 
-    <li id="a-9b83cd1e" data-tags="イベント|歴史">
-      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E6%AD%B4%E5%8F%B2"><span class="dot" style="background:#7c3aed"></span>歴史</a></div>
-      <a href="https://tokorozawa-sakuratown.com/columns/musashinoline-shrine.html" rel="noopener">【2027年初詣】武蔵野線沿線のおすすめ神社3選！年末年始の神事や御朱印、お守りも紹介【府中本町、東浦和、東所沢】</a>
-      <span class="tag"><a href="https://x.com/sakuratownjp/status/2137746131052548552" rel="noopener">発信元のXポスト</a></span>
+    <li id="a-823b6edd" data-tags="イベント|暮らし|歴史">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a><a class="tagchip" href="digest.html?tag=%E6%AD%B4%E5%8F%B2"><span class="dot" style="background:#7c3aed"></span>歴史</a></div>
+      <a href="https://go2senkyo.com/seijika/176740/posts/1629711" rel="noopener">【府中市】大國魂神社の初詣ガイド 開門時間と電車、年越しの雨への備え - 渡辺しょう（ワタナベショウ） ｜ 選挙ドットコム</a>
       
       
       
-      <span class="blurb"><span class="ai">AI要約</span>JR武蔵野線沿線にあるおすすめの初詣スポットを紹介する記事です。府中市の大國魂神社など3社を取り上げ、年末年始の神事や境内の見どころ、お守りなどの授与品を詳しく案内しています。</span>
       
-      <div class="src"><span>掲載 09:23</span><span class="fn"><a href="https://x.com/Class_Alias/status/2138410778982326480" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 08:03</span></div>
+      <span class="blurb"><span class="ai">AI要約</span>大國魂神社における年末年始の初詣情報をまとめたブログ記事です。12月31日から三が日までの開門時間や伝統行事のほか、電車の運行状況や雨天への注意点が紹介されています。</span>
+      
+      <div class="src"><span>掲載 09:27</span></div>
+    </li>
+  
+
+    <li id="a-b2ba069a" data-tags="歴史|暮らし">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E6%AD%B4%E5%8F%B2"><span class="dot" style="background:#7c3aed"></span>歴史</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
+      <a href="https://note.com/railway_photo/n/n9e29ba6965ab" rel="noopener">西武多摩川線｜武蔵野の冬 Vol.14｜2026.12.31｜撮り鉄若葉</a>
+      
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>西武多摩川線沿いにある東京電力車返変電所の周辺やまむし坂を紹介するブログ記事です。府中崖線の斜面を上る坂道の名前の由来や、かつて農村だった土地の歴史を伝えています。</span>
+      
+      <div class="src"><span>掲載 09:27</span><span>note #府中市</span></div>
+    </li>
+  
+
+    <li id="a-33da6bf7" data-tags="イベント|暮らし">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E6%9A%AE%E3%82%89%E3%81%97"><span class="dot" style="background:#a16207"></span>暮らし</a></div>
+      <a href="https://mitten-foris.jp/event/item_eventnews.jsp?id=1026" rel="noopener">紅白饅頭プレゼント｜イベント＆ニュース｜ミッテン府中・専門店街フォーリス（MitteN・Foris） | 京王線府中駅南口すぐのショッピングセンター</a>
+      
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>専門店街フォーリスによる新春のプレゼント企画に関するお知らせです。2027年1月1日に2階正面入口で、当日千円以上の買い物レシートを示した先着500名に紅白饅頭を進呈します。</span>
+      
+      <div class="src"><span>掲載 09:27</span><span>ミッテン府中・フォーリス イベント</span></div>
     </li>
   
 
@@ -244,6 +352,19 @@
       <span class="blurb"><span class="ai">AI要約</span>ふちゅワンが、府中駅から大國魂神社周辺をスマートフォン上で仮想散歩できる試作サイトを公開した。</span>
       
       <div class="src"><span>掲載 09:23</span></div>
+    </li>
+  
+
+    <li id="a-9b83cd1e" data-tags="イベント|歴史">
+      <div class="tagline"><a class="tagchip" href="digest.html?tag=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88"><span class="dot" style="background:#dc2626"></span>イベント</a><a class="tagchip" href="digest.html?tag=%E6%AD%B4%E5%8F%B2"><span class="dot" style="background:#7c3aed"></span>歴史</a></div>
+      <a href="https://tokorozawa-sakuratown.com/columns/musashinoline-shrine.html" rel="noopener">【2027年初詣】武蔵野線沿線のおすすめ神社3選！年末年始の神事や御朱印、お守りも紹介【府中本町、東浦和、東所沢】</a>
+      <span class="tag"><a href="https://x.com/sakuratownjp/status/2137746131052548552" rel="noopener">発信元のXポスト</a></span>
+      
+      
+      
+      <span class="blurb"><span class="ai">AI要約</span>JR武蔵野線沿線にあるおすすめの初詣スポットを紹介する記事です。府中市の大國魂神社など3社を取り上げ、年末年始の神事や境内の見どころ、お守りなどの授与品を詳しく案内しています。</span>
+      
+      <div class="src"><span>掲載 09:23</span><span class="fn"><a href="https://x.com/Class_Alias/status/2138410778982326480" rel="nofollow noopener">🐾 ふちゅニャンの投稿</a> 08:03</span></div>
     </li>
   
 
