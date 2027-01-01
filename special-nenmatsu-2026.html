@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generated-at" content="2027-01-01 23:57">
+<meta name="generated-at" content="2027-01-02 06:17">
 <title>府中市のスーパー 年末年始の営業時間とごみ収集（2026〜2027） ─ fuchu-one</title>
 
 <meta name="description" content="府中市内のスーパーの年末年始（12/29〜1/4）の営業時間・休業日を日付ごとに地図と一覧で。年末年始のごみ収集のお休みも。対象：サミット・コープ・いなげや・さえき・ライフなど29店。">
@@ -237,9 +237,9 @@
 
   <button type="button" class="day" data-d="2026-12-31" aria-pressed="false"><b>12/31</b><small>木・25店</small></button>
 
-  <button type="button" class="day hol" data-d="2027-01-01" aria-pressed="true"><b>1/1</b><small>金・祝・6店</small></button>
+  <button type="button" class="day hol" data-d="2027-01-01" aria-pressed="false"><b>1/1</b><small>金・祝・6店</small></button>
 
-  <button type="button" class="day" data-d="2027-01-02" aria-pressed="false"><b>1/2</b><small>土・11店</small></button>
+  <button type="button" class="day" data-d="2027-01-02" aria-pressed="true"><b>1/2</b><small>土・11店</small></button>
 
   <button type="button" class="day hol" data-d="2027-01-03" aria-pressed="false"><b>1/3</b><small>日・11店</small></button>
 
@@ -529,7 +529,7 @@ function addMapTools(map, headId) {
   var COLORS = { normal: "#15803d", hours: "#d97706", closed: "#6b7280", unknown: "#cbd5e1" };
   var LABEL = { normal: "通常", hours: "時間変更", closed: "休み", unknown: "未確認" };
   var RANK = { normal: 0, hours: 0, closed: 1, unknown: 2 };  // 営業している順：営業→休み→未確認（2026-12-14 ユーザー指定）
-  var day = "2027-01-01", here = null, markers = [], first = true, map, tools;
+  var day = "2027-01-02", here = null, markers = [], first = true, map, tools;
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function st(x) { return x.days[day] || { st: "unknown", text: "未確認" }; }
   function dist(x) { return here && x.lat ? map.distance(here, [x.lat, x.lng]) : null; }
